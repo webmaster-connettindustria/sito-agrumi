@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agrumi di Sicilia — Raccolti su prenotazione, spediti dall'agrumeto</title>
+<meta name="description" content="Arance Navelina, Bionda Siciliana e Mandarino Tardivo di Ciaculli raccolti solo su ordine e spediti direttamente dall'agrumeto siciliano. Cassette da 25 kg e adozioni di alberi con certificato nominativo.">
+<meta property="og:title" content="Agrumi siciliani raccolti solo quando li ordini">
+<meta property="og:description" content="Filiera cortissima, zero celle frigorifere, spedizione diretta dall'agrumeto.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#2F3A24">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='36' r='24' fill='%23D9611E'/><path d='M32 12c6-8 16-8 20-6-4 6-12 9-20 6z' fill='%234C5B33'/></svg>">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- Tutti i prezzi e i link si modificano SOLO in config.js
+     (cambia il numero dopo ?v= quando aggiorni config.js, per evitare cache del browser) -->
+<script src="config.js?v=1"></script>
+
+<style>
+  :root{
+    --avorio:#F8F3E8;
+    --crema:#EFE6D2;
+    --carta:#FFFDF8;
+    --ulivo:#2F3A24;
+    --ulivo-2:#4C5B33;
+    --salvia:#8A9468;
+    --arancio:#D9611E;
+    --arancio-scuro:#B54B12;
+    --oro:#B8893E;
+    --oro-testo:#87642A;
+    --terracotta:#A4502F;
+    --inchiostro:#22261C;
+    --testo:#4A4D40;
+    --linea:#DCD0B6;
+    --serif:"Cormorant Garamond", Georgia, "Times New Roman", serif;
+    --sans:"Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --r:14px;
+    --ombra:0 1px 2px rgba(47,58,36,.06), 0 12px 32px -12px rgba(47,58,36,.18);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--avorio);color:var(--testo);font-family:var(--sans);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+  img,svg{display:block;max-width:100%}
+  a{color:var(--ulivo-2)}
+  h1,h2,h3,h4{font-family:var(--serif);color:var(--inchiostro);font-weight:600;line-height:1.1;margin:0}
+  .wrap{width:min(1160px,100% - 40px);margin-inline:auto}
+  .eyebrow{font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--terracotta);font-weight:700}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;cursor:pointer;font:600 15.5px/1 var(--sans);letter-spacing:.02em;padding:17px 26px;border-radius:999px;text-decoration:none;transition:transform .15s ease, background .2s ease, box-shadow .2s ease}
+  .btn-primario{background:var(--arancio-scuro);color:#fff;box-shadow:0 10px 24px -10px rgba(217,97,30,.7)}
+  .btn-primario:hover{background:#963C0C;transform:translateY(-1px)}
+  .btn-secondario{background:transparent;color:var(--ulivo);box-shadow:inset 0 0 0 1.5px var(--ulivo)}
+  .btn-secondario:hover{background:var(--ulivo);color:var(--avorio)}
+  .btn[disabled]{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
+  :focus-visible{outline:3px solid var(--oro);outline-offset:3px}
+
+  /* ---------- HEADER ---------- */
+  header.top{position:sticky;top:0;z-index:40;background:rgba(248,243,232,.88);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid rgba(220,208,182,.7)}
+  header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:20px}
+  .logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--inchiostro)}
+  .logo-nome{font-family:var(--serif);font-size:25px;font-weight:600;letter-spacing:.01em}
+  .logo-loc{display:block;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--oro-testo);font-weight:700;margin-top:-3px}
+  nav.menu{display:flex;align-items:center;gap:30px}
+  nav.menu a:not(.btn){text-decoration:none;color:var(--ulivo);font-weight:600;font-size:14.5px}
+  nav.menu a:not(.btn):hover{color:var(--arancio)}
+  nav.menu .btn{padding:12px 20px;font-size:14px}
+  @media (max-width:820px){nav.menu a:not(.btn){display:none}}
+
+  /* ---------- HERO ---------- */
+  .hero{padding:72px 0 88px;position:relative;overflow:hidden}
+  .hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+  .hero h1{font-size:clamp(44px,6.2vw,80px);letter-spacing:-.01em;margin:18px 0 22px}
+  .hero h1 em{font-style:italic;color:var(--arancio)}
+  .hero .lead{font-size:19px;max-width:560px;color:var(--testo)}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin:34px 0 40px}
+  .prove{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;border-top:1px solid var(--linea);padding-top:26px;max-width:620px}
+  .prova strong{display:block;font-family:var(--serif);font-size:21px;color:var(--ulivo);line-height:1.15;margin-bottom:4px}
+  .prova span{font-size:13.5px;line-height:1.5;display:block}
+  .hero-arte{position:relative;aspect-ratio:4/5;border-radius:220px 220px 18px 18px;background:radial-gradient(120% 80% at 50% 10%,#F3E3C2 0%,#E9D6AE 55%,#DCC293 100%);box-shadow:var(--ombra);overflow:hidden}
+  .hero-arte svg{position:absolute;inset:0;width:100%;height:100%}
+  .sigillo{position:absolute;left:-18px;bottom:40px;background:var(--ulivo);color:var(--avorio);border-radius:999px;width:128px;height:128px;display:grid;place-items:center;text-align:center;font-family:var(--serif);font-size:17px;line-height:1.15;box-shadow:var(--ombra);border:2px solid var(--oro);padding:12px}
+  .sigillo b{display:block;font-size:30px;color:#F2C57C}
+  .hero-arte-box{position:relative}
+  @media (max-width:900px){
+    .hero{padding:40px 0 64px}
+    .hero .wrap{grid-template-columns:1fr;gap:40px}
+    .hero-arte-box{max-width:380px;margin:0 auto;width:100%}
+    .prove{grid-template-columns:1fr;gap:14px}
+  }
+
+  /* ---------- COME FUNZIONA ---------- */
+  .fascia{background:var(--ulivo);color:#E9E4D4}
+  .fascia .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+  .passo{padding:40px 32px;border-left:1px solid rgba(255,255,255,.12)}
+  .passo:first-child{border-left:0;padding-left:0}
+  .passo .num{font-family:var(--serif);font-style:italic;font-size:40px;color:#F2C57C;line-height:1}
+  .passo h3{color:#fff;font-size:25px;margin:10px 0 8px}
+  .passo p{margin:0;font-size:15px;color:#CFCDB9}
+  @media (max-width:820px){.fascia .wrap{grid-template-columns:1fr}.passo{border-left:0;border-top:1px solid rgba(255,255,255,.12);padding:30px 0}.passo:first-child{border-top:0}}
+
+  /* ---------- SEZIONI ---------- */
+  section.blocco{padding:104px 0}
+  .intesta{max-width:720px;margin:0 auto 56px;text-align:center}
+  .intesta h2{font-size:clamp(36px,4.6vw,56px);margin:14px 0 16px}
+  .intesta p{margin:0;font-size:18px}
+
+  /* ---------- OFFERTE ---------- */
+  .offerte{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;align-items:stretch}
+  .card{background:var(--carta);border:1px solid var(--linea);border-radius:var(--r);padding:34px 30px 30px;display:flex;flex-direction:column;position:relative;box-shadow:var(--ombra);transition:transform .2s ease, box-shadow .2s ease}
+  .card:hover{transform:translateY(-4px);box-shadow:0 2px 4px rgba(47,58,36,.06),0 24px 48px -18px rgba(47,58,36,.28)}
+  .card.in-evidenza{border-color:var(--oro);box-shadow:0 0 0 1px var(--oro),var(--ombra)}
+  .badge{position:absolute;top:-13px;left:30px;background:var(--oro-testo);color:#fff;font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:6px 12px;border-radius:999px}
+  .badge.verde{background:var(--ulivo-2)}
+  .card .tipo{font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--terracotta)}
+  .card h3{font-size:31px;margin:8px 0 6px}
+  .card .varieta{font-family:var(--serif);font-style:italic;font-size:19px;color:var(--ulivo-2);margin:0 0 22px}
+  .prezzo{display:flex;align-items:baseline;gap:10px;padding:18px 0;border-top:1px solid var(--linea);border-bottom:1px solid var(--linea)}
+  .prezzo .tot{font-family:var(--serif);font-size:50px;font-weight:600;color:var(--inchiostro);line-height:1}
+  .prezzo .kg{font-size:14px;color:var(--testo)}
+  .prezzo .kg b{color:var(--arancio-scuro)}
+  .card ul{list-style:none;padding:0;margin:22px 0 28px;display:grid;gap:11px;font-size:15px;flex:1}
+  .card li{display:grid;grid-template-columns:20px 1fr;gap:10px;line-height:1.5}
+  .card li::before{content:"";width:8px;height:8px;margin-top:8px;border-radius:50%;background:var(--arancio);box-shadow:0 0 0 4px rgba(217,97,30,.14)}
+  .card .btn{width:100%}
+  .card.spento{opacity:.62}
+  .card .nota{font-size:12.5px;text-align:center;margin-top:12px;color:#5F6054}
+  @media (max-width:980px){.offerte{grid-template-columns:1fr;max-width:520px;margin:0 auto}}
+
+  /* ---------- STORIA ---------- */
+  .storia{background:var(--crema)}
+  .storia-grid{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:start}
+  .storia-principale h3{font-size:clamp(32px,3.6vw,46px);margin:12px 0 22px}
+  .storia-principale p{margin:0 0 18px}
+  .storia-principale p:first-of-type::first-letter{font-family:var(--serif);float:left;font-size:78px;line-height:.82;padding:6px 12px 0 0;color:var(--arancio)}
+  .citazione{border-left:3px solid var(--oro);padding:4px 0 4px 22px;margin:30px 0 0;font-family:var(--serif);font-style:italic;font-size:24px;line-height:1.35;color:var(--ulivo)}
+  .varieta-box{background:var(--carta);border-radius:var(--r);padding:32px;border:1px solid var(--linea);margin-bottom:22px}
+  .varieta-box h4{font-size:28px;margin:6px 0 12px}
+  .varieta-box p{margin:0 0 14px;font-size:15.5px}
+  .varieta-box dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0;font-size:14px;border-top:1px dashed var(--linea);padding-top:14px}
+  .varieta-box dt{font-weight:700;color:var(--ulivo)}
+  .varieta-box dd{margin:0}
+  @media (max-width:900px){.storia-grid{grid-template-columns:1fr;gap:40px}}
+
+  /* ---------- ORDINE ---------- */
+  .ordine-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:start}
+  form.ordine{background:var(--carta);border:1px solid var(--linea);border-radius:var(--r);padding:40px;box-shadow:var(--ombra)}
+  fieldset{border:0;padding:0;margin:0 0 34px}
+  legend{font-family:var(--serif);font-size:27px;font-weight:600;color:var(--inchiostro);margin-bottom:6px;padding:0}
+  .legend-nota{font-size:14px;margin:0 0 18px;color:#5F6054}
+  .scelte{display:grid;gap:12px}
+  .scelta{display:grid;grid-template-columns:22px 1fr auto;gap:14px;align-items:center;border:1.5px solid var(--linea);border-radius:12px;padding:16px 18px;cursor:pointer;transition:border-color .15s, background .15s}
+  .scelta:hover{border-color:var(--salvia)}
+  .scelta input{accent-color:var(--arancio);width:19px;height:19px;margin:0}
+  .scelta .s-nome{font-weight:700;color:var(--inchiostro);font-size:15.5px;line-height:1.3}
+  .scelta .s-det{display:block;font-size:13px;font-weight:500;color:#5F6054}
+  .scelta .s-prezzo{font-family:var(--serif);font-size:24px;font-weight:600;color:var(--inchiostro)}
+  .scelta:has(input:checked){border-color:var(--arancio);background:#FDF4EA}
+  .scelta:has(input:disabled){opacity:.5;cursor:not-allowed}
+  .campi{display:grid;grid-template-columns:repeat(6,1fr);gap:16px 16px}
+  .campo{grid-column:span 6;display:flex;flex-direction:column;gap:6px}
+  .c3{grid-column:span 3}.c2{grid-column:span 2}.c4{grid-column:span 4}
+  @media (max-width:620px){.c3,.c2,.c4{grid-column:span 6}form.ordine{padding:26px 20px}}
+  label.etichetta{font-size:13.5px;font-weight:700;color:var(--ulivo)}
+  label.etichetta .opz{font-weight:500;color:#66675B}
+  input[type=text],input[type=email],input[type=tel],input[type=date],textarea{font:500 16px/1.4 var(--sans);color:var(--inchiostro);background:#fff;border:1.5px solid var(--linea);border-radius:10px;padding:13px 14px;width:100%;transition:border-color .15s, box-shadow .15s}
+  textarea{min-height:84px;resize:vertical}
+  input:focus,textarea:focus{outline:0;border-color:var(--ulivo-2);box-shadow:0 0 0 4px rgba(76,91,51,.12)}
+  input:user-invalid,textarea:user-invalid{border-color:#C0392B}
+  .aiuto{font-size:12.5px;color:#5F6054;margin:0}
+  .blocco-condizionale{display:none;background:#F7F1E3;border:1px solid var(--linea);border-radius:12px;padding:22px;margin-top:4px}
+  .blocco-condizionale.visibile{display:block}
+  .blocco-condizionale h4{font-size:22px;margin:0 0 4px}
+  .spunta{display:grid;grid-template-columns:22px 1fr;gap:12px;align-items:start;font-size:14.5px;cursor:pointer;line-height:1.55}
+  .spunta input{accent-color:var(--ulivo-2);width:19px;height:19px;margin:2px 0 0}
+  .legale-box{font-size:13px;line-height:1.6;background:#F7F1E3;border-radius:10px;padding:14px 16px;margin:12px 0 0;color:#5F6152}
+  .invia{width:100%;font-size:16.5px;padding:20px}
+  .sicuro{display:flex;align-items:center;justify-content:center;gap:8px;font-size:13px;color:#5F6054;margin-top:14px}
+  .errore-form{display:none;background:#FBE9E5;color:#8E2A17;border-radius:10px;padding:14px 16px;font-size:14.5px;margin-bottom:18px}
+  .errore-form.visibile{display:block}
+  .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+
+  /* riepilogo */
+  .riepilogo{position:sticky;top:96px;background:var(--ulivo);color:#E9E4D4;border-radius:var(--r);padding:34px 30px;box-shadow:var(--ombra)}
+  .riepilogo .eyebrow{color:#F2C57C}
+  .riepilogo h3{color:#fff;font-size:29px;margin:10px 0 4px}
+  .riepilogo .r-var{font-family:var(--serif);font-style:italic;color:#CFD3B2;font-size:18px;margin:0 0 20px}
+  .riepilogo table{width:100%;border-collapse:collapse;font-size:14.5px}
+  .riepilogo td{padding:10px 0;border-bottom:1px solid rgba(255,255,255,.12);vertical-align:top}
+  .riepilogo td:last-child{text-align:right;color:#fff;font-weight:600}
+  .riepilogo .r-tot{display:flex;justify-content:space-between;align-items:baseline;margin-top:20px}
+  .riepilogo .r-tot span{font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
+  .riepilogo .r-tot b{font-family:var(--serif);font-size:46px;color:#fff;font-weight:600}
+  .riepilogo .r-nota{font-size:12.5px;color:#B9BBA3;margin:14px 0 0;line-height:1.55}
+  @media (max-width:980px){.ordine-grid{grid-template-columns:1fr}.riepilogo{position:static;order:-1}}
+
+  /* ---------- FAQ ---------- */
+  .faq{max-width:820px;margin:0 auto}
+  details{border-bottom:1px solid var(--linea);padding:22px 0}
+  summary{cursor:pointer;list-style:none;font-family:var(--serif);font-size:24px;font-weight:600;color:var(--inchiostro);display:flex;justify-content:space-between;gap:20px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";color:var(--arancio);font-size:30px;line-height:1;transition:transform .2s}
+  details[open] summary::after{transform:rotate(45deg)}
+  details p{margin:12px 0 0;font-size:15.5px}
+
+  /* ---------- FOOTER ---------- */
+  footer{background:var(--inchiostro);color:#BDBDAE;padding:64px 0 40px;font-size:14px}
+  footer .wrap{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:40px}
+  footer h4{color:#fff;font-size:22px;margin-bottom:12px}
+  footer a{color:#E9D6AE}
+  footer p{margin:0 0 6px}
+  .footer-fondo{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.1);padding-top:22px;margin-top:10px;font-size:12.5px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+  @media (max-width:820px){footer .wrap{grid-template-columns:1fr}}
+
+  /* ---------- WHATSAPP + OVERLAY ---------- */
+  .wa{position:fixed;right:20px;bottom:20px;z-index:50;width:58px;height:58px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 10px 26px -8px rgba(0,0,0,.4);transition:transform .15s}
+  .wa:hover{transform:scale(1.06)}
+  .overlay{position:fixed;inset:0;z-index:100;background:rgba(34,38,28,.72);backdrop-filter:blur(4px);display:none;place-items:center;padding:20px}
+  .overlay.visibile{display:grid}
+  .overlay-box{background:var(--carta);border-radius:18px;max-width:500px;width:100%;padding:40px 34px;text-align:center;box-shadow:0 30px 60px -20px rgba(0,0,0,.5)}
+  .overlay-box h3{font-size:32px;margin:14px 0 10px}
+  .overlay-box p{margin:0 0 12px;font-size:15.5px}
+  .codice{display:inline-block;font:700 20px/1 ui-monospace,Consolas,monospace;letter-spacing:.06em;background:var(--crema);color:var(--ulivo);padding:12px 18px;border-radius:10px;margin:6px 0 16px}
+  .spinner{width:44px;height:44px;margin:0 auto;border-radius:50%;border:3px solid var(--crema);border-top-color:var(--arancio);animation:gira .9s linear infinite}
+  @keyframes gira{to{transform:rotate(360deg)}}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<header class="top">
+  <div class="wrap">
+    <a href="#" class="logo" aria-label="Torna all'inizio">
+      <svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><circle cx="30" cy="37" r="23" fill="#D9611E"/><circle cx="23" cy="30" r="6" fill="#F0924E" opacity=".55"/><path d="M33 14c4-9 15-11 22-8-4 8-13 11-22 8z" fill="#4C5B33"/><path d="M31 16c0-3 1-5 3-7" stroke="#2F3A24" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>
+      <span><span class="logo-nome" data-cfg="nomeBrand">Agrumi di Sicilia</span><span class="logo-loc" data-cfg="localita">Sicilia</span></span>
+    </a>
+    <nav class="menu" aria-label="Navigazione principale">
+      <a href="#offerte">Le offerte</a>
+      <a href="#storia">Le varietà</a>
+      <a href="#faq">Domande</a>
+      <a href="#ordina" class="btn btn-primario">Prenota il raccolto</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Raccolto su prenotazione · Spedito dall'agrumeto</span>
+      <h1>Agrumi siciliani, raccolti <em>solo quando</em> li ordini.</h1>
+      <p class="lead">Nessun magazzino, nessun intermediario. Quando prenoti, le arance vengono staccate dall'albero a mano e partono direttamente dal nostro agrumeto in Sicilia verso la tua porta di casa, a Milano e in tutto il Nord Italia.</p>
+      <div class="hero-cta">
+        <a href="#offerte" class="btn btn-primario">Scopri le offerte di stagione</a>
+        <a href="#storia" class="btn btn-secondario">Le nostre varietà</a>
+      </div>
+      <div class="prove">
+        <div class="prova"><strong>Filiera cortissima</strong><span>Dall'albero al tuo portone, senza passaggi intermedi.</span></div>
+        <div class="prova"><strong>Zero celle frigorifere</strong><span>Si raccoglie solo ciò che è stato ordinato.</span></div>
+        <div class="prova"><strong>Buccia non trattata</strong><span>Zero trattamenti chimici sulla buccia: niente cere, niente conservanti.</span></div>
+      </div>
+    </div>
+
+    <div class="hero-arte-box">
+      <div class="hero-arte" role="img" aria-label="Illustrazione di un ramo di arance siciliane">
+        <svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <radialGradient id="ar" cx="36%" cy="32%" r="70%"><stop offset="0" stop-color="#F7A95A"/><stop offset=".55" stop-color="#E2661E"/><stop offset="1" stop-color="#B4470F"/></radialGradient>
+            <radialGradient id="ar2" cx="40%" cy="30%" r="72%"><stop offset="0" stop-color="#F4B266"/><stop offset=".6" stop-color="#E5762A"/><stop offset="1" stop-color="#B9521A"/></radialGradient>
+            <linearGradient id="fg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6B7A45"/><stop offset="1" stop-color="#3B4A28"/></linearGradient>
+            <linearGradient id="fg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7F8C55"/><stop offset="1" stop-color="#4C5B33"/></linearGradient>
+          </defs>
+          <circle cx="300" cy="96" r="54" fill="#F6E7C4" opacity=".8"/>
+          <path d="M-10 70 C 90 92, 170 120, 228 186 S 300 300, 292 360" stroke="#5A4A33" stroke-width="7" fill="none" stroke-linecap="round"/>
+          <path d="M150 128 C 140 170, 120 200, 112 232" stroke="#5A4A33" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <g>
+            <path d="M40 78 C 70 30, 130 40, 150 70 C 110 95, 70 98, 40 78Z" fill="url(#fg)"/>
+            <path d="M150 106 C 190 70, 250 82, 262 116 C 220 132, 180 130, 150 106Z" fill="url(#fg2)"/>
+            <path d="M196 150 C 170 110, 120 120, 104 150 C 140 172, 176 170, 196 150Z" fill="url(#fg)"/>
+            <path d="M236 200 C 290 186, 330 220, 330 254 C 286 256, 250 238, 236 200Z" fill="url(#fg2)"/>
+            <path d="M270 290 C 250 250, 200 252, 190 284 C 222 306, 254 306, 270 290Z" fill="url(#fg)"/>
+            <path d="M80 120 C 60 150, 70 190, 96 200 C 112 170, 104 140, 80 120Z" fill="url(#fg2)"/>
+          </g>
+          <circle cx="112" cy="290" r="64" fill="url(#ar2)"/>
+          <circle cx="92" cy="266" r="14" fill="#fff" opacity=".18"/>
+          <circle cx="262" cy="386" r="92" fill="url(#ar)"/>
+          <circle cx="232" cy="352" r="20" fill="#fff" opacity=".16"/>
+          <g fill="#A8420E" opacity=".25"><circle cx="290" cy="410" r="2"/><circle cx="300" cy="380" r="2"/><circle cx="270" cy="430" r="2"/><circle cx="310" cy="420" r="1.6"/><circle cx="130" cy="320" r="1.6"/><circle cx="140" cy="300" r="1.6"/></g>
+          <path d="M262 294 l0 -10" stroke="#4C5B33" stroke-width="5" stroke-linecap="round"/>
+          <path d="M112 226 l0 -8" stroke="#4C5B33" stroke-width="4" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="sigillo"><span><b id="sigillo-giorni">7</b>giorni dalla<br>raccolta</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= COME FUNZIONA ================= -->
+<section class="fascia" aria-label="Come funziona">
+  <div class="wrap">
+    <div class="passo"><span class="num">I.</span><h3>Prenoti</h3><p>Scegli cassetta o adozione e confermi in due minuti, con pagamento sicuro.</p></div>
+    <div class="passo"><span class="num">II.</span><h3>Raccogliamo</h3><p>I frutti vengono staccati a mano solo dopo il tuo ordine, al giusto grado di maturazione.</p></div>
+    <div class="passo"><span class="num">III.</span><h3>Spediamo</h3><p>Partono dall'agrumeto con corriere espresso e arrivano a casa tua in 24–72 ore.</p></div>
+  </div>
+</section>
+
+<!-- ================= OFFERTE ================= -->
+<section class="blocco" id="offerte">
+  <div class="wrap">
+    <div class="intesta">
+      <span class="eyebrow">Le offerte di stagione</span>
+      <h2>Tre modi per portare la Sicilia a casa</h2>
+      <p>Prezzi trasparenti, calcolati al chilo. Nessun costo nascosto, nessun abbonamento.</p>
+    </div>
+    <div class="offerte" id="offerte-griglia"><!-- generato da JavaScript usando config.js --></div>
+  </div>
+</section>
+
+<!-- ================= STORIA ================= -->
+<section class="blocco storia" id="storia">
+  <div class="wrap">
+    <div class="intesta">
+      <span class="eyebrow">La storia delle nostre varietà</span>
+      <h2>Frutti con un nome, una terra, una stagione</h2>
+      <p>Coltiviamo varietà che raccontano la Sicilia agrumicola: ognuna ha il suo carattere e il suo momento.</p>
+    </div>
+
+    <div class="storia-grid">
+      <article class="storia-principale">
+        <span class="eyebrow">Presidio Slow Food</span>
+        <h3>Il Mandarino Tardivo di Ciaculli, un dono nato per caso</h3>
+        <p>Negli anni Quaranta, nella borgata di Ciaculli, alle porte di Palermo, un agricoltore notò su un albero di mandarino Avana un ramo diverso dagli altri: i suoi frutti maturavano molto più tardi, quando la stagione dei mandarini era già finita. Era una mutazione spontanea, nata dalla natura e non in laboratorio.</p>
+        <p>Da quel ramo è nato il Mandarino Tardivo di Ciaculli: un frutto dalla buccia sottile e lucente, quasi privo di semi, con una polpa succosa e un profumo intenso che riempie la stanza appena lo si sbuccia. Matura nel cuore dell'inverno e si raccoglie tra febbraio e marzo, quando gli altri mandarini sono ormai un ricordo.</p>
+        <p>Oggi è tutelato come Presidio Slow Food: coltivarlo significa custodire uno degli ultimi lembi della storica Conca d'Oro palermitana, il paesaggio di agrumeti che un tempo circondava la città.</p>
+        <blockquote class="citazione">“Adottare un albero significa sostenere chi, ogni giorno, sceglie di non abbandonare questi giardini.”</blockquote>
+      </article>
+
+      <div>
+        <div class="varieta-box">
+          <span class="eyebrow">Arancia bionda · senza semi</span>
+          <h4>Navelina</h4>
+          <p>Si riconosce subito dal suo tipico “ombelico”, un piccolo frutto secondario racchiuso alla base. È una delle prime arance della stagione: polpa croccante e soda, dolce, senza semi, facile da sbucciare e da gustare a spicchi.</p>
+          <dl><dt>Gusto</dt><dd>Dolce, poco acido, croccante</dd><dt>Ideale per</dt><dd>Consumo a spicchi, insalate, colazioni</dd><dt>Stagione</dt><dd>Da novembre a gennaio</dd></dl>
+        </div>
+        <div class="varieta-box">
+          <span class="eyebrow">Arancia bionda · da spremuta</span>
+          <h4>Bionda Siciliana</h4>
+          <p>L'arancia della tradizione, quella dei giardini di famiglia. Ricchissima di succo, con una buccia profumata e ricca di oli essenziali naturali. Poiché la buccia non subisce trattamenti, è edibile: perfetta da grattugiare su dolci e risotti o da candire.</p>
+          <dl><dt>Gusto</dt><dd>Equilibrato tra dolce e acidulo</dd><dt>Ideale per</dt><dd>Spremute, marmellate, scorze in cucina</dd><dt>Stagione</dt><dd>Inverno, fino a primavera</dd></dl>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ORDINE ================= -->
+<section class="blocco" id="ordina">
+  <div class="wrap">
+    <div class="intesta">
+      <span class="eyebrow">Prenotazione</span>
+      <h2>Prenota il tuo raccolto</h2>
+      <p>Compila i dati di spedizione: al termine verrai indirizzato alla pagina di pagamento sicuro SumUp.</p>
+    </div>
+
+    <div class="ordine-grid">
+      <form class="ordine" id="form-ordine" novalidate>
+        <div class="errore-form" id="errore-form" role="alert"></div>
+
+        <!-- Honeypot anti-spam Web3Forms: deve restare vuoto -->
+        <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+        <fieldset>
+          <legend>1. Cosa desideri ricevere</legend>
+          <div class="scelte" id="scelte-prodotto"><!-- generato da JavaScript --></div>
+        </fieldset>
+
+        <!-- Solo cassetta: data di partenza preferita -->
+        <div class="blocco-condizionale" id="blocco-cassetta" style="margin-bottom:34px">
+          <h4>Quando preferisci la partenza?</h4>
+          <p class="aiuto" style="margin-bottom:14px">La cassetta viene raccolta solo su ordine: serve un preavviso minimo di <b data-calc="giorniPreavviso">7</b> giorni. Prima partenza utile: <b data-calc="primaPartenza">—</b>.</p>
+          <div class="campo">
+            <label class="etichetta" for="dataPartenza">Data di partenza preferita <span class="opz">(facoltativa)</span></label>
+            <input type="date" id="dataPartenza" name="dataPartenza">
+          </div>
+        </div>
+
+        <!-- Solo adozioni: certificato -->
+        <div class="blocco-condizionale" id="blocco-adozione" style="margin-bottom:34px">
+          <h4>Il tuo Certificato di Adozione</h4>
+          <p class="aiuto" style="margin-bottom:14px">Il certificato nominativo verrà inviato via email. Perfetto anche come regalo.</p>
+          <div class="campi">
+            <div class="campo">
+              <label class="etichetta" for="nomeCertificato">Nome e Cognome da incidere sul Certificato di Adozione *</label>
+              <input type="text" id="nomeCertificato" name="nomeCertificato" maxlength="60" autocomplete="off">
+            </div>
+            <div class="campo">
+              <label class="etichetta" for="dedica">Dedica regalo <span class="opz">(facoltativa)</span></label>
+              <textarea id="dedica" name="dedica" maxlength="240" placeholder="Es. “Per Marta, che ogni inverno ci porta il sole di Sicilia.”"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <fieldset>
+          <legend>2. Dati di spedizione</legend>
+          <p class="legend-nota">Il corriere ti contatterà al cellulare il giorno della consegna.</p>
+          <div class="campi">
+            <div class="campo c3"><label class="etichetta" for="nome">Nome *</label><input type="text" id="nome" name="nome" required autocomplete="given-name"></div>
+            <div class="campo c3"><label class="etichetta" for="cognome">Cognome *</label><input type="text" id="cognome" name="cognome" required autocomplete="family-name"></div>
+            <div class="campo"><label class="etichetta" for="indirizzo">Indirizzo e numero civico *</label><input type="text" id="indirizzo" name="indirizzo" required autocomplete="address-line1" placeholder="Es. Corso Magenta 12"></div>
+            <div class="campo"><label class="etichetta" for="presso">Scala / Piano / Presso portineria <span class="opz">(facoltativo)</span></label><input type="text" id="presso" name="presso" autocomplete="address-line2" placeholder="Es. Scala B, 3° piano — lasciare in portineria"></div>
+            <div class="campo c2"><label class="etichetta" for="cap">CAP *</label><input type="text" id="cap" name="cap" required inputmode="numeric" pattern="[0-9]{5}" maxlength="5" autocomplete="postal-code"></div>
+            <div class="campo c3"><label class="etichetta" for="citta">Città *</label><input type="text" id="citta" name="citta" required autocomplete="address-level2"></div>
+            <div class="campo" style="grid-column:span 1"><label class="etichetta" for="provincia">Prov. *</label><input type="text" id="provincia" name="provincia" required maxlength="2" pattern="[A-Za-z]{2}" placeholder="MI" style="text-transform:uppercase"></div>
+            <div class="campo c3"><label class="etichetta" for="cellulare">Cellulare (per il corriere) *</label><input type="tel" id="cellulare" name="cellulare" required autocomplete="tel" pattern="[+0-9 ]{9,16}" placeholder="+39 333 1234567"></div>
+            <div class="campo c3"><label class="etichetta" for="email">Email *</label><input type="email" id="email" name="email" required autocomplete="email"></div>
+            <div class="campo"><label class="etichetta" for="note">Note per la consegna <span class="opz">(facoltative)</span></label><textarea id="note" name="note" maxlength="400" placeholder="Orari preferiti, citofono, indicazioni utili…"></textarea></div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>3. Fatturazione</legend>
+          <label class="spunta"><input type="checkbox" id="vuoleFattura" name="vuoleFattura"><span>Richiedo fattura elettronica</span></label>
+          <div class="blocco-condizionale" id="blocco-fattura" style="margin-top:16px">
+            <div class="campi">
+              <div class="campo"><label class="etichetta" for="intestazione">Intestazione (Nome e Cognome o Ragione Sociale) *</label><input type="text" id="intestazione" name="intestazione"></div>
+              <div class="campo"><label class="etichetta" for="cfPiva">Codice Fiscale / Partita IVA *</label><input type="text" id="cfPiva" name="cfPiva" maxlength="16" style="text-transform:uppercase"></div>
+              <div class="campo c3"><label class="etichetta" for="sdi">Codice Univoco SDI</label><input type="text" id="sdi" name="sdi" maxlength="7" style="text-transform:uppercase" placeholder="7 caratteri"></div>
+              <div class="campo c3"><label class="etichetta" for="pecFattura">oppure PEC</label><input type="email" id="pecFattura" name="pecFattura"></div>
+              <div class="campo"><label class="etichetta" for="indirizzoFattura">Indirizzo di fatturazione <span class="opz">(se diverso dalla spedizione)</span></label><input type="text" id="indirizzoFattura" name="indirizzoFattura"></div>
+              <p class="aiuto campo">Per i privati senza Partita IVA è sufficiente il Codice Fiscale: indica 0000000 come codice SDI.</p>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset style="margin-bottom:26px">
+          <legend>4. Conferma</legend>
+          <label class="spunta"><input type="checkbox" id="privacy" name="privacy" required><span>Ho letto e accetto l'<a id="link-privacy" href="#privacy" target="_blank" rel="noopener">Informativa Privacy</a> e i <a id="link-termini" href="#termini" target="_blank" rel="noopener">Termini e Condizioni di vendita</a>, e prendo atto dell'esclusione del diritto di recesso indicata qui sotto. *</span></label>
+          <p class="legale-box"><b>Esclusione del diritto di recesso.</b> Ai sensi dell'art. 59, comma 1, lettera d) del D.Lgs. 206/2005 (Codice del Consumo), il diritto di recesso è escluso per la fornitura di beni che rischiano di deteriorarsi o scadere rapidamente, come gli agrumi freschi raccolti su ordinazione. In caso di prodotto danneggiato durante il trasporto ti chiediamo di segnalarcelo con una foto entro 24 ore dalla consegna: provvederemo alla sostituzione o al rimborso.</p>
+        </fieldset>
+
+        <button type="submit" class="btn btn-primario invia" id="btn-invia">Conferma prenotazione e procedi al pagamento</button>
+        <p class="sicuro"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Pagamento sicuro con carta tramite SumUp. Non memorizziamo i tuoi dati di pagamento.</p>
+      </form>
+
+      <aside class="riepilogo" aria-live="polite">
+        <span class="eyebrow">Il tuo riepilogo</span>
+        <h3 id="r-nome">—</h3>
+        <p class="r-var" id="r-var"></p>
+        <table><tbody id="r-righe"></tbody></table>
+        <div class="r-tot"><span>Totale</span><b id="r-totale">—</b></div>
+        <p class="r-nota" id="r-nota">Prezzo IVA inclusa.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="blocco" id="faq" style="padding-top:0">
+  <div class="wrap">
+    <div class="intesta"><span class="eyebrow">Domande frequenti</span><h2>Tutto quello che c'è da sapere</h2></div>
+    <div class="faq">
+      <details><summary>Perché devo prenotare con anticipo?</summary><p>Perché non abbiamo magazzini né celle frigorifere: raccogliamo solo ciò che è stato ordinato. Il preavviso ci permette di organizzare la raccolta a mano e la partenza con il corriere, così il frutto arriva da te pochi giorni dopo essere stato sull'albero.</p></details>
+      <details><summary>Come funziona l'adozione di un albero?</summary><p>Con l'adozione ti assicuri il raccolto di un albero per la stagione: ricevi il Certificato di Adozione nominativo e i chili previsti, divisi in più spedizioni nel momento in cui i frutti raggiungono la maturazione. Ti avvisiamo via email prima di ogni partenza.</p></details>
+      <details><summary>Come conservo 25 kg di agrumi?</summary><p>In un luogo fresco, asciutto e areato (cantina, balcone riparato, ripostiglio), lontano da fonti di calore, meglio se non ammassati. Non avendo cere né conservanti, gli agrumi “respirano”: controllali ogni tanto e consuma prima quelli più maturi. Si mantengono ottimi per due o tre settimane.</p></details>
+      <details><summary>Posso regalare un'adozione?</summary><p>Certo: indica nel modulo il nome da riportare sul certificato e, se vuoi, una dedica. Puoi inserire come indirizzo di spedizione quello della persona a cui vuoi fare il regalo.</p></details>
+      <details><summary>E se la cassetta arriva danneggiata?</summary><p>Scrivici con una foto entro 24 ore dalla consegna, via email o WhatsApp: sostituiamo o rimborsiamo la parte danneggiata.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="wrap">
+    <div>
+      <h4 data-cfg="nomeBrand">Agrumi di Sicilia</h4>
+      <p data-cfg="payoff"></p>
+      <p style="margin-top:14px">Scrivici: <a id="f-email" href="#"></a><br>WhatsApp: <a id="f-wa" href="#" target="_blank" rel="noopener"></a></p>
+    </div>
+    <div>
+      <h4>Dati aziendali</h4>
+      <p id="f-ragione"></p>
+      <p>P.IVA <span id="f-piva"></span></p>
+      <p id="f-sede"></p>
+      <p>PEC: <span id="f-pec"></span></p>
+      <p id="f-rea"></p>
+    </div>
+    <div>
+      <h4>Informazioni</h4>
+      <p><a id="f-privacy" href="#privacy">Informativa Privacy</a></p>
+      <p><a id="f-termini" href="#termini">Termini e Condizioni</a></p>
+      <p>Pagamenti sicuri con SumUp</p>
+    </div>
+    <div class="footer-fondo"><span id="f-copy"></span><span>Agrumi raccolti su ordine · Spedizione diretta dal produttore</span></div>
+  </div>
+</footer>
+
+<a class="wa" id="wa-float" href="#" target="_blank" rel="noopener" aria-label="Scrivici su WhatsApp">
+  <svg width="30" height="30" viewBox="0 0 32 32" fill="#fff" aria-hidden="true"><path d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2c2 1.1 4.3 1.7 6.6 1.7 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-2.1 0-4.1-.6-5.9-1.7l-.4-.2-3.8 1.2 1.2-3.7-.3-.4c-1.2-1.8-1.9-3.9-1.9-6 0-5.9 4.9-10.7 11-10.7s11 4.8 11 10.7-4.9 10.8-10.9 10.8zm6-8c-.3-.2-1.9-1-2.2-1.1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.7s1.2 3.2 1.4 3.4c.2.2 2.4 3.6 5.8 5 .8.3 1.4.5 1.9.7.8.3 1.6.2 2.2.1.7-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg>
+</a>
+
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="ov-titolo">
+  <div class="overlay-box" id="overlay-box"></div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var C = window.CONFIG;
+  if(!C){ document.body.insertAdjacentHTML("afterbegin","<p style='background:#c0392b;color:#fff;padding:12px;margin:0'>Errore: config.js non trovato o con un errore di sintassi.</p>"); return; }
+
+  /* ---------- utilità ---------- */
+  var euro = new Intl.NumberFormat("it-IT",{style:"currency",currency:"EUR"});
+  function eur(n){ return euro.format(n); }
+  function r2(n){ return Math.round(n*100)/100; }
+  function kg(n){ return n.toLocaleString("it-IT",{maximumFractionDigits:1}) + " kg"; }
+  function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
+  function $(id){ return document.getElementById(id); }
+  function isoLocale(d){ var m=("0"+(d.getMonth()+1)).slice(-2), g=("0"+d.getDate()).slice(-2); return d.getFullYear()+"-"+m+"-"+g; }
+  function dataLunga(d){ return d.toLocaleDateString("it-IT",{weekday:"long",day:"numeric",month:"long"}); }
+  function linkValido(u){ return typeof u==="string" && /^https?:\/\//i.test(u); }
+
+  /* ---------- MOTORE DI CALCOLO (da config.js) ---------- */
+  var cs = C.cassetta, aa = C.adozioneArance, am = C.adozioneMandarini, G = C.generale, L = C.legale;
+  var oggi = new Date(); oggi.setHours(0,0,0,0);
+  var primaPartenza = new Date(oggi); primaPartenza.setDate(primaPartenza.getDate() + Number(cs.giorniPreavviso||0));
+
+  var kgMand = am.kgPerSpedizione * am.numeroSpedizioni;
+  var P = {
+    cassetta: {
+      chiave:"cassetta", attivo:cs.attivo, tipo:"Cassetta", nome:cs.nome, varieta:cs.varieta,
+      totale: r2(cs.pesoKg * cs.prezzoAlKg), kgTotali: cs.pesoKg, spedizioni:1, kgPerSped: cs.pesoKg,
+      prezzoKg: r2(cs.prezzoAlKg), sumup: cs.sumupUrl, adozione:false
+    },
+    arance: {
+      chiave:"arance", attivo:aa.attivo, tipo:"Adozione", nome:aa.nome, varieta:"Arance Navelina",
+      totale: r2(aa.prezzoTotale), kgTotali: aa.kgTotali, spedizioni: aa.numeroSpedizioni,
+      kgPerSped: aa.kgTotali / aa.numeroSpedizioni, prezzoKg: r2(aa.prezzoTotale / aa.kgTotali),
+      sumup: aa.sumupUrl, adozione:true
+    },
+    mandarini: {
+      chiave:"mandarini", attivo:am.attivo, tipo:"Adozione", nome:am.nome, varieta:"Mandarino Tardivo di Ciaculli",
+      totale: r2(am.prezzoTotale), kgTotali: kgMand, spedizioni: am.numeroSpedizioni,
+      kgPerSped: am.kgPerSpedizione, prezzoKg: r2(am.prezzoTotale / kgMand),
+      sumup: am.sumupUrl, adozione:true
+    }
+  };
+
+  // Punti elenco delle schede (testo generato dai numeri di config.js)
+  P.cassetta.punti = [
+    "<b>"+kg(cs.pesoKg)+"</b> di "+esc(cs.varieta)+", in un'unica spedizione",
+    "Raccolte dall'albero <b>solo su ordine</b>: prenota almeno <b>"+cs.giorniPreavviso+" giorni</b> prima della partenza",
+    "Prima partenza utile: <b>"+esc(dataLunga(primaPartenza))+"</b>",
+    "Zero celle frigorifere, buccia non trattata",
+    "Spese di spedizione: "+esc(cs.speseSpedizione)
+  ];
+  P.arance.punti = [
+    "<b>"+kg(aa.kgTotali)+" totali</b> di Navelina dal tuo albero",
+    "<b>"+aa.numeroSpedizioni+" spedizioni da "+kg(P.arance.kgPerSped)+"</b>, "+esc(aa.periodoSpedizioni),
+    "Prenotazioni aperte da <b>"+esc(aa.meseApertura)+"</b>",
+    "<b>Certificato di Adozione nominativo</b>, ideale da regalare",
+    "Equivale a soli <b>"+eur(P.arance.prezzoKg)+"/kg</b>"
+  ];
+  P.mandarini.punti = [
+    "Varietà <b>Presidio Slow Food</b>, rara e profumatissima",
+    "<b>"+am.numeroSpedizioni+" spedizioni da "+kg(am.kgPerSpedizione)+"</b> ("+esc(am.periodoSpedizioni)+")",
+    "<b>"+kg(kgMand)+" totali</b>, quasi senza semi",
+    "<b>Certificato di Adozione nominativo</b>, ideale da regalare",
+    "Equivale a <b>"+eur(P.mandarini.prezzoKg)+"/kg</b>"
+  ];
+  P.cassetta.badge = {testo:"Più scelta", cls:""};
+  P.arance.badge = {testo:"Miglior prezzo al kg", cls:"verde"};
+  P.mandarini.badge = {testo:"Presidio Slow Food", cls:""};
+
+  // Il badge "miglior prezzo al kg" va al prodotto attivo con prezzo/kg più basso
+  (function(){
+    var best=null; ["cassetta","arance","mandarini"].forEach(function(k){ if(P[k].attivo && (!best || P[k].prezzoKg < P[best].prezzoKg)) best=k; });
+    if(best && best!=="arance"){ P.arance.badge={testo:"Adozione",cls:"verde"}; P[best].badge={testo:"Miglior prezzo al kg",cls:"verde"}; }
+  })();
+
+  /* ---------- testi generali e footer ---------- */
+  document.querySelectorAll("[data-cfg]").forEach(function(el){ var v=G[el.getAttribute("data-cfg")]; if(v) el.textContent=v; });
+  $("sigillo-giorni").textContent = cs.giorniPreavviso;
+  document.querySelectorAll("[data-calc=giorniPreavviso]").forEach(function(el){ el.textContent = cs.giorniPreavviso; });
+  document.querySelectorAll("[data-calc=primaPartenza]").forEach(function(el){ el.textContent = dataLunga(primaPartenza); });
+  var waBase = "https://wa.me/"+String(G.whatsappNumero).replace(/\D/g,"");
+  $("wa-float").href = waBase + "?text=" + encodeURIComponent("Ciao! Vorrei informazioni sugli agrumi.");
+  $("f-wa").href = waBase; $("f-wa").textContent = "+" + String(G.whatsappNumero).replace(/\D/g,"");
+  $("f-email").href = "mailto:"+G.emailContatto; $("f-email").textContent = G.emailContatto;
+  $("f-ragione").textContent = L.ragioneSociale; $("f-piva").textContent = L.partitaIva;
+  $("f-sede").textContent = L.sedeLegale; $("f-pec").textContent = L.pec;
+  $("f-rea").textContent = L.rea ? "REA " + L.rea : "";
+  ["f-privacy","link-privacy"].forEach(function(id){ $(id).href = L.linkPrivacy; });
+  ["f-termini","link-termini"].forEach(function(id){ $(id).href = L.linkTermini; });
+  $("f-copy").textContent = "© " + new Date().getFullYear() + " " + L.ragioneSociale + " — P.IVA " + L.partitaIva;
+
+  /* ---------- schede offerta ---------- */
+  var griglia = $("offerte-griglia"), scelte = $("scelte-prodotto");
+  ["cassetta","arance","mandarini"].forEach(function(k){
+    var p = P[k];
+    var unita = p.adozione ? "equivale a <b>"+eur(p.prezzoKg)+"/kg</b><br>"+kg(p.kgTotali)+" in "+p.spedizioni+" spedizioni"
+                           : "<b>"+eur(p.prezzoKg)+"/kg</b> × "+kg(p.kgTotali);
+    griglia.insertAdjacentHTML("beforeend",
+      '<article class="card'+(k==="arance"?" in-evidenza":"")+(p.attivo?"":" spento")+'">'+
+        '<span class="badge '+p.badge.cls+'">'+esc(p.attivo?p.badge.testo:"Non disponibile")+'</span>'+
+        '<span class="tipo">'+esc(p.tipo)+'</span>'+
+        '<h3>'+esc(p.nome)+'</h3>'+
+        '<p class="varieta">'+esc(p.varieta)+'</p>'+
+        '<div class="prezzo"><span class="tot">'+eur(p.totale)+'</span><span class="kg">'+unita+'</span></div>'+
+        '<ul>'+p.punti.map(function(t){return "<li><span>"+t+"</span></li>";}).join("")+'</ul>'+
+        '<button type="button" class="btn '+(k==="arance"?"btn-primario":"btn-secondario")+'" data-scegli="'+k+'"'+(p.attivo?"":" disabled")+'>'+
+          (p.attivo ? (p.adozione?"Adotta il tuo albero":"Prenota la cassetta") : "Non disponibile")+'</button>'+
+        '<p class="nota">'+(p.adozione?"Certificato nominativo incluso":"Raccolta su ordine · IVA inclusa")+'</p>'+
+      '</article>');
+
+    scelte.insertAdjacentHTML("beforeend",
+      '<label class="scelta"><input type="radio" name="prodotto" value="'+k+'"'+(p.attivo?"":" disabled")+' required>'+
+        '<span><span class="s-nome">'+esc(p.nome)+'</span><span class="s-det">'+
+          (p.adozione ? kg(p.kgTotali)+" in "+p.spedizioni+" spedizioni · "+eur(p.prezzoKg)+"/kg"
+                      : kg(p.kgTotali)+" · "+eur(p.prezzoKg)+"/kg")+
+          (p.attivo?"":" · non disponibile")+'</span></span>'+
+        '<span class="s-prezzo">'+eur(p.totale)+'</span></label>');
+  });
+
+  /* ---------- selezione prodotto e riepilogo ---------- */
+  var form = $("form-ordine"), selezionato = null;
+  var bAdoz = $("blocco-adozione"), bCass = $("blocco-cassetta");
+  $("dataPartenza").min = isoLocale(primaPartenza);
+
+  function riga(a,b){ return "<tr><td>"+a+"</td><td>"+b+"</td></tr>"; }
+
+  function seleziona(k){
+    var p = P[k]; if(!p || !p.attivo) return;
+    selezionato = k;
+    var radio = form.querySelector('input[name=prodotto][value="'+k+'"]'); if(radio) radio.checked = true;
+
+    bAdoz.classList.toggle("visibile", p.adozione);
+    bCass.classList.toggle("visibile", !p.adozione);
+    $("nomeCertificato").required = p.adozione;
+
+    $("r-nome").textContent = p.nome;
+    $("r-var").textContent = p.varieta;
+    var h = "";
+    if(k==="cassetta"){
+      h += riga("Peso cassetta", kg(p.kgTotali));
+      h += riga("Prezzo al kg", eur(p.prezzoKg));
+      h += riga("Calcolo", kg(p.kgTotali)+" × "+eur(p.prezzoKg));
+      h += riga("Spedizioni incluse", "1");
+      h += riga("Prima partenza utile", dataLunga(primaPartenza));
+      h += riga("Spese di spedizione", esc(cs.speseSpedizione));
+    } else {
+      h += riga("Chili totali", kg(p.kgTotali));
+      h += riga("Spedizioni incluse", p.spedizioni+" da "+kg(p.kgPerSped));
+      h += riga("Periodo", esc(k==="arance" ? aa.periodoSpedizioni : am.periodoSpedizioni));
+      h += riga("Prezzo equivalente", eur(p.prezzoKg)+"/kg");
+      h += riga("Certificato di Adozione", "Nominativo, incluso");
+    }
+    $("r-righe").innerHTML = h;
+    $("r-totale").textContent = eur(p.totale);
+    $("r-nota").textContent = "Prezzo IVA inclusa. Dopo la conferma verrai indirizzato al pagamento sicuro SumUp di "+eur(p.totale)+".";
+  }
+
+  griglia.addEventListener("click", function(e){
+    var b = e.target.closest("[data-scegli]"); if(!b) return;
+    seleziona(b.getAttribute("data-scegli"));
+    $("ordina").scrollIntoView({behavior:"smooth", block:"start"});
+  });
+  scelte.addEventListener("change", function(e){ if(e.target.name==="prodotto") seleziona(e.target.value); });
+
+  // Fattura
+  var chkF = $("vuoleFattura"), bF = $("blocco-fattura");
+  chkF.addEventListener("change", function(){
+    bF.classList.toggle("visibile", chkF.checked);
+    $("intestazione").required = chkF.checked; $("cfPiva").required = chkF.checked;
+  });
+
+  // Preselezione: ?p=cassetta | arance | mandarini (utile per link da Instagram/WhatsApp)
+  var qp = new URLSearchParams(location.search).get("p");
+  var iniziale = (qp && P[qp] && P[qp].attivo) ? qp : (["cassetta","arance","mandarini"].filter(function(k){return P[k].attivo;})[0]);
+  if(iniziale) seleziona(iniziale);
+  if(qp && P[qp]) setTimeout(function(){ $("ordina").scrollIntoView(); }, 50);
+
+  /* ---------- invio ---------- */
+  var errBox = $("errore-form"), overlay = $("overlay"), ovBox = $("overlay-box");
+  function mostraErrore(msg){ errBox.innerHTML = msg; errBox.classList.add("visibile"); errBox.scrollIntoView({behavior:"smooth",block:"center"}); }
+  function apriOverlay(html){ ovBox.innerHTML = html; overlay.classList.add("visibile"); }
+  function chiudiOverlay(){ overlay.classList.remove("visibile"); }
+  overlay.addEventListener("click", function(e){ if(e.target.matches("[data-chiudi]")) chiudiOverlay(); });
+
+  function codiceOrdine(){
+    var d=new Date(), s=String(d.getFullYear()).slice(2)+("0"+(d.getMonth()+1)).slice(-2)+("0"+d.getDate()).slice(-2);
+    return "AG-"+s+"-"+Math.random().toString(36).slice(2,6).toUpperCase();
+  }
+
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    errBox.classList.remove("visibile");
+    if(form.botcheck.checked) return; // bot
+
+    if(!selezionato){ mostraErrore("Seleziona il prodotto che desideri ricevere."); return; }
+    $("provincia").value = $("provincia").value.toUpperCase();
+    if(!form.checkValidity()){
+      form.reportValidity();
+      return;
+    }
+    if(chkF.checked && !$("sdi").value.trim() && !$("pecFattura").value.trim()){
+      mostraErrore("Per la fattura elettronica indica il <b>Codice Univoco SDI</b> oppure una <b>PEC</b> (i privati possono indicare 0000000).");
+      $("sdi").focus(); return;
+    }
+    var dp = $("dataPartenza").value;
+    if(selezionato==="cassetta" && dp && dp < $("dataPartenza").min){
+      mostraErrore("La data di partenza deve essere almeno "+cs.giorniPreavviso+" giorni dopo oggi."); $("dataPartenza").focus(); return;
+    }
+
+    var p = P[selezionato], f = form, codice = codiceOrdine();
+    var v = function(n){ return (f[n] && f[n].value || "").trim(); };
+
+    var dati = {
+      access_key: G.web3formsKey,
+      subject: G.emailOggettoOrdini + " — " + p.nome + " — " + eur(p.totale) + " — " + codice,
+      from_name: G.nomeBrand + " (sito)",
+      email: v("email"),
+      "Codice ordine": codice,
+      "Prodotto": p.nome,
+      "Totale da incassare": eur(p.totale),
+      "Chili totali": kg(p.kgTotali),
+      "Numero spedizioni": p.spedizioni,
+      "Kg per spedizione": kg(p.kgPerSped),
+      "Prezzo al kg": eur(p.prezzoKg),
+      "Calcolo": p.adozione ? eur(p.totale)+" / "+kg(p.kgTotali)+" = "+eur(p.prezzoKg)+"/kg" : kg(p.kgTotali)+" x "+eur(p.prezzoKg)+" = "+eur(p.totale),
+      "Link SumUp usato": p.sumup,
+      "Nome": v("nome"), "Cognome": v("cognome"),
+      "Indirizzo": v("indirizzo"), "Scala/Piano/Presso": v("presso") || "-",
+      "CAP": v("cap"), "Città": v("citta"), "Provincia": v("provincia"),
+      "Cellulare": v("cellulare"), "Email cliente": v("email"),
+      "Note consegna": v("note") || "-",
+      "Fattura elettronica": chkF.checked ? "SÌ" : "No",
+      "Privacy e Termini accettati": "Sì, inclusa esclusione recesso art. 59 c.1 lett. d) Cod. Consumo — " + new Date().toLocaleString("it-IT"),
+      "Pagina": location.href
+    };
+    if(selezionato==="cassetta"){
+      dati["Prima partenza utile"] = dataLunga(primaPartenza);
+      dati["Data partenza preferita"] = dp ? dataLunga(new Date(dp+"T00:00:00")) : "Prima utile";
+    } else {
+      dati["Periodo spedizioni"] = selezionato==="arance" ? aa.periodoSpedizioni : am.periodoSpedizioni;
+      dati["Nome sul Certificato"] = v("nomeCertificato");
+      dati["Dedica regalo"] = v("dedica") || "-";
+    }
+    if(chkF.checked){
+      dati["Fattura - Intestazione"] = v("intestazione");
+      dati["Fattura - CF/P.IVA"] = v("cfPiva").toUpperCase();
+      dati["Fattura - Codice SDI"] = v("sdi").toUpperCase() || "-";
+      dati["Fattura - PEC"] = v("pecFattura") || "-";
+      dati["Fattura - Indirizzo"] = v("indirizzoFattura") || "Come spedizione";
+    }
+
+    var btn = $("btn-invia"), testoBtn = btn.textContent;
+    btn.disabled = true; btn.textContent = "Invio in corso…";
+    apriOverlay('<div class="spinner"></div><h3 id="ov-titolo">Registriamo la tua prenotazione…</h3><p>Un attimo, non chiudere la pagina.</p>');
+
+    // MODALITÀ TEST: chiave Web3Forms non ancora inserita in config.js
+    if(!G.web3formsKey || G.web3formsKey.indexOf("INSERISCI")===0){
+      console.log("[MODALITÀ TEST] Dati che verrebbero inviati a Web3Forms:", dati);
+      apriOverlay('<span class="eyebrow">Modalità test</span><h3 id="ov-titolo">Chiave Web3Forms mancante</h3>'+
+        '<p>Inserisci <b>web3formsKey</b> in config.js per ricevere gli ordini via email. I dati dell\'ordine sono stati scritti nella console del browser (F12).</p>'+
+        '<span class="codice">'+codice+'</span><p>Link SumUp: '+(linkValido(p.sumup)?esc(p.sumup):"<b>non ancora configurato</b>")+'</p>'+
+        '<button class="btn btn-secondario" data-chiudi>Chiudi</button>');
+      btn.disabled = false; btn.textContent = testoBtn; return;
+    }
+
+    fetch("https://api.web3forms.com/submit", {
+      method:"POST",
+      headers:{"Content-Type":"application/json","Accept":"application/json"},
+      body: JSON.stringify(dati)
+    })
+    .then(function(r){ return r.json().catch(function(){ return {success:false, message:"Risposta non valida"}; }); })
+    .then(function(res){
+      if(!res.success) throw new Error(res.message || "Invio non riuscito");
+      try{ localStorage.setItem("ultimoOrdine", JSON.stringify({codice:codice, prodotto:p.nome, totale:p.totale, data:new Date().toISOString()})); }catch(_){}
+
+      if(!linkValido(p.sumup)){
+        apriOverlay('<span class="eyebrow">Prenotazione registrata</span><h3 id="ov-titolo">Grazie, '+esc(v("nome"))+'!</h3>'+
+          '<span class="codice">'+codice+'</span><p>Abbiamo ricevuto la tua prenotazione. Ti invieremo a breve il link per il pagamento di <b>'+eur(p.totale)+'</b>.</p>'+
+          '<button class="btn btn-secondario" data-chiudi>Chiudi</button>');
+        btn.disabled = false; btn.textContent = testoBtn; return;
+      }
+      apriOverlay('<span class="eyebrow">Prenotazione registrata</span><h3 id="ov-titolo">Grazie, '+esc(v("nome"))+'!</h3>'+
+        '<p>Il tuo codice prenotazione è</p><span class="codice">'+codice+'</span>'+
+        '<p>Ti stiamo portando al <b>pagamento sicuro SumUp</b> di <b>'+eur(p.totale)+'</b>…</p>'+
+        '<div class="spinner" style="margin-top:14px"></div>'+
+        '<p style="font-size:13px;margin-top:16px">Se non vieni reindirizzato, <a href="'+esc(p.sumup)+'">clicca qui per pagare</a>.</p>');
+      setTimeout(function(){ window.location.href = p.sumup; }, Number(G.attesaPrimaDelPagamentoMs)||2000);
+    })
+    .catch(function(err){
+      console.error(err);
+      chiudiOverlay();
+      btn.disabled = false; btn.textContent = testoBtn;
+      var msg = "Prenotazione "+codice+": "+p.nome+" ("+eur(p.totale)+"). Nome: "+v("nome")+" "+v("cognome");
+      mostraErrore("Non siamo riusciti a registrare la prenotazione (problema di connessione). Riprova tra un istante oppure "+
+        '<a href="'+waBase+"?text="+encodeURIComponent(msg)+'" target="_blank" rel="noopener">scrivici su WhatsApp</a>: completiamo l\'ordine insieme.');
+    });
+  });
+})();
+</script>
+</body>
+</html>
