@@ -116,7 +116,7 @@ window.CONFIG = {
     localita: "Sicilia",
     web3formsKey: "bf4fac6c-8d08-4b95-9eff-c0687ee177f9", // chiave da web3forms.com
     emailOggettoOrdini: "Nuova prenotazione agrumi",
-    whatsappNumero: "393929640134",          // formato internazionale, senza + e senza spazi
+    whatsappNumero: "393519553833",          // formato internazionale, senza + e senza spazi
     emailContatto: "info@tuodominio.it",
     attesaPrimaDelPagamentoMs: 2500          // ms in cui il cliente vede il codice ordine
   },
