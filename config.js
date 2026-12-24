@@ -3,7 +3,7 @@
    --------------------------------------------------------------------------
    Questo è l'UNICO file da modificare per cambiare prezzi, pesi, spedizioni,
    link di pagamento SumUp, foto e dati aziendali. Il sito calcola da solo:
-     - il prezzo al kg di ogni prodotto (es. 49,90 € / 25 kg = 2,00 €/kg)
+     - il prezzo al kg di ogni prodotto (es. 49,90 € / 27 kg = 1,85 €/kg)
      - kg totali e kg per spedizione delle adozioni
      - la prima data di partenza utile (oggi + giorni di preavviso)
      - il badge "Miglior prezzo al kg" sul prodotto più conveniente
@@ -26,8 +26,9 @@ window.CONFIG = {
      Scrivi il prezzo finale: il prezzo al kg lo calcola il sito.
      ------------------------------------------------------------------------ */
   cassette: {
-    pesoKg: 25,                   // peso di ogni cassetta in kg
+    pesoKg: 27,                   // peso di ogni cassetta in kg
     giorniPreavviso: 5,           // giorni minimi tra ordine e partenza (raccolta su ordine)
+    giorniMassimiPartenza: 14,    // il cliente può scegliere la partenza fino a questi giorni dall'ordine
     speseSpedizione: "Spedizione inclusa",  // testo mostrato al cliente
     tipoPredefinito: "mista",     // tipo mostrato per primo: "spremuta", "mista" o "tavola"
 
@@ -67,7 +68,7 @@ window.CONFIG = {
     attivo: true,
     nome: "Adotta un Albero di Arance Washington Navel",
     prezzoTotale: 94.90,          // prezzo dell'adozione IVA e spedizioni incluse
-    kgTotali: 50,                 // kg complessivi nella stagione
+    kgTotali: 54,                 // kg complessivi nella stagione
     numeroSpedizioni: 2,          // in quante spedizioni dividere i kg
     meseApertura: "Ottobre",
     periodoSpedizioni: "a maturazione raggiunta, tra dicembre e gennaio",
@@ -82,7 +83,7 @@ window.CONFIG = {
     attivo: true,
     nome: "Adotta un Albero di Mandarino Tardivo dei Ciaculli",
     prezzoTotale: 89.90,
-    kgPerSpedizione: 15,
+    kgPerSpedizione: 17,
     numeroSpedizioni: 2,
     periodoSpedizioni: "Febbraio e Marzo",
     sumupUrl: "https://pay.sumup.com/r/s/Q22ZKLZQ"
@@ -138,7 +139,8 @@ window.CONFIG = {
       eyebrow: "Oggi",
       titolo: "Risalaimi, la terra dell'acqua",
       testo: "Il nostro agrumeto si trova a Risalaimi, nel territorio di Misilmeri, accanto a un antico ponte arabo e a una delle sorgenti più importanti del Palermitano. È la stessa acqua che, mille anni fa, rese possibili i giardini dell'emiro: ancora oggi scorre limpida e dà vita ai nostri alberi.\n\nLe arance dolci arrivarono più tardi, tra Quattrocento e Cinquecento, e il mandarino nell'Ottocento. Ma la terra, l'acqua e la cura sono quelle di sempre: ogni frutto che ti spediamo viene raccolto a mano, solo quando lo ordini.",
-      citazione: "Gli arabi ci hanno lasciato gli agrumi e l'acqua. A noi il compito di custodirli."
+      citazione: "Gli arabi ci hanno lasciato gli agrumi e l'acqua. A noi il compito di custodirli.",
+      didascaliaPonte: "Il ponte arabo di Risalaimi, accanto al nostro agrumeto"   // lasciare vuoto per nascondere il disegno
     }
   },
 

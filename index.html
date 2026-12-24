@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Agrumi di Costanza — Agrumi di Misilmeri raccolti su prenotazione</title>
-<meta name="description" content="Arance Washington Navel, Bionda Siciliana e Mandarino Tardivo dei Ciaculli raccolti solo su ordine e spediti direttamente dal nostro agrumeto di Risalaimi, a Misilmeri (Palermo). Cassette da 25 kg e adozioni di alberi con certificato nominativo.">
+<meta name="description" content="Arance Washington Navel, Bionda Siciliana e Mandarino Tardivo dei Ciaculli raccolti solo su ordine e spediti direttamente dal nostro agrumeto di Risalaimi, a Misilmeri (Palermo). Cassette da 27 kg e adozioni di alberi con certificato nominativo.">
 <meta property="og:title" content="Agrumi di Costanza — raccolti solo quando li ordini">
 <meta property="og:description" content="Filiera cortissima, zero celle frigorifere, spedizione diretta dall'agrumeto.">
 <meta property="og:type" content="website">
@@ -17,7 +17,7 @@
 
 <!-- Tutti i prezzi e i link si modificano SOLO in config.js
      (cambia il numero dopo ?v= quando aggiorni config.js, per evitare cache del browser) -->
-<script src="config.js?v=4"></script>
+<script src="config.js?v=7"></script>
 
 <style>
   :root{
@@ -161,6 +161,10 @@
   .oggi h3{font-size:clamp(32px,3.6vw,46px);margin:12px 0 20px}
   .oggi p{margin:0 0 16px}
   .oggi .citazione{margin:0;font-size:27px}
+  .ponte{margin:0 0 30px}
+  .ponte svg{display:block;width:100%;height:auto;border-radius:18px;box-shadow:0 18px 40px -24px rgba(47,58,36,.55)}
+  .ponte figcaption{margin-top:10px;font-size:13px;letter-spacing:.04em;color:var(--oro-testo)}
+  .oggi .ponte + .citazione{font-size:23px}
   @media (max-width:900px){.capitoli{grid-template-columns:1fr;gap:34px}.oggi{grid-template-columns:1fr;gap:28px;padding:34px 24px;margin-top:56px}}
   .storia{background:var(--crema)}
   .storia-grid{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:start}
@@ -197,7 +201,7 @@
   @media (max-width:620px){.c3,.c2,.c4{grid-column:span 6}form.ordine{padding:26px 20px}}
   label.etichetta{font-size:13.5px;font-weight:700;color:var(--ulivo)}
   label.etichetta .opz{font-weight:500;color:#66675B}
-  input[type=text],input[type=email],input[type=tel],input[type=date],textarea{font:500 16px/1.4 var(--sans);color:var(--inchiostro);background:#fff;border:1.5px solid var(--linea);border-radius:10px;padding:13px 14px;width:100%;transition:border-color .15s, box-shadow .15s}
+  input[type=text],input[type=email],input[type=tel],input[type=date],select,textarea{font:500 16px/1.4 var(--sans);color:var(--inchiostro);background:#fff;border:1.5px solid var(--linea);border-radius:10px;padding:13px 14px;width:100%;transition:border-color .15s, box-shadow .15s}
   textarea{min-height:84px;resize:vertical}
   input:focus,textarea:focus{outline:0;border-color:var(--ulivo-2);box-shadow:0 0 0 4px rgba(76,91,51,.12)}
   input:user-invalid,textarea:user-invalid{border-color:#C0392B}
@@ -368,7 +372,62 @@
         <h3 id="or-oggi-titolo"></h3>
         <div id="or-oggi-testo"></div>
       </div>
-      <blockquote class="citazione" id="or-oggi-citazione"></blockquote>
+      <div class="oggi-lato">
+        <figure class="ponte" id="or-ponte">
+          <svg viewBox="0 0 480 320" role="img" aria-labelledby="ponte-titolo">
+            <title id="ponte-titolo">Disegno del ponte arabo di Risalaimi: un grande arco di pietra sul torrente, con gli agrumeti e le montagne alle spalle</title>
+            <defs>
+              <linearGradient id="pn-cielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6ECD6"/><stop offset="1" stop-color="#EAD9B2"/></linearGradient>
+              <linearGradient id="pn-pietra" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E8DAB8"/><stop offset="1" stop-color="#C6AF84"/></linearGradient>
+              <linearGradient id="pn-sottoarco" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7C8F5A"/><stop offset="1" stop-color="#46573A"/></linearGradient>
+              <linearGradient id="pn-acqua" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C3D0C4"/><stop offset="1" stop-color="#7E9A8C"/></linearGradient>
+              <clipPath id="pn-cornice"><rect width="480" height="320" rx="18"/></clipPath>
+            </defs>
+            <g clip-path="url(#pn-cornice)">
+              <rect width="480" height="320" fill="url(#pn-cielo)"/>
+              <circle cx="408" cy="40" r="20" fill="#F9E7C0"/>
+              <path d="M0 98 C40 70 90 62 140 82 C168 94 190 100 208 98 L215 74 L221 70 L228 84 L236 98 C268 96 300 84 330 70 C356 58 382 44 410 54 C440 64 460 50 480 52 L480 210 L0 210Z" fill="#C6C098"/>
+              <path d="M208 98 L215 74 L221 70 L228 84 L236 98Z" fill="#8C7E5C"/>
+              <g fill="#F3E8CF" stroke="#9C8458" stroke-width=".6"><rect x="176" y="92" width="7" height="5"/><rect x="186" y="90" width="6" height="7"/><rect x="196" y="93" width="6" height="5"/><rect x="240" y="93" width="7" height="5"/><rect x="250" y="91" width="6" height="6"/><rect x="260" y="94" width="6" height="4"/></g>
+              <path d="M372 210 L398 104 L424 80 L452 64 L480 68 L480 210Z" fill="#A2A27C"/>
+              <path d="M398 104 L424 80 L414 150 L404 210 L372 210Z" fill="#8D8E6A"/>
+              <path d="M0 136 C80 118 160 128 240 122 C320 116 400 130 480 120 L480 240 L0 240Z" fill="#A9B47E"/>
+              <g fill="#4C5B33"><circle cx="8" cy="142" r="9"/><circle cx="22" cy="145" r="8"/><circle cx="36" cy="142" r="8"/><circle cx="50" cy="145" r="9"/><circle cx="64" cy="142" r="8"/><circle cx="78" cy="145" r="8"/><circle cx="92" cy="142" r="9"/><circle cx="106" cy="145" r="8"/><circle cx="120" cy="142" r="8"/><circle cx="134" cy="145" r="9"/><circle cx="148" cy="142" r="8"/><circle cx="352" cy="138" r="9"/><circle cx="366" cy="141" r="8"/><circle cx="380" cy="138" r="8"/><circle cx="394" cy="141" r="9"/><circle cx="408" cy="138" r="8"/><circle cx="422" cy="141" r="8"/><circle cx="436" cy="138" r="9"/><circle cx="450" cy="141" r="8"/><circle cx="464" cy="138" r="8"/><circle cx="478" cy="141" r="9"/></g>
+              <g fill="#56663A"><circle cx="14" cy="160" r="9"/><circle cx="29" cy="163" r="8"/><circle cx="44" cy="160" r="8"/><circle cx="59" cy="163" r="9"/><circle cx="74" cy="160" r="8"/><circle cx="89" cy="163" r="8"/><circle cx="104" cy="160" r="9"/><circle cx="119" cy="163" r="8"/><circle cx="392" cy="156" r="9"/><circle cx="407" cy="159" r="8"/><circle cx="422" cy="156" r="8"/><circle cx="437" cy="159" r="9"/><circle cx="452" cy="156" r="8"/><circle cx="467" cy="159" r="8"/></g>
+              <g fill="#D9611E"><circle cx="6" cy="140" r="1.9"/><circle cx="34" cy="140" r="1.9"/><circle cx="62" cy="140" r="1.9"/><circle cx="90" cy="140" r="1.9"/><circle cx="118" cy="140" r="1.9"/><circle cx="146" cy="140" r="1.9"/><circle cx="350" cy="136" r="1.9"/><circle cx="378" cy="136" r="1.9"/><circle cx="406" cy="136" r="1.9"/><circle cx="434" cy="136" r="1.9"/><circle cx="462" cy="136" r="1.9"/><circle cx="12" cy="158" r="1.9"/><circle cx="42" cy="158" r="1.9"/><circle cx="72" cy="158" r="1.9"/><circle cx="102" cy="158" r="1.9"/><circle cx="390" cy="154" r="1.9"/><circle cx="420" cy="154" r="1.9"/><circle cx="450" cy="154" r="1.9"/></g>
+              <path d="M22 284 L22 178 Q250 98 468 170 L468 284Z" fill="url(#pn-pietra)" stroke="#6E5A36" stroke-width="1.8"/>
+              <path d="M18 178 Q250 96 472 170" fill="none" stroke="#F0E5C9" stroke-width="8" stroke-linecap="round"/>
+              <path d="M20 185 Q250 104 470 177" fill="none" stroke="#6E5A36" stroke-width="1.3" opacity=".5"/>
+              <g stroke="#9C8458" stroke-width="1.3" stroke-linecap="round" opacity=".5">
+                <path d="M40 206 h24"/><path d="M74 220 h20"/><path d="M36 236 h28"/><path d="M92 198 h14"/><path d="M48 256 h22"/><path d="M406 196 h24"/><path d="M420 214 h26"/><path d="M400 232 h20"/><path d="M430 250 h22"/>
+              </g>
+              <g fill="none" stroke="#5E7046" stroke-width="1.6" stroke-linecap="round" opacity=".85">
+                <path d="M412 184 c-4 9 -2 17 -6 26"/><path d="M426 182 c2 10 -1 16 2 24"/><path d="M440 186 c-3 8 0 14 -3 20"/><path d="M70 196 c-3 8 0 14 -3 22"/>
+              </g>
+              <path d="M122 284 C122 200 182 154 250 148 C318 154 378 200 378 284" fill="none" stroke="#DDCAA0" stroke-width="13"/>
+              <path d="M128 284 C128 204 185 160 250 154 C315 160 372 204 372 284" fill="none" stroke="#7A6440" stroke-width="13" stroke-dasharray="1.6 9.4" opacity=".7"/>
+              <path d="M134 286 C134 208 188 166 250 160 C312 166 366 208 366 286Z" fill="url(#pn-sottoarco)"/>
+              <g fill="#5F7448"><circle cx="186" cy="246" r="16"/><circle cx="208" cy="236" r="14"/><circle cx="302" cy="240" r="15"/><circle cx="326" cy="250" r="17"/><circle cx="168" cy="268" r="16"/><circle cx="344" cy="270" r="16"/></g>
+              <path d="M240 286 C244 266 250 248 256 236 C260 252 264 270 268 286Z" fill="url(#pn-acqua)"/>
+              <path d="M250 160 C222 168 192 190 176 236" fill="none" stroke="#2F3A24" stroke-width="9" opacity=".2"/>
+              <path d="M0 284 L480 284 L480 320 L0 320Z" fill="#8F8960"/>
+              <path d="M0 274 C60 266 120 270 162 284 C188 294 202 306 210 320 L0 320Z" fill="#6F8350"/>
+              <path d="M338 284 C376 270 430 264 480 268 L480 320 L292 320 C298 304 314 292 338 284Z" fill="#CDB98A"/>
+              <path d="M236 284 C228 296 214 308 202 320 L274 320 C270 306 268 294 268 284Z" fill="url(#pn-acqua)"/>
+              <g stroke="#F6ECD6" stroke-width="1.5" stroke-linecap="round" fill="none" opacity=".75"><path d="M236 300 q8 -3 16 0"/><path d="M224 314 q10 -3 20 0"/><path d="M248 268 q5 -2 10 0"/></g>
+              <path d="M214 290 C220 280 236 280 240 290 C236 298 220 298 214 290Z" fill="#DAD1C2" stroke="#9C8458" stroke-width="1"/>
+              <g fill="none" stroke="#4C5B33" stroke-width="2" stroke-linecap="round">
+                <path d="M16 320 l6 -42"/><path d="M28 320 l-3 -50"/><path d="M40 320 l8 -38"/><path d="M82 320 l-4 -46"/><path d="M96 320 l5 -36"/><path d="M134 320 l-2 -40"/><path d="M152 320 l6 -32"/><path d="M174 320 l-5 -28"/><path d="M192 320 l3 -20"/>
+              </g>
+              <g fill="none" stroke="#A08A5C" stroke-width="1.6" stroke-linecap="round" opacity=".9">
+                <path d="M300 320 l-3 -24"/><path d="M318 320 l4 -32"/><path d="M340 320 l-2 -30"/><path d="M362 320 l5 -36"/><path d="M386 320 l-3 -32"/><path d="M410 320 l4 -38"/><path d="M436 320 l-2 -30"/><path d="M460 320 l4 -34"/>
+              </g>
+            </g>
+          </svg>
+          <figcaption id="or-ponte-didascalia"></figcaption>
+        </figure>
+        <blockquote class="citazione" id="or-oggi-citazione"></blockquote>
+      </div>
     </div>
   </div>
 </section>
@@ -445,10 +504,10 @@
         <!-- Solo cassetta: data di partenza preferita -->
         <div class="blocco-condizionale" id="blocco-cassetta" style="margin-bottom:34px">
           <h4>Quando preferisci la partenza?</h4>
-          <p class="aiuto" style="margin-bottom:14px">La cassetta viene raccolta solo su ordine: serve un preavviso minimo di <b data-calc="giorniPreavviso">7</b> giorni. Prima partenza utile: <b data-calc="primaPartenza">—</b>.</p>
+          <p class="aiuto" style="margin-bottom:14px">La cassetta viene raccolta solo su ordine: serve un preavviso minimo di <b data-calc="giorniPreavviso">7</b> giorni. Puoi scegliere un giorno lavorativo entro <b data-calc="giorniMassimi">14</b> giorni dall'ordine.</p>
           <div class="campo">
             <label class="etichetta" for="dataPartenza">Data di partenza preferita <span class="opz">(facoltativa)</span></label>
-            <input type="date" id="dataPartenza" name="dataPartenza">
+            <select id="dataPartenza" name="dataPartenza"><option value="">Prima possibile</option></select>
           </div>
         </div>
 
@@ -530,7 +589,7 @@
       <details><summary>Perché devo prenotare con anticipo?</summary><p>Perché non abbiamo magazzini né celle frigorifere: raccogliamo solo ciò che è stato ordinato. Il preavviso ci permette di organizzare la raccolta a mano e la partenza con il corriere, così il frutto arriva da te pochi giorni dopo essere stato sull'albero.</p></details>
       <details><summary>Che differenza c'è tra arance da tavola e da spremuta?</summary><p>Le arance da tavola (Washington Navel) sono dolci, croccanti e senza semi: si sbucciano facilmente e si mangiano a spicchi. Quelle da spremuta (Bionda Siciliana) hanno più succo e una buccia profumata, ideale anche in cucina. Se non sai scegliere, la cassetta mista le contiene entrambe.</p></details>
       <details><summary>Come funziona l'adozione di un albero?</summary><p>Con l'adozione ti assicuri il raccolto di un albero per la stagione: ricevi il Certificato di Adozione nominativo e i chili previsti, divisi in più spedizioni nel momento in cui i frutti raggiungono la maturazione. Ti avvisiamo via email prima di ogni partenza.</p></details>
-      <details><summary>Come conservo 25 kg di agrumi?</summary><p>In un luogo fresco, asciutto e areato (cantina, balcone riparato, ripostiglio), lontano da fonti di calore, meglio se non ammassati. Non avendo cere né conservanti, gli agrumi “respirano”: controllali ogni tanto e consuma prima quelli più maturi. Si mantengono ottimi per due o tre settimane.</p></details>
+      <details><summary>Come conservo una cassetta di agrumi?</summary><p>In un luogo fresco, asciutto e areato (cantina, balcone riparato, ripostiglio), lontano da fonti di calore, meglio se non ammassati. Non avendo cere né conservanti, gli agrumi “respirano”: controllali ogni tanto e consuma prima quelli più maturi. Si mantengono ottimi per due o tre settimane.</p></details>
       <details><summary>Posso regalare un'adozione?</summary><p>Certo: indica nel modulo il nome da riportare sul certificato e, se vuoi, una dedica. Puoi inserire come indirizzo di spedizione quello della persona a cui vuoi fare il regalo.</p></details>
       <details><summary>E se la cassetta arriva danneggiata?</summary><p>Scrivici con una foto entro 24 ore dalla consegna, via email o WhatsApp: sostituiamo o rimborsiamo la parte danneggiata.</p></details>
     </div>
@@ -656,6 +715,7 @@
     $("or-oggi-eyebrow").textContent = O.eyebrow || "";
     $("or-oggi-titolo").textContent = O.titolo || "";
     $("or-oggi-testo").innerHTML = paragrafi(O.testo);
+    if(O.didascaliaPonte) $("or-ponte-didascalia").textContent = O.didascaliaPonte; else $("or-ponte").hidden = true;
     if(O.citazione) $("or-oggi-citazione").textContent = "“" + O.citazione + "”"; else $("or-oggi-citazione").hidden = true;
     $("origini").hidden = false;
   } else {
@@ -663,6 +723,7 @@
   }
   document.querySelectorAll("[data-cfg]").forEach(function(el){ var v=G[el.getAttribute("data-cfg")]; if(v) el.textContent=v; });
   document.querySelectorAll("[data-calc=giorniPreavviso]").forEach(function(el){ el.textContent = CS.giorniPreavviso; });
+  document.querySelectorAll("[data-calc=giorniMassimi]").forEach(function(el){ el.textContent = CS.giorniMassimiPartenza||14; });
   document.querySelectorAll("[data-calc=primaPartenza]").forEach(function(el){ el.textContent = dataLunga(primaPartenza); });
   var waBase = "https://wa.me/"+String(G.whatsappNumero).replace(/\D/g,"");
   $("wa-float").href = waBase + "?text=" + encodeURIComponent("Ciao! Vorrei informazioni sugli agrumi.");
@@ -772,7 +833,17 @@
   /* ---------- selezione prodotto e riepilogo ---------- */
   var form = $("form-ordine"), selezionato = null;
   var bAdoz = $("blocco-adozione"), bCass = $("blocco-cassetta");
-  $("dataPartenza").min = isoLocale(primaPartenza);
+  /* date di partenza: solo giorni lavorativi tra la prima utile e il massimo */
+  (function(){
+    var sel = $("dataPartenza"), fine = new Date(oggi);
+    fine.setDate(fine.getDate() + Number(CS.giorniMassimiPartenza||14));
+    sel.options[0].textContent = "Prima possibile (" + dataLunga(primaPartenza) + " o poco dopo)";
+    for(var d = new Date(primaPartenza); d <= fine; d.setDate(d.getDate()+1)){
+      var festivi = ["01-01","01-06","04-25","05-01","06-02","08-15","11-01","12-08","12-25","12-26"];
+      if(d.getDay()===0 || d.getDay()===6 || festivi.indexOf(isoLocale(d).slice(5))>=0) continue;
+      var o = document.createElement("option"); o.value = isoLocale(d); o.textContent = dataLunga(d); sel.appendChild(o);
+    }
+  })();
   function riga(a,b){ return "<tr><td>"+a+"</td><td>"+b+"</td></tr>"; }
 
   function seleziona(k){
@@ -851,9 +922,6 @@
       $("sdi").focus(); return;
     }
     var dp = $("dataPartenza").value;
-    if(P[selezionato].cassetta && dp && dp < $("dataPartenza").min){
-      mostraErrore("La data di partenza deve essere almeno "+CS.giorniPreavviso+" giorni dopo oggi."); $("dataPartenza").focus(); return;
-    }
 
     var p = P[selezionato], f = form, codice = codiceOrdine();
     var v = function(n){ return (f[n] && f[n].value || "").trim(); };
