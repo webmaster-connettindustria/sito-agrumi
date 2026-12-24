@@ -72,7 +72,7 @@ window.CONFIG = {
     nomeBrand: "Agrumi di Sicilia",          // nome mostrato in alto e nei titoli
     payoff: "Dall'albero alla tua tavola",
     localita: "Sicilia",                     // es. "Ciaculli, Palermo"
-    web3formsKey: "INSERISCI_CHIAVE_WEB3FORMS", // chiave da web3forms.com (gratuita)
+    web3formsKey: "311e6e2b-b42c-4cc4-abf9-13e24fc8ecce", // chiave da web3forms.com (gratuita)
     emailOggettoOrdini: "Nuova prenotazione agrumi",
     whatsappNumero: "393929640134",          // formato internazionale, senza + e senza spazi
     emailContatto: "info@tuodominio.it",
