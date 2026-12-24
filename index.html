@@ -17,7 +17,7 @@
 
 <!-- Tutti i prezzi e i link si modificano SOLO in config.js
      (cambia il numero dopo ?v= quando aggiorni config.js, per evitare cache del browser) -->
-<script src="config.js?v=1"></script>
+<script src="config.js?v=2"></script>
 
 <style>
   :root{
@@ -127,6 +127,22 @@
   .card.spento{opacity:.62}
   .card .nota{font-size:12.5px;text-align:center;margin-top:12px;color:#5F6054}
   @media (max-width:980px){.offerte{grid-template-columns:1fr;max-width:520px;margin:0 auto}}
+  .tipi-cassetta{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:#F1E9D6;border-radius:999px;padding:4px;margin:4px 0 18px}
+  .tipi-cassetta button{border:0;background:transparent;border-radius:999px;padding:9px 6px;font:700 13px/1 var(--sans);color:var(--ulivo);cursor:pointer}
+  .tipi-cassetta button[aria-pressed=true]{background:var(--ulivo);color:#fff}
+  .tipi-cassetta button:disabled{opacity:.4;cursor:not-allowed}
+  .card .descr{font-size:14.5px;margin:-12px 0 18px;min-height:44px}
+  .chip{display:inline-block;background:#E6EDDC;color:var(--ulivo);font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;margin-top:6px}
+  .scelte-gruppo{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--terracotta);margin:8px 0 -2px}
+
+  /* ---------- GALLERIA ---------- */
+  .galleria{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .galleria figure{margin:0;background:var(--carta);border:1px solid var(--linea);border-radius:var(--r);overflow:hidden}
+  .galleria img{width:100%;aspect-ratio:4/3;object-fit:cover}
+  .galleria figcaption{padding:12px 16px;font-size:14px;color:var(--testo)}
+  @media (max-width:820px){.galleria{grid-template-columns:1fr 1fr}}
+  @media (max-width:520px){.galleria{grid-template-columns:1fr}}
+  .hero-arte img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 
   /* ---------- STORIA ---------- */
   .storia{background:var(--crema)}
@@ -293,7 +309,7 @@
           <path d="M112 226 l0 -8" stroke="#4C5B33" stroke-width="4" stroke-linecap="round"/>
         </svg>
       </div>
-      <div class="sigillo"><span><b id="sigillo-giorni">7</b>giorni dalla<br>raccolta</span></div>
+      <div class="sigillo"><span><b>0</b>giorni in<br>cella frigo</span></div>
     </div>
   </div>
 </section>
@@ -313,7 +329,7 @@
     <div class="intesta">
       <span class="eyebrow">Le offerte di stagione</span>
       <h2>Tre modi per portare la Sicilia a casa</h2>
-      <p>Prezzi trasparenti, calcolati al chilo. Nessun costo nascosto, nessun abbonamento.</p>
+      <p>Prezzi trasparenti, con il prezzo al chilo sempre in vista. Spedizione inclusa, nessun abbonamento.</p>
     </div>
     <div class="offerte" id="offerte-griglia"><!-- generato da JavaScript usando config.js --></div>
   </div>
@@ -353,6 +369,17 @@
         </div>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- ================= GALLERIA (compare solo se ci sono foto in config.js) ================= -->
+<section class="blocco" id="galleria" hidden>
+  <div class="wrap">
+    <div class="intesta">
+      <span class="eyebrow">Dal nostro agrumeto</span>
+      <h2>Dove nascono le tue arance</h2>
+    </div>
+    <div class="galleria" id="galleria-griglia"></div>
   </div>
 </section>
 
@@ -463,6 +490,7 @@
     <div class="intesta"><span class="eyebrow">Domande frequenti</span><h2>Tutto quello che c'è da sapere</h2></div>
     <div class="faq">
       <details><summary>Perché devo prenotare con anticipo?</summary><p>Perché non abbiamo magazzini né celle frigorifere: raccogliamo solo ciò che è stato ordinato. Il preavviso ci permette di organizzare la raccolta a mano e la partenza con il corriere, così il frutto arriva da te pochi giorni dopo essere stato sull'albero.</p></details>
+      <details><summary>Che differenza c'è tra arance da tavola e da spremuta?</summary><p>Le arance da tavola (Navelina) sono dolci, croccanti e senza semi: si sbucciano facilmente e si mangiano a spicchi. Quelle da spremuta (Bionda Siciliana) hanno più succo e una buccia profumata, ideale anche in cucina. Se non sai scegliere, la cassetta mista le contiene entrambe.</p></details>
       <details><summary>Come funziona l'adozione di un albero?</summary><p>Con l'adozione ti assicuri il raccolto di un albero per la stagione: ricevi il Certificato di Adozione nominativo e i chili previsti, divisi in più spedizioni nel momento in cui i frutti raggiungono la maturazione. Ti avvisiamo via email prima di ogni partenza.</p></details>
       <details><summary>Come conservo 25 kg di agrumi?</summary><p>In un luogo fresco, asciutto e areato (cantina, balcone riparato, ripostiglio), lontano da fonti di calore, meglio se non ammassati. Non avendo cere né conservanti, gli agrumi “respirano”: controllali ogni tanto e consuma prima quelli più maturi. Si mantengono ottimi per due o tre settimane.</p></details>
       <details><summary>Posso regalare un'adozione?</summary><p>Certo: indica nel modulo il nome da riportare sul certificato e, se vuoi, una dedica. Puoi inserire come indirizzo di spedizione quello della persona a cui vuoi fare il regalo.</p></details>
@@ -510,7 +538,7 @@
 (function(){
   "use strict";
   var C = window.CONFIG;
-  if(!C){ document.body.insertAdjacentHTML("afterbegin","<p style='background:#c0392b;color:#fff;padding:12px;margin:0'>Errore: config.js non trovato o con un errore di sintassi.</p>"); return; }
+  if(!C || !C.cassette){ document.body.insertAdjacentHTML("afterbegin","<p style='background:#c0392b;color:#fff;padding:12px;margin:0'>Errore: config.js non trovato, con un errore di sintassi o in un formato vecchio.</p>"); return; }
 
   /* ---------- utilità ---------- */
   var euro = new Intl.NumberFormat("it-IT",{style:"currency",currency:"EUR"});
@@ -524,67 +552,59 @@
   function linkValido(u){ return typeof u==="string" && /^https?:\/\//i.test(u); }
 
   /* ---------- MOTORE DI CALCOLO (da config.js) ---------- */
-  var cs = C.cassetta, aa = C.adozioneArance, am = C.adozioneMandarini, G = C.generale, L = C.legale;
+  var CS = C.cassette, aa = C.adozioneArance, am = C.adozioneMandarini, G = C.generale, L = C.legale, F = C.foto || {};
   var oggi = new Date(); oggi.setHours(0,0,0,0);
-  var primaPartenza = new Date(oggi); primaPartenza.setDate(primaPartenza.getDate() + Number(cs.giorniPreavviso||0));
+  var primaPartenza = new Date(oggi); primaPartenza.setDate(primaPartenza.getDate() + Number(CS.giorniPreavviso||0));
+  var TIPI = ["spremuta","mista","tavola"];
+  var ETICHETTE = {spremuta:"Spremuta", mista:"Mista", tavola:"Tavola"};
 
+  var P = {};
+  TIPI.forEach(function(t){
+    var c = CS.tipi[t];
+    P[t] = {
+      chiave:t, attivo:c.attivo, tipo:"Cassetta", nome:c.nome, varieta:c.varieta, descrizione:c.descrizione,
+      totale:r2(c.prezzoTotale), kgTotali:CS.pesoKg, spedizioni:1, kgPerSped:CS.pesoKg,
+      prezzoKg:r2(c.prezzoTotale/CS.pesoKg), sumup:c.sumupUrl, adozione:false, cassetta:true
+    };
+  });
   var kgMand = am.kgPerSpedizione * am.numeroSpedizioni;
-  var P = {
-    cassetta: {
-      chiave:"cassetta", attivo:cs.attivo, tipo:"Cassetta", nome:cs.nome, varieta:cs.varieta,
-      totale: r2(cs.pesoKg * cs.prezzoAlKg), kgTotali: cs.pesoKg, spedizioni:1, kgPerSped: cs.pesoKg,
-      prezzoKg: r2(cs.prezzoAlKg), sumup: cs.sumupUrl, adozione:false
-    },
-    arance: {
-      chiave:"arance", attivo:aa.attivo, tipo:"Adozione", nome:aa.nome, varieta:"Arance Navelina",
-      totale: r2(aa.prezzoTotale), kgTotali: aa.kgTotali, spedizioni: aa.numeroSpedizioni,
-      kgPerSped: aa.kgTotali / aa.numeroSpedizioni, prezzoKg: r2(aa.prezzoTotale / aa.kgTotali),
-      sumup: aa.sumupUrl, adozione:true
-    },
-    mandarini: {
-      chiave:"mandarini", attivo:am.attivo, tipo:"Adozione", nome:am.nome, varieta:"Mandarino Tardivo di Ciaculli",
-      totale: r2(am.prezzoTotale), kgTotali: kgMand, spedizioni: am.numeroSpedizioni,
-      kgPerSped: am.kgPerSpedizione, prezzoKg: r2(am.prezzoTotale / kgMand),
-      sumup: am.sumupUrl, adozione:true
-    }
+  P.arance = {
+    chiave:"arance", attivo:aa.attivo, tipo:"Adozione", nome:aa.nome, varieta:"Arance Navelina",
+    totale:r2(aa.prezzoTotale), kgTotali:aa.kgTotali, spedizioni:aa.numeroSpedizioni,
+    kgPerSped:aa.kgTotali/aa.numeroSpedizioni, prezzoKg:r2(aa.prezzoTotale/aa.kgTotali),
+    sumup:aa.sumupUrl, adozione:true, periodo:aa.periodoSpedizioni
   };
+  P.mandarini = {
+    chiave:"mandarini", attivo:am.attivo, tipo:"Adozione", nome:am.nome, varieta:"Mandarino Tardivo di Ciaculli",
+    totale:r2(am.prezzoTotale), kgTotali:kgMand, spedizioni:am.numeroSpedizioni,
+    kgPerSped:am.kgPerSpedizione, prezzoKg:r2(am.prezzoTotale/kgMand),
+    sumup:am.sumupUrl, adozione:true, periodo:am.periodoSpedizioni
+  };
+  var TUTTI = TIPI.concat(["arance","mandarini"]);
+  var tipiAttivi = TIPI.filter(function(t){ return P[t].attivo; });
+  var cassettaAttiva = tipiAttivi.length > 0;
 
-  // Punti elenco delle schede (testo generato dai numeri di config.js)
-  P.cassetta.punti = [
-    "<b>"+kg(cs.pesoKg)+"</b> di "+esc(cs.varieta)+", in un'unica spedizione",
-    "Raccolte dall'albero <b>solo su ordine</b>: prenota almeno <b>"+cs.giorniPreavviso+" giorni</b> prima della partenza",
-    "Prima partenza utile: <b>"+esc(dataLunga(primaPartenza))+"</b>",
-    "Zero celle frigorifere, buccia non trattata",
-    "Spese di spedizione: "+esc(cs.speseSpedizione)
-  ];
+  // Prodotto attivo con il prezzo al kg più basso (riceve il badge)
+  var migliore = null;
+  TUTTI.forEach(function(k){ if(P[k].attivo && (!migliore || P[k].totale/P[k].kgTotali < P[migliore].totale/P[migliore].kgTotali)) migliore = k; });
+
   P.arance.punti = [
     "<b>"+kg(aa.kgTotali)+" totali</b> di Navelina dal tuo albero",
     "<b>"+aa.numeroSpedizioni+" spedizioni da "+kg(P.arance.kgPerSped)+"</b>, "+esc(aa.periodoSpedizioni),
+    "Spedizioni incluse nel prezzo",
     "Prenotazioni aperte da <b>"+esc(aa.meseApertura)+"</b>",
-    "<b>Certificato di Adozione nominativo</b>, ideale da regalare",
-    "Equivale a soli <b>"+eur(P.arance.prezzoKg)+"/kg</b>"
+    "<b>Certificato di Adozione nominativo</b>, ideale da regalare"
   ];
   P.mandarini.punti = [
     "Varietà <b>Presidio Slow Food</b>, rara e profumatissima",
     "<b>"+am.numeroSpedizioni+" spedizioni da "+kg(am.kgPerSpedizione)+"</b> ("+esc(am.periodoSpedizioni)+")",
-    "<b>"+kg(kgMand)+" totali</b>, quasi senza semi",
-    "<b>Certificato di Adozione nominativo</b>, ideale da regalare",
-    "Equivale a <b>"+eur(P.mandarini.prezzoKg)+"/kg</b>"
+    "<b>"+kg(kgMand)+" totali</b>, quasi senza semi, spedizioni incluse",
+    "<b>Certificato di Adozione nominativo</b>, ideale da regalare"
   ];
-  P.cassetta.badge = {testo:"Più scelta", cls:""};
-  P.arance.badge = {testo:"Miglior prezzo al kg", cls:"verde"};
-  P.mandarini.badge = {testo:"Presidio Slow Food", cls:""};
-
-  // Il badge "miglior prezzo al kg" va al prodotto attivo con prezzo/kg più basso
-  (function(){
-    var best=null; ["cassetta","arance","mandarini"].forEach(function(k){ if(P[k].attivo && (!best || P[k].prezzoKg < P[best].prezzoKg)) best=k; });
-    if(best && best!=="arance"){ P.arance.badge={testo:"Adozione",cls:"verde"}; P[best].badge={testo:"Miglior prezzo al kg",cls:"verde"}; }
-  })();
 
   /* ---------- testi generali e footer ---------- */
   document.querySelectorAll("[data-cfg]").forEach(function(el){ var v=G[el.getAttribute("data-cfg")]; if(v) el.textContent=v; });
-  $("sigillo-giorni").textContent = cs.giorniPreavviso;
-  document.querySelectorAll("[data-calc=giorniPreavviso]").forEach(function(el){ el.textContent = cs.giorniPreavviso; });
+  document.querySelectorAll("[data-calc=giorniPreavviso]").forEach(function(el){ el.textContent = CS.giorniPreavviso; });
   document.querySelectorAll("[data-calc=primaPartenza]").forEach(function(el){ el.textContent = dataLunga(primaPartenza); });
   var waBase = "https://wa.me/"+String(G.whatsappNumero).replace(/\D/g,"");
   $("wa-float").href = waBase + "?text=" + encodeURIComponent("Ciao! Vorrei informazioni sugli agrumi.");
@@ -597,45 +617,111 @@
   ["f-termini","link-termini"].forEach(function(id){ $(id).href = L.linkTermini; });
   $("f-copy").textContent = "© " + new Date().getFullYear() + " " + L.ragioneSociale + " — P.IVA " + L.partitaIva;
 
+  /* ---------- foto ---------- */
+  if(F.principale){
+    var img = document.createElement("img");
+    img.src = F.principale; img.alt = "Il nostro agrumeto in Sicilia"; img.loading = "eager";
+    document.querySelector(".hero-arte").appendChild(img);
+  }
+  var fotoGal = (F.galleria||[]).filter(function(f){ return f && f.file; });
+  if(fotoGal.length){
+    $("galleria-griglia").innerHTML = fotoGal.map(function(f){
+      return '<figure><img src="'+esc(f.file)+'" alt="'+esc(f.didascalia||"Foto dell\'agrumeto")+'" loading="lazy">'+(f.didascalia?'<figcaption>'+esc(f.didascalia)+'</figcaption>':'')+'</figure>';
+    }).join("");
+    $("galleria").hidden = false;
+  }
+
   /* ---------- schede offerta ---------- */
   var griglia = $("offerte-griglia"), scelte = $("scelte-prodotto");
-  ["cassetta","arance","mandarini"].forEach(function(k){
-    var p = P[k];
-    var unita = p.adozione ? "equivale a <b>"+eur(p.prezzoKg)+"/kg</b><br>"+kg(p.kgTotali)+" in "+p.spedizioni+" spedizioni"
-                           : "<b>"+eur(p.prezzoKg)+"/kg</b> × "+kg(p.kgTotali);
+  var tipoCard = tipiAttivi.indexOf(CS.tipoPredefinito) >= 0 ? CS.tipoPredefinito : (tipiAttivi[0] || "mista");
+
+  function badge(k, normale){
+    if(!P[k].attivo) return {testo:"Non disponibile", cls:""};
+    if(k===migliore) return {testo:"Miglior prezzo al kg", cls:"verde"};
+    return normale;
+  }
+
+  // Scheda cassetta: una sola scheda con selettore Spremuta / Mista / Tavola
+  griglia.insertAdjacentHTML("beforeend",
+    '<article class="card'+(cassettaAttiva?"":" spento")+'" id="card-cassetta">'+
+      '<span class="badge" id="cc-badge"></span>'+
+      '<span class="tipo">Cassetta da '+kg(CS.pesoKg)+'</span>'+
+      '<h3>Cassetta Raccolto Fresco</h3>'+
+      '<div class="tipi-cassetta" role="group" aria-label="Tipo di cassetta">'+
+        TIPI.map(function(t){ return '<button type="button" data-tipo="'+t+'" aria-pressed="false"'+(P[t].attivo?"":" disabled")+'>'+ETICHETTE[t]+'</button>'; }).join("")+
+      '</div>'+
+      '<p class="varieta" id="cc-varieta"></p>'+
+      '<p class="descr" id="cc-descr"></p>'+
+      '<div class="prezzo"><span class="tot" id="cc-tot"></span><span class="kg" id="cc-kg"></span></div>'+
+      '<ul id="cc-punti"></ul>'+
+      '<button type="button" class="btn btn-secondario" id="cc-btn"'+(cassettaAttiva?"":" disabled")+'></button>'+
+      '<p class="nota">Raccolta su ordine · IVA inclusa</p>'+
+    '</article>');
+
+  function mostraTipo(t){
+    tipoCard = t; var p = P[t];
+    document.querySelectorAll("#card-cassetta [data-tipo]").forEach(function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-tipo")===t); });
+    var b = badge(t, {testo:"Raccolta su ordine", cls:""});
+    $("cc-badge").textContent = cassettaAttiva ? b.testo : "Non disponibile"; $("cc-badge").className = "badge " + b.cls;
+    $("cc-varieta").textContent = p.varieta;
+    $("cc-descr").textContent = p.descrizione;
+    $("cc-tot").textContent = eur(p.totale);
+    $("cc-kg").innerHTML = "<b>"+eur(p.prezzoKg)+"/kg</b><br>"+kg(p.kgTotali)+'<br><span class="chip">'+esc(CS.speseSpedizione)+'</span>';
+    $("cc-punti").innerHTML = [
+      "<b>"+kg(CS.pesoKg)+"</b> di "+esc(p.varieta)+", in un'unica spedizione",
+      "Raccolte dall'albero <b>solo su ordine</b>: prenota almeno <b>"+CS.giorniPreavviso+" giorni</b> prima",
+      "Prima partenza utile: <b>"+esc(dataLunga(primaPartenza))+"</b>",
+      "Zero celle frigorifere, buccia non trattata"
+    ].map(function(x){ return "<li><span>"+x+"</span></li>"; }).join("");
+    $("cc-btn").textContent = cassettaAttiva ? "Prenota la "+p.nome.toLowerCase() : "Non disponibile";
+    $("cc-btn").setAttribute("data-scegli", t);
+  }
+  mostraTipo(tipoCard);
+  $("card-cassetta").addEventListener("click", function(e){
+    var b = e.target.closest("[data-tipo]"); if(b && !b.disabled) mostraTipo(b.getAttribute("data-tipo"));
+  });
+
+  // Schede adozioni
+  ["arance","mandarini"].forEach(function(k){
+    var p = P[k], b = badge(k, k==="mandarini" ? {testo:"Presidio Slow Food",cls:""} : {testo:"Adozione",cls:"verde"});
     griglia.insertAdjacentHTML("beforeend",
       '<article class="card'+(k==="arance"?" in-evidenza":"")+(p.attivo?"":" spento")+'">'+
-        '<span class="badge '+p.badge.cls+'">'+esc(p.attivo?p.badge.testo:"Non disponibile")+'</span>'+
-        '<span class="tipo">'+esc(p.tipo)+'</span>'+
+        '<span class="badge '+b.cls+'">'+esc(b.testo)+'</span>'+
+        '<span class="tipo">Adozione</span>'+
         '<h3>'+esc(p.nome)+'</h3>'+
         '<p class="varieta">'+esc(p.varieta)+'</p>'+
-        '<div class="prezzo"><span class="tot">'+eur(p.totale)+'</span><span class="kg">'+unita+'</span></div>'+
+        '<div class="prezzo"><span class="tot">'+eur(p.totale)+'</span><span class="kg">equivale a <b>'+eur(p.prezzoKg)+'/kg</b><br>'+kg(p.kgTotali)+' in '+p.spedizioni+' spedizioni</span></div>'+
         '<ul>'+p.punti.map(function(t){return "<li><span>"+t+"</span></li>";}).join("")+'</ul>'+
         '<button type="button" class="btn '+(k==="arance"?"btn-primario":"btn-secondario")+'" data-scegli="'+k+'"'+(p.attivo?"":" disabled")+'>'+
-          (p.attivo ? (p.adozione?"Adotta il tuo albero":"Prenota la cassetta") : "Non disponibile")+'</button>'+
-        '<p class="nota">'+(p.adozione?"Certificato nominativo incluso":"Raccolta su ordine · IVA inclusa")+'</p>'+
+          (p.attivo ? "Adotta il tuo albero" : "Non disponibile")+'</button>'+
+        '<p class="nota">Certificato nominativo incluso</p>'+
       '</article>');
-
-    scelte.insertAdjacentHTML("beforeend",
-      '<label class="scelta"><input type="radio" name="prodotto" value="'+k+'"'+(p.attivo?"":" disabled")+' required>'+
-        '<span><span class="s-nome">'+esc(p.nome)+'</span><span class="s-det">'+
-          (p.adozione ? kg(p.kgTotali)+" in "+p.spedizioni+" spedizioni · "+eur(p.prezzoKg)+"/kg"
-                      : kg(p.kgTotali)+" · "+eur(p.prezzoKg)+"/kg")+
-          (p.attivo?"":" · non disponibile")+'</span></span>'+
-        '<span class="s-prezzo">'+eur(p.totale)+'</span></label>');
   });
+
+  // Scelte nel modulo
+  function opzione(k){
+    var p = P[k];
+    return '<label class="scelta"><input type="radio" name="prodotto" value="'+k+'"'+(p.attivo?"":" disabled")+' required>'+
+      '<span><span class="s-nome">'+esc(p.nome)+'</span><span class="s-det">'+
+        (p.adozione ? kg(p.kgTotali)+" in "+p.spedizioni+" spedizioni · "+eur(p.prezzoKg)+"/kg"
+                    : esc(p.varieta)+" · "+kg(p.kgTotali)+" · "+eur(p.prezzoKg)+"/kg")+
+        (p.attivo?"":" · non disponibile")+'</span></span>'+
+      '<span class="s-prezzo">'+eur(p.totale)+'</span></label>';
+  }
+  scelte.innerHTML = '<p class="scelte-gruppo">Cassette da '+kg(CS.pesoKg)+' · '+esc(CS.speseSpedizione.toLowerCase())+'</p>' + TIPI.map(opzione).join("") +
+                     '<p class="scelte-gruppo">Adotta un albero</p>' + ["arance","mandarini"].map(opzione).join("");
 
   /* ---------- selezione prodotto e riepilogo ---------- */
   var form = $("form-ordine"), selezionato = null;
   var bAdoz = $("blocco-adozione"), bCass = $("blocco-cassetta");
   $("dataPartenza").min = isoLocale(primaPartenza);
-
   function riga(a,b){ return "<tr><td>"+a+"</td><td>"+b+"</td></tr>"; }
 
   function seleziona(k){
     var p = P[k]; if(!p || !p.attivo) return;
     selezionato = k;
     var radio = form.querySelector('input[name=prodotto][value="'+k+'"]'); if(radio) radio.checked = true;
+    if(p.cassetta) mostraTipo(k);
 
     bAdoz.classList.toggle("visibile", p.adozione);
     bCass.classList.toggle("visibile", !p.adozione);
@@ -644,27 +730,25 @@
     $("r-nome").textContent = p.nome;
     $("r-var").textContent = p.varieta;
     var h = "";
-    if(k==="cassetta"){
+    if(p.cassetta){
       h += riga("Peso cassetta", kg(p.kgTotali));
-      h += riga("Prezzo al kg", eur(p.prezzoKg));
-      h += riga("Calcolo", kg(p.kgTotali)+" × "+eur(p.prezzoKg));
-      h += riga("Spedizioni incluse", "1");
+      h += riga("Prezzo equivalente", eur(p.prezzoKg)+"/kg");
+      h += riga("Spedizione", esc(CS.speseSpedizione));
       h += riga("Prima partenza utile", dataLunga(primaPartenza));
-      h += riga("Spese di spedizione", esc(cs.speseSpedizione));
     } else {
       h += riga("Chili totali", kg(p.kgTotali));
       h += riga("Spedizioni incluse", p.spedizioni+" da "+kg(p.kgPerSped));
-      h += riga("Periodo", esc(k==="arance" ? aa.periodoSpedizioni : am.periodoSpedizioni));
+      h += riga("Periodo", esc(p.periodo));
       h += riga("Prezzo equivalente", eur(p.prezzoKg)+"/kg");
       h += riga("Certificato di Adozione", "Nominativo, incluso");
     }
     $("r-righe").innerHTML = h;
     $("r-totale").textContent = eur(p.totale);
-    $("r-nota").textContent = "Prezzo IVA inclusa. Dopo la conferma verrai indirizzato al pagamento sicuro SumUp di "+eur(p.totale)+".";
+    $("r-nota").textContent = "Prezzo IVA e spedizione inclusi. Dopo la conferma verrai indirizzato al pagamento sicuro SumUp di "+eur(p.totale)+".";
   }
 
   griglia.addEventListener("click", function(e){
-    var b = e.target.closest("[data-scegli]"); if(!b) return;
+    var b = e.target.closest("[data-scegli]"); if(!b || b.disabled) return;
     seleziona(b.getAttribute("data-scegli"));
     $("ordina").scrollIntoView({behavior:"smooth", block:"start"});
   });
@@ -677,9 +761,10 @@
     $("intestazione").required = chkF.checked; $("cfPiva").required = chkF.checked;
   });
 
-  // Preselezione: ?p=cassetta | arance | mandarini (utile per link da Instagram/WhatsApp)
+  // Preselezione da link: ?p=spremuta | mista | tavola | cassetta | arance | mandarini
   var qp = new URLSearchParams(location.search).get("p");
-  var iniziale = (qp && P[qp] && P[qp].attivo) ? qp : (["cassetta","arance","mandarini"].filter(function(k){return P[k].attivo;})[0]);
+  if(qp==="cassetta") qp = tipoCard;
+  var iniziale = (qp && P[qp] && P[qp].attivo) ? qp : (cassettaAttiva ? tipoCard : TUTTI.filter(function(k){return P[k].attivo;})[0]);
   if(iniziale) seleziona(iniziale);
   if(qp && P[qp]) setTimeout(function(){ $("ordina").scrollIntoView(); }, 50);
 
@@ -698,21 +783,18 @@
   form.addEventListener("submit", function(e){
     e.preventDefault();
     errBox.classList.remove("visibile");
-    if(form.botcheck.checked) return; // bot
+    if(form.botcheck.checked) return;
 
     if(!selezionato){ mostraErrore("Seleziona il prodotto che desideri ricevere."); return; }
     $("provincia").value = $("provincia").value.toUpperCase();
-    if(!form.checkValidity()){
-      form.reportValidity();
-      return;
-    }
+    if(!form.checkValidity()){ form.reportValidity(); return; }
     if(chkF.checked && !$("sdi").value.trim() && !$("pecFattura").value.trim()){
       mostraErrore("Per la fattura elettronica indica il <b>Codice Univoco SDI</b> oppure una <b>PEC</b> (i privati possono indicare 0000000).");
       $("sdi").focus(); return;
     }
     var dp = $("dataPartenza").value;
-    if(selezionato==="cassetta" && dp && dp < $("dataPartenza").min){
-      mostraErrore("La data di partenza deve essere almeno "+cs.giorniPreavviso+" giorni dopo oggi."); $("dataPartenza").focus(); return;
+    if(P[selezionato].cassetta && dp && dp < $("dataPartenza").min){
+      mostraErrore("La data di partenza deve essere almeno "+CS.giorniPreavviso+" giorni dopo oggi."); $("dataPartenza").focus(); return;
     }
 
     var p = P[selezionato], f = form, codice = codiceOrdine();
@@ -725,12 +807,12 @@
       email: v("email"),
       "Codice ordine": codice,
       "Prodotto": p.nome,
-      "Totale da incassare": eur(p.totale),
+      "Varietà": p.varieta,
+      "Totale da incassare": eur(p.totale) + " (IVA e spedizione incluse)",
       "Chili totali": kg(p.kgTotali),
       "Numero spedizioni": p.spedizioni,
       "Kg per spedizione": kg(p.kgPerSped),
       "Prezzo al kg": eur(p.prezzoKg),
-      "Calcolo": p.adozione ? eur(p.totale)+" / "+kg(p.kgTotali)+" = "+eur(p.prezzoKg)+"/kg" : kg(p.kgTotali)+" x "+eur(p.prezzoKg)+" = "+eur(p.totale),
       "Link SumUp usato": p.sumup,
       "Nome": v("nome"), "Cognome": v("cognome"),
       "Indirizzo": v("indirizzo"), "Scala/Piano/Presso": v("presso") || "-",
@@ -741,11 +823,11 @@
       "Privacy e Termini accettati": "Sì, inclusa esclusione recesso art. 59 c.1 lett. d) Cod. Consumo — " + new Date().toLocaleString("it-IT"),
       "Pagina": location.href
     };
-    if(selezionato==="cassetta"){
+    if(p.cassetta){
       dati["Prima partenza utile"] = dataLunga(primaPartenza);
       dati["Data partenza preferita"] = dp ? dataLunga(new Date(dp+"T00:00:00")) : "Prima utile";
     } else {
-      dati["Periodo spedizioni"] = selezionato==="arance" ? aa.periodoSpedizioni : am.periodoSpedizioni;
+      dati["Periodo spedizioni"] = p.periodo;
       dati["Nome sul Certificato"] = v("nomeCertificato");
       dati["Dedica regalo"] = v("dedica") || "-";
     }
@@ -761,7 +843,6 @@
     btn.disabled = true; btn.textContent = "Invio in corso…";
     apriOverlay('<div class="spinner"></div><h3 id="ov-titolo">Registriamo la tua prenotazione…</h3><p>Un attimo, non chiudere la pagina.</p>');
 
-    // MODALITÀ TEST: chiave Web3Forms non ancora inserita in config.js
     if(!G.web3formsKey || G.web3formsKey.indexOf("INSERISCI")===0){
       console.log("[MODALITÀ TEST] Dati che verrebbero inviati a Web3Forms:", dati);
       apriOverlay('<span class="eyebrow">Modalità test</span><h3 id="ov-titolo">Chiave Web3Forms mancante</h3>'+
