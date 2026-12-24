@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Agrumi di Sicilia — Raccolti su prenotazione, spediti dall'agrumeto</title>
-<meta name="description" content="Arance Navelina, Bionda Siciliana e Mandarino Tardivo di Ciaculli raccolti solo su ordine e spediti direttamente dall'agrumeto siciliano. Cassette da 25 kg e adozioni di alberi con certificato nominativo.">
-<meta property="og:title" content="Agrumi siciliani raccolti solo quando li ordini">
+<title>Agrumi di Costanza — Agrumi di Misilmeri raccolti su prenotazione</title>
+<meta name="description" content="Arance Navelina, Bionda Siciliana e Mandarino Tardivo di Ciaculli raccolti solo su ordine e spediti direttamente dal nostro agrumeto di Risalaimi, a Misilmeri (Palermo). Cassette da 25 kg e adozioni di alberi con certificato nominativo.">
+<meta property="og:title" content="Agrumi di Costanza — raccolti solo quando li ordini">
 <meta property="og:description" content="Filiera cortissima, zero celle frigorifere, spedizione diretta dall'agrumeto.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#2F3A24">
@@ -17,7 +17,7 @@
 
 <!-- Tutti i prezzi e i link si modificano SOLO in config.js
      (cambia il numero dopo ?v= quando aggiorni config.js, per evitare cache del browser) -->
-<script src="config.js?v=2"></script>
+<script src="config.js?v=3"></script>
 
 <style>
   :root{
@@ -145,6 +145,23 @@
   .hero-arte img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 
   /* ---------- STORIA ---------- */
+  /* La nostra storia */
+  .origini{background:var(--ulivo);color:#DCD6C3}
+  .origini .intesta h2{color:var(--avorio)}
+  .origini .intesta p{color:#DCD6C3}
+  .origini .eyebrow{color:#E9B97C}
+  .capitoli{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}
+  .capitolo{border-top:1px solid rgba(233,185,124,.45);padding-top:26px}
+  .capitolo .cap-num{font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:#BFC49F}
+  .capitolo .periodo{display:block;font-family:var(--serif);font-size:42px;line-height:1.05;color:#E9B97C;margin:8px 0 6px}
+  .capitolo h3{color:var(--avorio);font-size:28px;margin:0 0 16px}
+  .capitolo p{font-size:15.5px;margin:0 0 14px}
+  .oggi{margin-top:80px;background:var(--avorio);color:var(--testo);border-radius:var(--r);padding:52px;display:grid;grid-template-columns:1.35fr 1fr;gap:56px;align-items:center;box-shadow:0 24px 60px -30px rgba(0,0,0,.5)}
+  .oggi .eyebrow{color:var(--terracotta)}
+  .oggi h3{font-size:clamp(32px,3.6vw,46px);margin:12px 0 20px}
+  .oggi p{margin:0 0 16px}
+  .oggi .citazione{margin:0;font-size:27px}
+  @media (max-width:900px){.capitoli{grid-template-columns:1fr;gap:34px}.oggi{grid-template-columns:1fr;gap:28px;padding:34px 24px;margin-top:56px}}
   .storia{background:var(--crema)}
   .storia-grid{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:start}
   .storia-principale h3{font-size:clamp(32px,3.6vw,46px);margin:12px 0 22px}
@@ -250,10 +267,11 @@
   <div class="wrap">
     <a href="#" class="logo" aria-label="Torna all'inizio">
       <svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><circle cx="30" cy="37" r="23" fill="#D9611E"/><circle cx="23" cy="30" r="6" fill="#F0924E" opacity=".55"/><path d="M33 14c4-9 15-11 22-8-4 8-13 11-22 8z" fill="#4C5B33"/><path d="M31 16c0-3 1-5 3-7" stroke="#2F3A24" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>
-      <span><span class="logo-nome" data-cfg="nomeBrand">Agrumi di Sicilia</span><span class="logo-loc" data-cfg="localita">Sicilia</span></span>
+      <span><span class="logo-nome" data-cfg="nomeBrand">Agrumi di Costanza</span><span class="logo-loc" data-cfg="localita">Sicilia</span></span>
     </a>
     <nav class="menu" aria-label="Navigazione principale">
       <a href="#offerte">Le offerte</a>
+      <a href="#origini">La nostra storia</a>
       <a href="#storia">Le varietà</a>
       <a href="#faq">Domande</a>
       <a href="#ordina" class="btn btn-primario">Prenota il raccolto</a>
@@ -268,7 +286,7 @@
     <div>
       <span class="eyebrow">Raccolto su prenotazione · Spedito dall'agrumeto</span>
       <h1>Agrumi siciliani, raccolti <em>solo quando</em> li ordini.</h1>
-      <p class="lead">Nessun magazzino, nessun intermediario. Quando prenoti, le arance vengono staccate dall'albero a mano e partono direttamente dal nostro agrumeto in Sicilia verso la tua porta di casa, a Milano e in tutto il Nord Italia.</p>
+      <p class="lead">Nessun magazzino, nessun intermediario. Quando prenoti, le arance vengono staccate dall'albero a mano e partono direttamente dal nostro agrumeto di Misilmeri, alle porte di Palermo, verso la tua porta di casa, a Milano e in tutto il Nord Italia.</p>
       <div class="hero-cta">
         <a href="#offerte" class="btn btn-primario">Scopri le offerte di stagione</a>
         <a href="#storia" class="btn btn-secondario">Le nostre varietà</a>
@@ -332,6 +350,26 @@
       <p>Prezzi trasparenti, con il prezzo al chilo sempre in vista. Spedizione inclusa, nessun abbonamento.</p>
     </div>
     <div class="offerte" id="offerte-griglia"><!-- generato da JavaScript usando config.js --></div>
+  </div>
+</section>
+
+<!-- ================= LA NOSTRA STORIA (testi in config.js → storia) ================= -->
+<section class="blocco origini" id="origini" hidden>
+  <div class="wrap">
+    <div class="intesta">
+      <span class="eyebrow" id="or-eyebrow"></span>
+      <h2 id="or-titolo"></h2>
+      <p id="or-intro"></p>
+    </div>
+    <div class="capitoli" id="or-capitoli"></div>
+    <div class="oggi">
+      <div>
+        <span class="eyebrow" id="or-oggi-eyebrow"></span>
+        <h3 id="or-oggi-titolo"></h3>
+        <div id="or-oggi-testo"></div>
+      </div>
+      <blockquote class="citazione" id="or-oggi-citazione"></blockquote>
+    </div>
   </div>
 </section>
 
@@ -504,7 +542,7 @@
 <footer>
   <div class="wrap">
     <div>
-      <h4 data-cfg="nomeBrand">Agrumi di Sicilia</h4>
+      <h4 data-cfg="nomeBrand">Agrumi di Costanza</h4>
       <p data-cfg="payoff"></p>
       <p style="margin-top:14px">Scrivici: <a id="f-email" href="#"></a><br>WhatsApp: <a id="f-wa" href="#" target="_blank" rel="noopener"></a></p>
     </div>
@@ -603,6 +641,26 @@
   ];
 
   /* ---------- testi generali e footer ---------- */
+  /* ---------- La nostra storia ---------- */
+  var S = C.storia;
+  function paragrafi(x){ return String(x||"").split(/\n\s*\n/).filter(function(p){ return p.trim(); }).map(function(p){ return "<p>"+esc(p.trim())+"</p>"; }).join(""); }
+  if(S && S.attivo !== false){
+    var ROM = ["I","II","III","IV","V","VI"];
+    $("or-eyebrow").textContent = S.eyebrow || "";
+    $("or-titolo").textContent = S.titolo || "";
+    $("or-intro").textContent = S.introduzione || "";
+    $("or-capitoli").innerHTML = (S.capitoli||[]).filter(function(c){ return c && (c.titolo || c.testo); }).map(function(c, i){
+      return '<article class="capitolo"><span class="cap-num">Capitolo '+ROM[i]+'</span><span class="periodo">'+esc(c.periodo)+'</span><h3>'+esc(c.titolo)+'</h3>'+paragrafi(c.testo)+'</article>';
+    }).join("");
+    var O = S.oggi || {};
+    $("or-oggi-eyebrow").textContent = O.eyebrow || "";
+    $("or-oggi-titolo").textContent = O.titolo || "";
+    $("or-oggi-testo").innerHTML = paragrafi(O.testo);
+    if(O.citazione) $("or-oggi-citazione").textContent = "“" + O.citazione + "”"; else $("or-oggi-citazione").hidden = true;
+    $("origini").hidden = false;
+  } else {
+    var linkOr = document.querySelector('nav.menu a[href="#origini"]'); if(linkOr) linkOr.hidden = true;
+  }
   document.querySelectorAll("[data-cfg]").forEach(function(el){ var v=G[el.getAttribute("data-cfg")]; if(v) el.textContent=v; });
   document.querySelectorAll("[data-calc=giorniPreavviso]").forEach(function(el){ el.textContent = CS.giorniPreavviso; });
   document.querySelectorAll("[data-calc=primaPartenza]").forEach(function(el){ el.textContent = dataLunga(primaPartenza); });

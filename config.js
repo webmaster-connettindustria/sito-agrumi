@@ -108,12 +108,47 @@ window.CONFIG = {
   },
 
   /* ------------------------------------------------------------------------
-     5) IMPOSTAZIONI GENERALI
+     5) LA NOSTRA STORIA — testi della sezione "La nostra storia".
+     Per andare a capo con un nuovo paragrafo scrivi \n\n dentro il testo.
+     attivo: false → la sezione non compare.
+     ------------------------------------------------------------------------ */
+  storia: {
+    attivo: true,
+    eyebrow: "La nostra storia",
+    titolo: "Mille anni di agrumi, acqua e regine",
+    introduzione: "I nostri alberi crescono a Misilmeri, alle porte di Palermo: una terra dove sono passati emiri, cavalieri normanni e imperatori. Ecco perché ci chiamiamo Agrumi di Costanza.",
+    capitoli: [
+      {
+        periodo: "IX–XI secolo",
+        titolo: "Gli arabi e il casale dell'emiro",
+        testo: "Quando gli arabi arrivarono in Sicilia, nell'827, portarono con sé alberi che l'isola non conosceva: l'arancio amaro e il limone. E portarono soprattutto l'arte di governare l'acqua: canali scavati nella roccia, grandi vasche chiamate gebbie, ruote per sollevarla e distribuirla tra i filari.\n\nSu un colle che domina la valle dell'Eleuterio sorse un casale fortificato: Manzil al-Amīr, il «casale dell'emiro». È da quel nome che nasce Misilmeri, il paese dove ancora oggi coltiviamo i nostri agrumi."
+      },
+      {
+        periodo: "1068",
+        titolo: "La battaglia di Misilmeri",
+        testo: "Ai piedi del castello dell'emiro, il conte normanno Ruggero d'Altavilla affrontò e sconfisse l'esercito arabo. Il cronista Goffredo Malaterra racconta che i Normanni liberarono verso Palermo i piccioni viaggiatori trovati nel campo nemico, con un messaggio intinto nel sangue: la notizia arrivò in città prima ancora dei superstiti.\n\nFu la battaglia che aprì ai Normanni la strada verso Palermo. Ma i nuovi signori non cancellarono ciò che avevano trovato: tennero i giardini, l'acqua e i sapienti arabi, e su quell'eredità costruirono il Regno di Sicilia."
+      },
+      {
+        periodo: "XII–XIII secolo",
+        titolo: "Costanza e Federico, Stupor Mundi",
+        testo: "Costanza d'Altavilla, figlia di re Ruggero II, fu l'ultima erede della dinastia normanna. Sposando Enrico VI di Svevia unì due mondi, e nel 1194 diede alla luce Federico, che crebbe a Palermo, tra i mercati e i palazzi della città araba e normanna.\n\nDivenne l'imperatore che i contemporanei chiamarono Stupor Mundi, «meraviglia del mondo»: alla sua corte convivevano sapienti arabi, latini, greci ed ebrei. Il nostro marchio porta il nome di sua madre, Costanza: la donna da cui tutto è cominciato, e una parola che per noi significa cura, pazienza e fedeltà alla terra."
+      }
+    ],
+    oggi: {
+      eyebrow: "Oggi",
+      titolo: "Risalaimi, la terra dell'acqua",
+      testo: "Il nostro agrumeto si trova a Risalaimi, nel territorio di Misilmeri, accanto a un antico ponte arabo e a una delle sorgenti più importanti del Palermitano. È la stessa acqua che, mille anni fa, rese possibili i giardini dell'emiro: ancora oggi scorre limpida e dà vita ai nostri alberi.\n\nLe arance dolci arrivarono più tardi, tra Quattrocento e Cinquecento, e il mandarino nell'Ottocento. Ma la terra, l'acqua e la cura sono quelle di sempre: ogni frutto che ti spediamo viene raccolto a mano, solo quando lo ordini.",
+      citazione: "Gli arabi ci hanno lasciato gli agrumi e l'acqua. A noi il compito di custodirli."
+    }
+  },
+
+  /* ------------------------------------------------------------------------
+     6) IMPOSTAZIONI GENERALI
      ------------------------------------------------------------------------ */
   generale: {
-    nomeBrand: "Agrumi di Sicilia",
-    payoff: "Dall'albero alla tua tavola",
-    localita: "Sicilia",
+    nomeBrand: "Agrumi di Costanza",
+    payoff: "Dalla terra dell'emiro alla tua tavola",
+    localita: "Misilmeri · Sicilia",
     web3formsKey: "bf4fac6c-8d08-4b95-9eff-c0687ee177f9", // chiave da web3forms.com
     emailOggettoOrdini: "Nuova prenotazione agrumi",
     whatsappNumero: "393519553833",          // formato internazionale, senza + e senza spazi
@@ -122,7 +157,7 @@ window.CONFIG = {
   },
 
   /* ------------------------------------------------------------------------
-     6) DATI LEGALI (FOOTER) — da sostituire con quelli del produttore
+     7) DATI LEGALI (FOOTER) — da sostituire con quelli del produttore
      ------------------------------------------------------------------------ */
   legale: {
     ragioneSociale: "INSERISCI RAGIONE SOCIALE",
