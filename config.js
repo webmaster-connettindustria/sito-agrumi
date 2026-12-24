@@ -1,36 +1,27 @@
 /* ==========================================================================
    CONFIG.JS — PANNELLO DI CONTROLLO DEL SITO
    --------------------------------------------------------------------------
-   Questo è l'UNICO file da modificare per cambiare prezzi, pesi, spedizioni,
-   link di pagamento SumUp, foto e dati aziendali. Il sito calcola da solo:
-     - il prezzo al kg di ogni prodotto (es. 49,90 € / 27 kg = 1,85 €/kg)
-     - kg totali e kg per spedizione delle adozioni
-     - la prima data di partenza utile (oggi + giorni di preavviso)
-     - il badge "Miglior prezzo al kg" sul prodotto più conveniente
-
-   Più comodo: usa il Pannello di gestione (admin.html), che scrive questo
-   file per te.
+   Generato dal Pannello di gestione (admin.html) il 25/12/2026, 00:22:19.
+   Si può modificare anche a mano. Il sito calcola da solo prezzo al kg,
+   kg per spedizione, prima data di partenza e badge "Miglior prezzo al kg".
 
    REGOLE D'ORO SE MODIFICHI A MANO:
-     1. Numeri col PUNTO decimale, senza simbolo €:  49.90  (non 49,90 €)
+     1. Numeri col PUNTO decimale, senza simbolo €:  49.90
      2. Testi tra virgolette doppie:  "Ottobre"
-     3. Non cancellare virgole a fine riga, graffe { } o parentesi.
+     3. Non cancellare virgole, graffe { } o parentesi.
      4. attivo: false → prodotto visibile ma "Non disponibile".
      5. Ogni link SumUp deve avere ESATTAMENTE l'importo del prodotto.
    ========================================================================== */
 
 window.CONFIG = {
 
-  /* ------------------------------------------------------------------------
-     1) CASSETTE RACCOLTO FRESCO — tre tipi, stesso peso e preavviso.
-     Scrivi il prezzo finale: il prezzo al kg lo calcola il sito.
-     ------------------------------------------------------------------------ */
+  /* 1) CASSETTE RACCOLTO FRESCO — prezzo finale; il prezzo al kg lo calcola il sito */
   cassette: {
     pesoKg: 27,                   // peso di ogni cassetta in kg
-    giorniPreavviso: 5,           // giorni minimi tra ordine e partenza (raccolta su ordine)
+    giorniPreavviso: 5,           // giorni minimi tra ordine e partenza
     giorniMassimiPartenza: 14,    // il cliente può scegliere la partenza fino a questi giorni dall'ordine
-    speseSpedizione: "Spedizione inclusa",  // testo mostrato al cliente
-    tipoPredefinito: "mista",     // tipo mostrato per primo: "spremuta", "mista" o "tavola"
+    speseSpedizione: "Spedizione inclusa",
+    tipoPredefinito: "mista",     // "spremuta", "mista" o "tavola"
 
     tipi: {
       spremuta: {
@@ -38,66 +29,65 @@ window.CONFIG = {
         nome: "Cassetta da spremuta",
         varieta: "Bionda Siciliana",
         descrizione: "Arance ricchissime di succo, perfette per spremute e centrifughe.",
-        prezzoTotale: 49.90,      // prezzo IVA e spedizione inclusi
-        sumupUrl: "https://pay.sumup.com/r/s/Q22ZKLZQ"
+        prezzoTotale: 49.90,      // prezzo IVA e spedizione inclusi → 1,85 €/kg
+        sumupUrl: "https://pay.sumup.com/r/s/Q22ZKLZQ"   // link SumUp da 49,90 €
       },
       mista: {
         attivo: true,
         nome: "Cassetta mista",
         varieta: "Metà Washington Navel, metà Bionda Siciliana",
         descrizione: "Il meglio dei due mondi: arance da gustare a spicchi e arance da spremuta.",
-        prezzoTotale: 54.90,
-        sumupUrl: "https://pay.sumup.com/r/s/Q22ZKLZQ"
+        prezzoTotale: 54.90,      // prezzo IVA e spedizione inclusi → 2,03 €/kg
+        sumupUrl: "https://pay.sumup.com/r/s/Q22ZKLZQ"   // link SumUp da 54,90 €
       },
       tavola: {
         attivo: true,
         nome: "Cassetta da tavola",
         varieta: "Washington Navel",
         descrizione: "Arance dolci, croccanti e senza semi, da mangiare a spicchi.",
-        prezzoTotale: 59.90,
-        sumupUrl: "https://pay.sumup.com/r/s/Q22ZKLZQ"
+        prezzoTotale: 59.90,      // prezzo IVA e spedizione inclusi → 2,22 €/kg
+        sumupUrl: "https://pay.sumup.com/r/s/Q22ZKLZQ"   // link SumUp da 59,90 €
       }
     }
   },
 
-  /* ------------------------------------------------------------------------
-     2) ADOZIONE ALBERO — ARANCE NAVELINA
-     €/kg e kg per spedizione calcolati dal sito.
-     ------------------------------------------------------------------------ */
+  /* 2) ADOZIONE ALBERO — ARANCE NAVELINA */
   adozioneArance: {
     attivo: true,
     nome: "Adotta un Albero di Arance Washington Navel",
-    prezzoTotale: 94.90,          // prezzo dell'adozione IVA e spedizioni incluse
-    kgTotali: 54,                 // kg complessivi nella stagione
-    numeroSpedizioni: 2,          // in quante spedizioni dividere i kg
+    prezzoTotale: 108.00,          // IVA e spedizioni incluse → 2,00 €/kg
+    kgTotali: 54,
+    numeroSpedizioni: 2,
     meseApertura: "Ottobre",
     periodoSpedizioni: "a maturazione raggiunta, tra dicembre e gennaio",
-    sumupUrl: "https://pay.sumup.com/r/s/Q22ZKLZQ"
+    sumupUrl: "https://pay.sumup.com/r/s/Q22ZKLZQ"   // link SumUp da 108,00 €
   },
 
-  /* ------------------------------------------------------------------------
-     3) ADOZIONE ALBERO — MANDARINO TARDIVO DI CIACULLI
-     kg totali = kgPerSpedizione x numeroSpedizioni (calcolato dal sito)
-     ------------------------------------------------------------------------ */
+  /* 3) ADOZIONE ALBERO — MANDARINO TARDIVO DI CIACULLI */
   adozioneMandarini: {
     attivo: true,
     nome: "Adotta un Albero di Mandarino Tardivo dei Ciaculli",
-    prezzoTotale: 89.90,
+    prezzoTotale: 94.00,
     kgPerSpedizione: 17,
     numeroSpedizioni: 2,
     periodoSpedizioni: "Febbraio e Marzo",
-    sumupUrl: "https://pay.sumup.com/r/s/Q22ZKLZQ"
+    sumupUrl: "https://pay.sumup.com/r/s/Q22ZKLZQ"   // link SumUp da 94,00 €
   },
 
-  /* ------------------------------------------------------------------------
-     4) FOTO REALI DELL'AGRUMETO
-     Carica le foto nella cartella "foto" del sito (JPG, max ~400 KB l'una)
-     e scrivi qui il nome del file, es. "foto/raccolta.jpg".
-     Lasciato vuoto ("") = la foto non compare. Se tutte le foto della
-     galleria sono vuote, la sezione resta nascosta.
-     ------------------------------------------------------------------------ */
+  /* 3b) CASSETTA REGALO — confezione curata, con biglietto */
+  cassettaRegalo: {
+    attivo: true,
+    nome: "Cassetta Regalo",
+    varieta: "Washington Navel e Bionda Siciliana, scelte una a una",
+    descrizione: "I frutti più belli del raccolto, avvolti uno a uno nella carta velina e confezionati a mano, con un biglietto per la tua dedica.",
+    pesoKg: 8,
+    prezzoTotale: 32.00,          // IVA e spedizione incluse → 4,00 €/kg
+    sumupUrl: "https://pay.sumup.com/r/s/Q22ZKLZQ"   // link SumUp da 32,00 €
+  },
+
+  /* 4) FOTO — percorso nella cartella "foto" del sito; vuoto = non compare */
   foto: {
-    principale: "",               // foto grande in alto (sostituisce l'illustrazione)
+    principale: "",
     galleria: [
       { file: "", didascalia: "I nostri alberi carichi di frutti" },
       { file: "", didascalia: "La raccolta, rigorosamente a mano" },
@@ -108,11 +98,7 @@ window.CONFIG = {
     ]
   },
 
-  /* ------------------------------------------------------------------------
-     5) LA NOSTRA STORIA — testi della sezione "La nostra storia".
-     Per andare a capo con un nuovo paragrafo scrivi \n\n dentro il testo.
-     attivo: false → la sezione non compare.
-     ------------------------------------------------------------------------ */
+  /* 5) LA NOSTRA STORIA — per un nuovo paragrafo: \n\n nel testo; attivo: false = sezione nascosta */
   storia: {
     attivo: true,
     eyebrow: "La nostra storia",
@@ -144,23 +130,19 @@ window.CONFIG = {
     }
   },
 
-  /* ------------------------------------------------------------------------
-     6) IMPOSTAZIONI GENERALI
-     ------------------------------------------------------------------------ */
+  /* 6) IMPOSTAZIONI GENERALI */
   generale: {
     nomeBrand: "Agrumi di Costanza",
     payoff: "Dalla terra dell'emiro alla tua tavola",
     localita: "Misilmeri · Sicilia",
     web3formsKey: "bf4fac6c-8d08-4b95-9eff-c0687ee177f9", // chiave da web3forms.com
     emailOggettoOrdini: "Nuova prenotazione agrumi",
-    whatsappNumero: "393519553833",          // formato internazionale, senza + e senza spazi
+    whatsappNumero: "393519553833",          // senza + e senza spazi
     emailContatto: "info@tuodominio.it",
-    attesaPrimaDelPagamentoMs: 2500          // ms in cui il cliente vede il codice ordine
+    attesaPrimaDelPagamentoMs: 2500
   },
 
-  /* ------------------------------------------------------------------------
-     7) DATI LEGALI (FOOTER) — da sostituire con quelli del produttore
-     ------------------------------------------------------------------------ */
+  /* 7) DATI LEGALI (FOOTER) */
   legale: {
     ragioneSociale: "INSERISCI RAGIONE SOCIALE",
     partitaIva: "IT00000000000",

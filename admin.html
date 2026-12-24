@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Pannello di gestione — Sito agrumi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!-- Carica la configurazione che si trova accanto a questa pagina (se presente) -->
+<script src="config.js?nocache=1"></script>
+<style>
+  :root{--avorio:#F8F3E8;--carta:#FFFDF8;--ulivo:#2F3A24;--ulivo-2:#4C5B33;--arancio:#B54B12;--oro:#87642A;--linea:#DCD0B6;--testo:#3F4236;--grigio:#5F6054;--rosso:#A3301B;--verde:#2E6B2F;
+    --serif:"Cormorant Garamond",Georgia,serif;--sans:"Manrope",system-ui,"Segoe UI",sans-serif}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--avorio);color:var(--testo);font:15px/1.55 var(--sans)}
+  header{background:var(--ulivo);color:#E9E4D4;padding:18px 28px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;position:sticky;top:0;z-index:10}
+  header h1{font:600 26px/1.1 var(--serif);color:#fff;margin:0}
+  header p{margin:2px 0 0;font-size:13px;color:#CFCDB9}
+  .azioni{display:flex;gap:10px;flex-wrap:wrap}
+  .btn{border:0;cursor:pointer;font:700 14px/1 var(--sans);padding:13px 18px;border-radius:999px;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+  .btn-pri{background:var(--arancio);color:#fff}.btn-pri:hover{background:#963C0C}
+  .btn-sec{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.6)}.btn-sec:hover{background:rgba(255,255,255,.1)}
+  .btn-chiaro{background:var(--carta);color:var(--ulivo);box-shadow:inset 0 0 0 1.5px var(--ulivo)}
+  .btn[disabled]{opacity:.5;cursor:not-allowed}
+  main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:28px;max-width:1280px;margin:0 auto;padding:28px}
+  @media (max-width:1000px){main{grid-template-columns:1fr}}
+  nav.schede{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px}
+  nav.schede button{border:1.5px solid var(--linea);background:var(--carta);color:var(--ulivo);font:600 14px var(--sans);padding:10px 16px;border-radius:999px;cursor:pointer}
+  nav.schede button[aria-selected=true]{background:var(--ulivo);color:#fff;border-color:var(--ulivo)}
+  section.pannello{display:none;background:var(--carta);border:1px solid var(--linea);border-radius:14px;padding:28px}
+  section.pannello.attivo{display:block}
+  h2{font:600 28px/1.1 var(--serif);color:#22261C;margin:0 0 6px}
+  h3.sottotitolo{font:600 22px/1.1 var(--serif);color:#22261C;margin:26px 0 12px;padding-top:20px;border-top:1px solid var(--linea)}
+  .sotto{color:var(--grigio);margin:0 0 22px;font-size:14px}
+  .griglia{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px}
+  .tre{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .pieno{grid-column:1/-1}
+  @media (max-width:640px){.griglia,.tre{grid-template-columns:1fr}}
+  label{display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:13.5px;color:var(--ulivo)}
+  label small{font-weight:500;color:var(--grigio);font-size:12.5px}
+  textarea{resize:vertical;min-height:120px;line-height:1.55}
+  input[type=text],input[type=number],input[type=url],input[type=email],input[type=password],select,textarea{font:500 15px var(--sans);color:#22261C;background:#fff;border:1.5px solid var(--linea);border-radius:9px;padding:11px 12px;width:100%}
+  input:focus,select:focus,textarea:focus{outline:0;border-color:var(--ulivo-2);box-shadow:0 0 0 4px rgba(76,91,51,.12)}
+  input.errato{border-color:var(--rosso);background:#FFF6F4}
+  .interruttore{flex-direction:row;align-items:center;gap:12px;background:#F4EEDF;padding:14px 16px;border-radius:10px}
+  .interruttore input{width:20px;height:20px;accent-color:var(--ulivo-2)}
+  .calcolo{grid-column:1/-1;background:#F4EEDF;border:1px solid #D9C9A3;border-radius:8px;padding:14px 16px;font-size:14.5px}
+  .calcolo b{color:#22261C}
+  .riquadro{border:1px solid var(--linea);border-radius:12px;padding:18px;background:#FDFAF2}
+  .riquadro h4{margin:0 0 12px;font:600 20px/1.1 var(--serif);color:#22261C}
+  .foto-riga{display:grid;grid-template-columns:72px 1fr 1fr auto;gap:12px;align-items:end;padding:12px 0;border-bottom:1px solid #ECE3CF}
+  .foto-riga:last-child{border-bottom:0}
+  .anteprima-foto{width:72px;height:54px;border-radius:8px;background:#ECE3CF center/cover no-repeat;border:1px solid var(--linea)}
+  .carica{position:relative;overflow:hidden}
+  .carica input{position:absolute;inset:0;opacity:0;cursor:pointer}
+  @media (max-width:640px){.foto-riga{grid-template-columns:1fr}}
+  aside{position:sticky;top:96px;align-self:start;display:grid;gap:16px}
+  .box{background:var(--carta);border:1px solid var(--linea);border-radius:14px;padding:22px}
+  .box .box-t{font:600 22px/1.1 var(--serif);color:#22261C;margin:0 0 12px}
+  .riga{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid #ECE3CF;font-size:14px}
+  .riga:last-child{border-bottom:0}
+  .riga b{font:600 20px var(--serif);color:#22261C;white-space:nowrap}
+  .riga .spento{color:var(--grigio);text-decoration:line-through}
+  .avvisi{display:grid;gap:8px}
+  .avviso{border-radius:9px;padding:11px 13px;font-size:13.5px;line-height:1.45}
+  .avviso.giallo{background:#FBF0D6;color:#6B4C0E}
+  .avviso.rosso{background:#FBE5E0;color:var(--rosso)}
+  .avviso.verde{background:#E3F0DF;color:var(--verde)}
+  .stato{font-size:13.5px;margin-top:12px;min-height:20px}
+  .nota{font-size:13px;color:var(--grigio);background:#F4EEDF;border-radius:9px;padding:12px 14px;margin:0 0 18px}
+  pre{background:#22261C;color:#E9E4D4;border-radius:10px;padding:16px;font-size:12px;max-height:340px;overflow:auto;white-space:pre-wrap}
+  details summary{cursor:pointer;font-weight:700;color:var(--ulivo);margin-top:6px}
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>Pannello di gestione del sito</h1>
+    <p>Modifica prezzi, link di pagamento, foto e dati aziendali. I calcoli si aggiornano mentre scrivi.</p>
+  </div>
+  <div class="azioni">
+    <button class="btn btn-sec" id="btn-scarica" type="button">Scarica config.js</button>
+    <button class="btn btn-pri" id="btn-pubblica" type="button">Pubblica sul sito</button>
+  </div>
+</header>
+
+<main>
+  <div>
+    <nav class="schede" role="tablist">
+      <button role="tab" data-tab="cassette" aria-selected="true">Cassette</button>
+      <button role="tab" data-tab="arance">Adozione arance</button>
+      <button role="tab" data-tab="mandarini">Adozione mandarini</button>
+      <button role="tab" data-tab="regalo">Cassetta regalo</button>
+      <button role="tab" data-tab="foto">Foto</button>
+      <button role="tab" data-tab="storia">La nostra storia</button>
+      <button role="tab" data-tab="generale">Generale e contatti</button>
+      <button role="tab" data-tab="legale">Dati aziendali</button>
+      <button role="tab" data-tab="github">Collegamento GitHub</button>
+    </nav>
+
+    <form id="f" onsubmit="return false" novalidate>
+      <!-- CASSETTE -->
+      <section class="pannello attivo" data-pannello="cassette">
+        <h2>Cassette Raccolto Fresco</h2>
+        <p class="sotto">Tre tipi con lo stesso peso. Scrivi il prezzo finale: il prezzo al kg lo calcola il sito.</p>
+        <div class="griglia tre">
+          <label>Peso cassetta (kg)<input type="number" step="0.5" min="1" data-k="cassette.pesoKg" data-num></label>
+          <label>Giorni di preavviso<small>Tra ordine e partenza</small><input type="number" step="1" min="0" data-k="cassette.giorniPreavviso" data-num></label>
+          <label>Partenza al massimo entro (giorni)<small>Date che il cliente può scegliere</small><input type="number" step="1" min="1" data-k="cassette.giorniMassimiPartenza" data-num></label>
+          <label>Tipo mostrato per primo<select data-k="cassette.tipoPredefinito"><option value="spremuta">Spremuta</option><option value="mista">Mista</option><option value="tavola">Tavola</option></select></label>
+          <label class="pieno">Testo spedizione<small>Mostrato su ogni cassetta</small><input type="text" data-k="cassette.speseSpedizione"></label>
+        </div>
+        <div id="blocchi-cassette"></div>
+      </section>
+
+      <!-- ADOZIONE ARANCE -->
+      <section class="pannello" data-pannello="arance">
+        <h2>Adozione albero — Arance Washington Navel</h2>
+        <p class="sotto">Prezzo e chili totali: il sito calcola il prezzo al kg e i kg per spedizione.</p>
+        <div class="griglia">
+          <label class="interruttore pieno"><input type="checkbox" data-k="adozioneArance.attivo"> Prodotto ordinabile sul sito</label>
+          <label class="pieno">Nome del prodotto<input type="text" data-k="adozioneArance.nome" data-obbl></label>
+          <label>Prezzo totale (€, IVA e spedizioni incl.)<input type="number" step="0.01" min="0.01" data-k="adozioneArance.prezzoTotale" data-num></label>
+          <label>Chili totali<input type="number" step="0.5" min="1" data-k="adozioneArance.kgTotali" data-num></label>
+          <label>Numero di spedizioni<input type="number" step="1" min="1" data-k="adozioneArance.numeroSpedizioni" data-num></label>
+          <label>Mese apertura prenotazioni<input type="text" data-k="adozioneArance.meseApertura"></label>
+          <label class="pieno">Periodo delle spedizioni<input type="text" data-k="adozioneArance.periodoSpedizioni"></label>
+          <label class="pieno">Link di pagamento SumUp<input type="url" data-k="adozioneArance.sumupUrl" data-url></label>
+          <div class="calcolo" id="calc-arance"></div>
+        </div>
+      </section>
+
+      <!-- CASSETTA REGALO -->
+      <section class="pannello" data-pannello="regalo">
+        <h2>Cassetta regalo</h2>
+        <p class="sotto">Confezione curata con biglietto. Usa gli stessi giorni di preavviso delle cassette.</p>
+        <div class="griglia">
+          <label class="interruttore pieno"><input type="checkbox" data-k="cassettaRegalo.attivo"> Prodotto ordinabile sul sito</label>
+          <label>Nome del prodotto<input type="text" data-k="cassettaRegalo.nome" data-obbl></label>
+          <label>Varietà<input type="text" data-k="cassettaRegalo.varieta"></label>
+          <label class="pieno">Descrizione<input type="text" data-k="cassettaRegalo.descrizione"></label>
+          <label>Peso (kg)<input type="number" step="0.5" min="1" data-k="cassettaRegalo.pesoKg" data-num></label>
+          <label>Prezzo finale (€, IVA e spedizione incl.)<input type="number" step="0.01" min="0.01" data-k="cassettaRegalo.prezzoTotale" data-num></label>
+          <label class="pieno">Link di pagamento SumUp<input type="url" data-k="cassettaRegalo.sumupUrl" data-url></label>
+          <div class="calcolo" id="calc-regalo"></div>
+        </div>
+      </section>
+
+      <!-- ADOZIONE MANDARINI -->
+      <section class="pannello" data-pannello="mandarini">
+        <h2>Adozione albero — Mandarino Tardivo dei Ciaculli</h2>
+        <p class="sotto">Kg per spedizione e numero di spedizioni: il sito calcola kg totali e prezzo al kg.</p>
+        <div class="griglia">
+          <label class="interruttore pieno"><input type="checkbox" data-k="adozioneMandarini.attivo"> Prodotto ordinabile sul sito</label>
+          <label class="pieno">Nome del prodotto<input type="text" data-k="adozioneMandarini.nome" data-obbl></label>
+          <label>Prezzo totale (€, IVA e spedizioni incl.)<input type="number" step="0.01" min="0.01" data-k="adozioneMandarini.prezzoTotale" data-num></label>
+          <label>Kg per spedizione<input type="number" step="0.5" min="1" data-k="adozioneMandarini.kgPerSpedizione" data-num></label>
+          <label>Numero di spedizioni<input type="number" step="1" min="1" data-k="adozioneMandarini.numeroSpedizioni" data-num></label>
+          <label>Periodo delle spedizioni<input type="text" data-k="adozioneMandarini.periodoSpedizioni"></label>
+          <label class="pieno">Link di pagamento SumUp<input type="url" data-k="adozioneMandarini.sumupUrl" data-url></label>
+          <div class="calcolo" id="calc-mandarini"></div>
+        </div>
+      </section>
+
+      <!-- FOTO -->
+      <section class="pannello" data-pannello="foto">
+        <h2>Foto dell'agrumeto</h2>
+        <p class="sotto">Con il collegamento GitHub attivo, "Carica" salva la foto nella cartella <b>foto</b> del sito e compila il percorso. Poi premi "Pubblica sul sito". Campo vuoto = la foto non compare.</p>
+        <p class="nota">Usa foto orizzontali in JPG, idealmente sotto i 400 KB (larghezza 1600 px è più che sufficiente). Le foto grandi rallentano il sito sul telefono.</p>
+        <div class="riquadro" style="margin-bottom:16px">
+          <h4>Foto principale (in alto, al posto dell'illustrazione)</h4>
+          <div class="foto-riga" data-foto="foto.principale">
+            <div class="anteprima-foto"></div>
+            <label>Percorso file<input type="text" data-k="foto.principale" data-foto-campo placeholder="foto/agrumeto.jpg"></label>
+            <span></span>
+            <span class="btn btn-chiaro carica">Carica<input type="file" accept="image/jpeg,image/png,image/webp"></span>
+          </div>
+        </div>
+        <div class="riquadro">
+          <h4>Galleria "Dal nostro agrumeto"</h4>
+          <div id="righe-galleria"></div>
+        </div>
+        <div class="stato" id="foto-stato" role="status"></div>
+      </section>
+
+      <!-- STORIA -->
+      <section class="pannello" data-pannello="storia">
+        <h2>La nostra storia</h2>
+        <p class="sotto">Testi della sezione "La nostra storia". Nei riquadri grandi lascia una riga vuota per iniziare un nuovo paragrafo.</p>
+        <div class="griglia">
+          <label class="interruttore pieno"><input type="checkbox" data-k="storia.attivo"> Mostra la sezione sul sito</label>
+          <label>Etichetta piccola<input type="text" data-k="storia.eyebrow"></label>
+          <label>Titolo<input type="text" data-k="storia.titolo"></label>
+          <label class="pieno">Introduzione<textarea data-k="storia.introduzione" style="min-height:80px"></textarea></label>
+        </div>
+        <div id="blocchi-capitoli"></div>
+        <h3 class="sottotitolo">Riquadro finale "Oggi"</h3>
+        <div class="griglia">
+          <label>Etichetta piccola<input type="text" data-k="storia.oggi.eyebrow"></label>
+          <label>Titolo<input type="text" data-k="storia.oggi.titolo"></label>
+          <label class="pieno">Testo<small>Qui va anche la storia della famiglia e della società agricola</small><textarea data-k="storia.oggi.testo" style="min-height:180px"></textarea></label>
+          <label class="pieno">Citazione<input type="text" data-k="storia.oggi.citazione"></label>
+          <label class="pieno">Didascalia del disegno del ponte<small>Lascia vuoto per nascondere il disegno</small><input type="text" data-k="storia.oggi.didascaliaPonte"></label>
+        </div>
+      </section>
+
+      <!-- GENERALE -->
+      <section class="pannello" data-pannello="generale">
+        <h2>Generale e contatti</h2>
+        <p class="sotto">Nome del marchio, ricezione ordini e contatti.</p>
+        <div class="griglia">
+          <label>Nome del marchio<input type="text" data-k="generale.nomeBrand"></label>
+          <label>Località<input type="text" data-k="generale.localita"></label>
+          <label class="pieno">Payoff (frase nel footer)<input type="text" data-k="generale.payoff"></label>
+          <label class="pieno">Chiave Web3Forms<small>Da web3forms.com: gli ordini arrivano all'email legata a questa chiave</small><input type="text" data-k="generale.web3formsKey"></label>
+          <label class="pieno">Oggetto delle email d'ordine<input type="text" data-k="generale.emailOggettoOrdini"></label>
+          <label>Numero WhatsApp<small>Con 39 davanti, senza + né spazi</small><input type="text" data-k="generale.whatsappNumero" data-wa></label>
+          <label>Email di contatto<input type="email" data-k="generale.emailContatto"></label>
+          <label>Attesa prima del pagamento (ms)<small>Tempo in cui il cliente vede il codice ordine</small><input type="number" step="100" min="0" data-k="generale.attesaPrimaDelPagamentoMs" data-num></label>
+        </div>
+      </section>
+
+      <!-- LEGALE -->
+      <section class="pannello" data-pannello="legale">
+        <h2>Dati aziendali (footer)</h2>
+        <p class="sotto">Da sostituire con quelli del produttore quando si passa al suo conto.</p>
+        <div class="griglia">
+          <label class="pieno">Ragione sociale<input type="text" data-k="legale.ragioneSociale"></label>
+          <label>Partita IVA<input type="text" data-k="legale.partitaIva"></label>
+          <label>REA <small>(facoltativo)</small><input type="text" data-k="legale.rea"></label>
+          <label class="pieno">Sede legale<input type="text" data-k="legale.sedeLegale"></label>
+          <label>PEC<input type="email" data-k="legale.pec"></label>
+          <span></span>
+          <label>Link Informativa Privacy<input type="text" data-k="legale.linkPrivacy"></label>
+          <label>Link Termini e Condizioni<input type="text" data-k="legale.linkTermini"></label>
+        </div>
+      </section>
+
+      <!-- GITHUB -->
+      <section class="pannello" data-pannello="github">
+        <h2>Collegamento GitHub</h2>
+        <p class="sotto">Serve per "Pubblica sul sito" e per caricare le foto: salva i file direttamente nel repository e il sito si aggiorna in 1–2 minuti.</p>
+        <p class="nota">Il token si crea su GitHub → Settings → Developer settings → <b>Fine-grained tokens</b>: accesso solo al repository del sito, permesso <b>Contents: Read and write</b>, scadenza 90 giorni o 1 anno. Il token resta in questo browser e viene inviato solo a api.github.com. Non condividerlo e non usare "ricorda" su computer condivisi.</p>
+        <div class="griglia">
+          <label>Utente o organizzazione GitHub<input type="text" id="gh-owner" value="webmaster-connettindustria"></label>
+          <label>Nome repository<input type="text" id="gh-repo" value="sito-agrumi"></label>
+          <label>Ramo (branch)<input type="text" id="gh-branch" value="main"></label>
+          <label>Percorso del file<input type="text" id="gh-path" value="config.js"></label>
+          <label class="pieno">Token GitHub<input type="password" id="gh-token" autocomplete="off" placeholder="github_pat_…"></label>
+          <label class="interruttore pieno"><input type="checkbox" id="gh-ricorda"> Ricorda questi dati su questo computer</label>
+          <div class="pieno"><button type="button" class="btn btn-chiaro" id="btn-carica">Carica la versione pubblicata da GitHub</button></div>
+          <div class="pieno stato" id="gh-stato" role="status"></div>
+        </div>
+      </section>
+    </form>
+  </div>
+
+  <aside>
+    <div class="box">
+      <h2 class="box-t">Prezzi mostrati sul sito</h2>
+      <div id="anteprima"></div>
+    </div>
+    <div class="box">
+      <h2 class="box-t">Controlli</h2>
+      <div class="avvisi" id="avvisi"></div>
+      <div class="stato" id="stato" role="status"></div>
+    </div>
+    <div class="box">
+      <details><summary>Vedi il file config.js che verrà salvato</summary><pre id="codice"></pre></details>
+    </div>
+  </aside>
+</main>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+  var euro = new Intl.NumberFormat("it-IT",{style:"currency",currency:"EUR"});
+  var eur = function(n){ return isFinite(n) ? euro.format(n) : "—"; };
+  var kg = function(n){ return isFinite(n) ? n.toLocaleString("it-IT",{maximumFractionDigits:1})+" kg" : "—"; };
+  var r2 = function(n){ return Math.round(n*100)/100; };
+  var esc = function(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); };
+  var TIPI = ["spremuta","mista","tavola"], ETI = {spremuta:"Spremuta", mista:"Mista", tavola:"Tavola"};
+  var TEST = "https://pay.sumup.com/r/s/Q22ZKLZQ";
+
+  /* Valori di partenza (usati se config.js non c'è o manca qualche voce) */
+  var DEFAULT = {
+    cassette:{pesoKg:27,giorniPreavviso:5,giorniMassimiPartenza:14,speseSpedizione:"Spedizione inclusa",tipoPredefinito:"mista",tipi:{
+      spremuta:{attivo:true,nome:"Cassetta da spremuta",varieta:"Bionda Siciliana",descrizione:"Arance ricchissime di succo, perfette per spremute e centrifughe.",prezzoTotale:49.9,sumupUrl:TEST},
+      mista:{attivo:true,nome:"Cassetta mista",varieta:"Metà Washington Navel, metà Bionda Siciliana",descrizione:"Il meglio dei due mondi: arance da gustare a spicchi e arance da spremuta.",prezzoTotale:54.9,sumupUrl:TEST},
+      tavola:{attivo:true,nome:"Cassetta da tavola",varieta:"Washington Navel",descrizione:"Arance dolci, croccanti e senza semi, da mangiare a spicchi.",prezzoTotale:59.9,sumupUrl:TEST}}},
+    adozioneArance:{attivo:true,nome:"Adotta un Albero di Arance Washington Navel",prezzoTotale:94.9,kgTotali:54,numeroSpedizioni:2,meseApertura:"Ottobre",periodoSpedizioni:"a maturazione raggiunta, tra dicembre e gennaio",sumupUrl:TEST},
+    adozioneMandarini:{attivo:true,nome:"Adotta un Albero di Mandarino Tardivo dei Ciaculli",prezzoTotale:89.9,kgPerSpedizione:17,numeroSpedizioni:2,periodoSpedizioni:"Febbraio e Marzo",sumupUrl:TEST},
+    cassettaRegalo:{attivo:true,nome:"Cassetta Regalo",varieta:"Washington Navel e Bionda Siciliana, scelte una a una",descrizione:"I frutti più belli del raccolto, avvolti uno a uno nella carta velina e confezionati a mano, con un biglietto per la tua dedica.",pesoKg:8,prezzoTotale:28,sumupUrl:TEST},
+    foto:{principale:"",galleria:[
+      {file:"",didascalia:"I nostri alberi carichi di frutti"},{file:"",didascalia:"La raccolta, rigorosamente a mano"},
+      {file:"",didascalia:"La cassetta pronta a partire"},{file:"",didascalia:"Chi coltiva le tue arance"},
+      {file:"",didascalia:"L'agrumeto"},{file:"",didascalia:"Dentro, il succo di Sicilia"}]},
+    storia:{"attivo":true,"eyebrow":"La nostra storia","titolo":"Mille anni di agrumi, acqua e regine","introduzione":"I nostri alberi crescono a Misilmeri, alle porte di Palermo: una terra dove sono passati emiri, cavalieri normanni e imperatori. Ecco perché ci chiamiamo Agrumi di Costanza.","capitoli":[{"periodo":"IX–XI secolo","titolo":"Gli arabi e il casale dell'emiro","testo":"Quando gli arabi arrivarono in Sicilia, nell'827, portarono con sé alberi che l'isola non conosceva: l'arancio amaro e il limone. E portarono soprattutto l'arte di governare l'acqua: canali scavati nella roccia, grandi vasche chiamate gebbie, ruote per sollevarla e distribuirla tra i filari.\n\nSu un colle che domina la valle dell'Eleuterio sorse un casale fortificato: Manzil al-Amīr, il «casale dell'emiro». È da quel nome che nasce Misilmeri, il paese dove ancora oggi coltiviamo i nostri agrumi."},{"periodo":"1068","titolo":"La battaglia di Misilmeri","testo":"Ai piedi del castello dell'emiro, il conte normanno Ruggero d'Altavilla affrontò e sconfisse l'esercito arabo. Il cronista Goffredo Malaterra racconta che i Normanni liberarono verso Palermo i piccioni viaggiatori trovati nel campo nemico, con un messaggio intinto nel sangue: la notizia arrivò in città prima ancora dei superstiti.\n\nFu la battaglia che aprì ai Normanni la strada verso Palermo. Ma i nuovi signori non cancellarono ciò che avevano trovato: tennero i giardini, l'acqua e i sapienti arabi, e su quell'eredità costruirono il Regno di Sicilia."},{"periodo":"XII–XIII secolo","titolo":"Costanza e Federico, Stupor Mundi","testo":"Costanza d'Altavilla, figlia di re Ruggero II, fu l'ultima erede della dinastia normanna. Sposando Enrico VI di Svevia unì due mondi, e nel 1194 diede alla luce Federico, che crebbe a Palermo, tra i mercati e i palazzi della città araba e normanna.\n\nDivenne l'imperatore che i contemporanei chiamarono Stupor Mundi, «meraviglia del mondo»: alla sua corte convivevano sapienti arabi, latini, greci ed ebrei. Il nostro marchio porta il nome di sua madre, Costanza: la donna da cui tutto è cominciato, e una parola che per noi significa cura, pazienza e fedeltà alla terra."}],"oggi":{"eyebrow":"Oggi","titolo":"Risalaimi, la terra dell'acqua","testo":"Il nostro agrumeto si trova a Risalaimi, nel territorio di Misilmeri, accanto a un antico ponte arabo e a una delle sorgenti più importanti del Palermitano. È la stessa acqua che, mille anni fa, rese possibili i giardini dell'emiro: ancora oggi scorre limpida e dà vita ai nostri alberi.\n\nLe arance dolci arrivarono più tardi, tra Quattrocento e Cinquecento, e il mandarino nell'Ottocento. Ma la terra, l'acqua e la cura sono quelle di sempre: ogni frutto che ti spediamo viene raccolto a mano, solo quando lo ordini.","citazione":"Gli arabi ci hanno lasciato gli agrumi e l'acqua. A noi il compito di custodirli.","didascaliaPonte":"Il ponte arabo di Risalaimi, accanto al nostro agrumeto"}},
+    generale:{nomeBrand:"Agrumi di Costanza",payoff:"Dall'albero alla tua tavola",localita:"Misilmeri · Sicilia",web3formsKey:"",emailOggettoOrdini:"Nuova prenotazione agrumi",whatsappNumero:"393519553833",emailContatto:"info@tuodominio.it",attesaPrimaDelPagamentoMs:2500},
+    legale:{ragioneSociale:"INSERISCI RAGIONE SOCIALE",partitaIva:"IT00000000000",sedeLegale:"Via Esempio 1, 90100 Palermo (PA)",pec:"azienda@pec.it",rea:"",linkPrivacy:"#privacy",linkTermini:"#termini"}
+  };
+  function copia(o){ return JSON.parse(JSON.stringify(o)); }
+  function unisci(base, sopra){
+    var o = copia(base);
+    (function giu(a, b){
+      if(!b || typeof b!=="object") return;
+      Object.keys(a).forEach(function(k){
+        if(b[k]===undefined) return;
+        if(a[k] && typeof a[k]==="object") giu(a[k], b[k]); else a[k] = b[k];
+      });
+    })(o, sopra);
+    return o;
+  }
+  function leggi(o, path){ return path.split(".").reduce(function(x,k){ return x==null?undefined:x[k]; }, o); }
+  function scrivi(o, path, v){ var p = path.split("."), u = p.pop(); p.reduce(function(x,k){ return x[k]; }, o)[u] = v; }
+
+  /* ---------- costruzione campi ripetuti ---------- */
+  $("blocchi-cassette").innerHTML = TIPI.map(function(t){
+    var b = "cassette.tipi."+t+".";
+    return '<h3 class="sottotitolo">Cassetta '+ETI[t]+'</h3><div class="griglia">'+
+      '<label class="interruttore pieno"><input type="checkbox" data-k="'+b+'attivo"> Ordinabile sul sito</label>'+
+      '<label>Nome<input type="text" data-k="'+b+'nome" data-obbl></label>'+
+      '<label>Varietà<input type="text" data-k="'+b+'varieta"></label>'+
+      '<label class="pieno">Descrizione breve<input type="text" data-k="'+b+'descrizione"></label>'+
+      '<label>Prezzo finale (€, IVA e spedizione incl.)<input type="number" step="0.01" min="0.01" data-k="'+b+'prezzoTotale" data-num></label>'+
+      '<label>Link di pagamento SumUp<input type="url" data-k="'+b+'sumupUrl" data-url></label>'+
+      '<div class="calcolo" id="calc-'+t+'"></div></div>';
+  }).join("");
+  $("blocchi-capitoli").innerHTML = DEFAULT.storia.capitoli.map(function(_, i){
+    var b = "storia.capitoli."+i+".";
+    return '<h3 class="sottotitolo">Capitolo '+["I","II","III"][i]+'</h3><div class="griglia">'+
+      '<label>Periodo (scritto grande)<input type="text" data-k="'+b+'periodo"></label>'+
+      '<label>Titolo<input type="text" data-k="'+b+'titolo"></label>'+
+      '<label class="pieno">Testo<textarea data-k="'+b+'testo" style="min-height:170px"></textarea></label></div>';
+  }).join("");
+  $("righe-galleria").innerHTML = DEFAULT.foto.galleria.map(function(_, i){
+    var b = "foto.galleria."+i+".";
+    return '<div class="foto-riga" data-foto="'+b+'file"><div class="anteprima-foto"></div>'+
+      '<label>Foto '+(i+1)+' — percorso file<input type="text" data-k="'+b+'file" data-foto-campo placeholder="foto/foto'+(i+1)+'.jpg"></label>'+
+      '<label>Didascalia<input type="text" data-k="'+b+'didascalia"></label>'+
+      '<span class="btn btn-chiaro carica">Carica<input type="file" accept="image/jpeg,image/png,image/webp"></span></div>';
+  }).join("");
+
+  var originale = unisci(DEFAULT, window.CONFIG);
+  var campi = Array.prototype.slice.call(document.querySelectorAll("[data-k]"));
+
+  function scriviModulo(c){
+    campi.forEach(function(el){
+      var v = leggi(c, el.getAttribute("data-k"));
+      if(el.type==="checkbox") el.checked = !!v; else el.value = v==null ? "" : v;
+    });
+    aggiorna();
+  }
+  function leggiModulo(){
+    var c = copia(DEFAULT);
+    campi.forEach(function(el){
+      var v;
+      if(el.type==="checkbox") v = el.checked;
+      else if(el.hasAttribute("data-num")) v = el.value==="" ? NaN : Number(el.value);
+      else v = el.value.trim();
+      scrivi(c, el.getAttribute("data-k"), v);
+    });
+    return c;
+  }
+
+  /* Stessi calcoli di index.html */
+  function prodotti(c){
+    var cs=c.cassette, aa=c.adozioneArance, am=c.adozioneMandarini, kgM = am.kgPerSpedizione*am.numeroSpedizioni, P = {};
+    TIPI.forEach(function(t){ var x = cs.tipi[t]; P[t] = {nome:x.nome, attivo:x.attivo, totale:r2(x.prezzoTotale), kgTot:cs.pesoKg, prezzoKg:x.prezzoTotale/cs.pesoKg, url:x.sumupUrl}; });
+    P.arance = {nome:aa.nome, attivo:aa.attivo, totale:r2(aa.prezzoTotale), kgTot:aa.kgTotali, prezzoKg:aa.prezzoTotale/aa.kgTotali, sped:aa.numeroSpedizioni, kgSped:aa.kgTotali/aa.numeroSpedizioni, url:aa.sumupUrl};
+    var cr = c.cassettaRegalo;
+    P.regalo = {nome:cr.nome, attivo:cr.attivo, totale:r2(cr.prezzoTotale), kgTot:cr.pesoKg, prezzoKg:cr.prezzoTotale/cr.pesoKg, url:cr.sumupUrl};
+    P.mandarini = {nome:am.nome, attivo:am.attivo, totale:r2(am.prezzoTotale), kgTot:kgM, prezzoKg:am.prezzoTotale/kgM, sped:am.numeroSpedizioni, kgSped:am.kgPerSpedizione, url:am.sumupUrl};
+    return P;
+  }
+  var CHIAVI = ["regalo"].concat(TIPI, ["arance","mandarini"]);
+
+  function valida(){
+    var ok = true;
+    campi.forEach(function(el){
+      var bad = false, v = el.value.trim();
+      if(el.hasAttribute("data-num")) bad = v==="" || !isFinite(Number(v)) || Number(v) < Number(el.min||0) || (Number(el.min)>0 && Number(v)<=0);
+      if(el.hasAttribute("data-url")) bad = v!=="" && v.indexOf("INSERISCI")!==0 && !/^https:\/\/\S+$/i.test(v);
+      if(el.hasAttribute("data-wa")) bad = !/^\d{10,15}$/.test(v);
+      if(el.hasAttribute("data-obbl")) bad = !v;
+      if(el.hasAttribute("data-foto-campo")) bad = v!=="" && !/^(https:\/\/\S+|[\w\-\/.]+\.(jpe?g|png|webp))$/i.test(v);
+      el.classList.toggle("errato", bad);
+      if(bad) ok = false;
+    });
+    return ok;
+  }
+
+  function aggiornaAnteprimeFoto(){
+    document.querySelectorAll(".foto-riga").forEach(function(r){
+      var v = r.querySelector("[data-foto-campo]").value.trim(), a = r.querySelector(".anteprima-foto");
+      a.style.backgroundImage = v ? 'url("'+v.replace(/"/g,"")+'")' : "none";
+    });
+  }
+
+  function aggiorna(){
+    var c = leggiModulo(), P = prodotti(c), O = prodotti(originale), valido = valida();
+
+    TIPI.forEach(function(t){
+      $("calc-"+t).innerHTML = "Sul sito: <b>"+eur(P[t].totale)+"</b> per "+kg(P[t].kgTot)+" → <b>"+eur(P[t].prezzoKg)+"/kg</b>";
+    });
+    $("calc-arance").innerHTML = "Sul sito: <b>"+eur(P.arance.totale)+"</b> per <b>"+kg(P.arance.kgTot)+"</b> → <b>"+eur(P.arance.prezzoKg)+"/kg</b>, in <b>"+P.arance.sped+" spedizioni da "+kg(P.arance.kgSped)+"</b>";
+    $("calc-regalo").innerHTML = "Sul sito: <b>"+eur(P.regalo.totale)+"</b> per "+kg(P.regalo.kgTot)+" → <b>"+eur(P.regalo.prezzoKg)+"/kg</b>";
+    $("calc-mandarini").innerHTML = "Sul sito: <b>"+P.mandarini.sped+" × "+kg(P.mandarini.kgSped)+" = "+kg(P.mandarini.kgTot)+"</b> → <b>"+eur(P.mandarini.prezzoKg)+"/kg</b>, totale <b>"+eur(P.mandarini.totale)+"</b>";
+
+    $("anteprima").innerHTML = CHIAVI.map(function(k){
+      var p = P[k];
+      return '<div class="riga"><span class="'+(p.attivo?"":"spento")+'">'+esc(p.nome)+'<br><small style="color:#5F6054">'+kg(p.kgTot)+" · "+eur(p.prezzoKg)+"/kg"+(p.attivo?"":" · non disponibile")+'</small></span><b>'+eur(p.totale)+'</b></div>';
+    }).join("");
+
+    var av = [];
+    if(!valido) av.push(["rosso","Ci sono campi in rosso da correggere: finché restano, non si può pubblicare."]);
+    CHIAVI.forEach(function(k){
+      var p = P[k], o = O[k];
+      if(p.attivo && (!p.url || p.url.indexOf("INSERISCI")===0)) av.push(["giallo","<b>"+esc(p.nome)+"</b>: manca il link SumUp. I clienti potranno prenotare ma non pagare."]);
+      if(isFinite(p.totale) && p.totale !== o.totale && p.url === o.url) av.push(["giallo","<b>"+esc(p.nome)+"</b>: il prezzo passa da "+eur(o.totale)+" a <b>"+eur(p.totale)+"</b>. Crea su SumUp un nuovo link da "+eur(p.totale)+" e sostituisci quello attuale."]);
+    });
+    var urls = CHIAVI.filter(function(k){ return P[k].attivo; }).map(function(k){ return P[k].url; });
+    if(urls.length > 1 && urls.every(function(u){ return u===urls[0]; })) av.push(["giallo","Tutti i prodotti usano lo stesso link SumUp: va bene per i test, ma il cliente paga l'importo del link, non il prezzo del sito."]);
+    var adoz = P.arance.prezzoKg, tav = P.tavola.prezzoKg;
+    if(P.arance.attivo && P.tavola.attivo && adoz >= tav) av.push(["giallo","L'adozione Washington Navel costa al kg ("+eur(adoz)+") quanto o più della cassetta da tavola ("+eur(tav)+"): chi paga in anticipo dovrebbe pagare meno."]);
+    if(!c.generale.web3formsKey || c.generale.web3formsKey.indexOf("INSERISCI")===0) av.push(["giallo","Manca la chiave Web3Forms: gli ordini non arriveranno via email."]);
+    if(/INSERISCI|00000000000/.test(c.legale.ragioneSociale+c.legale.partitaIva)) av.push(["giallo","Dati aziendali ancora da completare."]);
+    if(!av.length) av.push(["verde","Tutto in ordine: puoi pubblicare."]);
+    $("avvisi").innerHTML = av.map(function(a){ return '<div class="avviso '+a[0]+'">'+a[1]+'</div>'; }).join("");
+
+    aggiornaAnteprimeFoto();
+    $("codice").textContent = generaConfig(c);
+    $("btn-pubblica").disabled = !valido; $("btn-scarica").disabled = !valido;
+  }
+
+  /* ---------- generazione di config.js (con commenti) ---------- */
+  function s(v){ return JSON.stringify(String(v==null?"":v)); }
+  function n(v, dec){ return dec ? Number(v).toFixed(2) : String(Number(v)); }
+  function b(v){ return v ? "true" : "false"; }
+  function generaConfig(c){
+    var cs=c.cassette, aa=c.adozioneArance, am=c.adozioneMandarini, cr=c.cassettaRegalo, fo=c.foto, st=c.storia, g=c.generale, l=c.legale;
+    var tipo = function(t){ var x = cs.tipi[t]; return [
+"      "+t+": {",
+"        attivo: "+b(x.attivo)+",",
+"        nome: "+s(x.nome)+",",
+"        varieta: "+s(x.varieta)+",",
+"        descrizione: "+s(x.descrizione)+",",
+"        prezzoTotale: "+n(x.prezzoTotale,1)+",      // prezzo IVA e spedizione inclusi → "+eur(x.prezzoTotale/cs.pesoKg)+"/kg",
+"        sumupUrl: "+s(x.sumupUrl)+"   // link SumUp da "+eur(r2(x.prezzoTotale)),
+"      }"].join("\n"); };
+    return [
+"/* ==========================================================================",
+"   CONFIG.JS — PANNELLO DI CONTROLLO DEL SITO",
+"   --------------------------------------------------------------------------",
+"   Generato dal Pannello di gestione (admin.html) il " + new Date().toLocaleString("it-IT") + ".",
+"   Si può modificare anche a mano. Il sito calcola da solo prezzo al kg,",
+"   kg per spedizione, prima data di partenza e badge \"Miglior prezzo al kg\".",
+"",
+"   REGOLE D'ORO SE MODIFICHI A MANO:",
+"     1. Numeri col PUNTO decimale, senza simbolo €:  49.90",
+"     2. Testi tra virgolette doppie:  \"Ottobre\"",
+"     3. Non cancellare virgole, graffe { } o parentesi.",
+"     4. attivo: false → prodotto visibile ma \"Non disponibile\".",
+"     5. Ogni link SumUp deve avere ESATTAMENTE l'importo del prodotto.",
+"   ========================================================================== */",
+"",
+"window.CONFIG = {",
+"",
+"  /* 1) CASSETTE RACCOLTO FRESCO — prezzo finale; il prezzo al kg lo calcola il sito */",
+"  cassette: {",
+"    pesoKg: "+n(cs.pesoKg)+",                   // peso di ogni cassetta in kg",
+"    giorniPreavviso: "+n(cs.giorniPreavviso)+",           // giorni minimi tra ordine e partenza",
+"    giorniMassimiPartenza: "+n(cs.giorniMassimiPartenza)+",    // il cliente può scegliere la partenza fino a questi giorni dall'ordine",
+"    speseSpedizione: "+s(cs.speseSpedizione)+",",
+"    tipoPredefinito: "+s(cs.tipoPredefinito)+",     // \"spremuta\", \"mista\" o \"tavola\"",
+"",
+"    tipi: {",
+TIPI.map(tipo).join(",\n"),
+"    }",
+"  },",
+"",
+"  /* 2) ADOZIONE ALBERO — ARANCE NAVELINA */",
+"  adozioneArance: {",
+"    attivo: "+b(aa.attivo)+",",
+"    nome: "+s(aa.nome)+",",
+"    prezzoTotale: "+n(aa.prezzoTotale,1)+",          // IVA e spedizioni incluse → "+eur(aa.prezzoTotale/aa.kgTotali)+"/kg",
+"    kgTotali: "+n(aa.kgTotali)+",",
+"    numeroSpedizioni: "+n(aa.numeroSpedizioni)+",",
+"    meseApertura: "+s(aa.meseApertura)+",",
+"    periodoSpedizioni: "+s(aa.periodoSpedizioni)+",",
+"    sumupUrl: "+s(aa.sumupUrl)+"   // link SumUp da "+eur(r2(aa.prezzoTotale)),
+"  },",
+"",
+"  /* 3) ADOZIONE ALBERO — MANDARINO TARDIVO DI CIACULLI */",
+"  adozioneMandarini: {",
+"    attivo: "+b(am.attivo)+",",
+"    nome: "+s(am.nome)+",",
+"    prezzoTotale: "+n(am.prezzoTotale,1)+",",
+"    kgPerSpedizione: "+n(am.kgPerSpedizione)+",",
+"    numeroSpedizioni: "+n(am.numeroSpedizioni)+",",
+"    periodoSpedizioni: "+s(am.periodoSpedizioni)+",",
+"    sumupUrl: "+s(am.sumupUrl)+"   // link SumUp da "+eur(r2(am.prezzoTotale)),
+"  },",
+"",
+"  /* 3b) CASSETTA REGALO — confezione curata, con biglietto */",
+"  cassettaRegalo: {",
+"    attivo: "+b(cr.attivo)+",",
+"    nome: "+s(cr.nome)+",",
+"    varieta: "+s(cr.varieta)+",",
+"    descrizione: "+s(cr.descrizione)+",",
+"    pesoKg: "+n(cr.pesoKg)+",",
+"    prezzoTotale: "+n(cr.prezzoTotale,1)+",          // IVA e spedizione incluse → "+eur(cr.prezzoTotale/cr.pesoKg)+"/kg",
+"    sumupUrl: "+s(cr.sumupUrl)+"   // link SumUp da "+eur(r2(cr.prezzoTotale)),
+"  },",
+"",
+"  /* 4) FOTO — percorso nella cartella \"foto\" del sito; vuoto = non compare */",
+"  foto: {",
+"    principale: "+s(fo.principale)+",",
+"    galleria: [",
+fo.galleria.map(function(x){ return "      { file: "+s(x.file)+", didascalia: "+s(x.didascalia)+" }"; }).join(",\n"),
+"    ]",
+"  },",
+"",
+"  /* 5) LA NOSTRA STORIA — per un nuovo paragrafo: \\n\\n nel testo; attivo: false = sezione nascosta */",
+"  storia: {",
+"    attivo: "+b(st.attivo)+",",
+"    eyebrow: "+s(st.eyebrow)+",",
+"    titolo: "+s(st.titolo)+",",
+"    introduzione: "+s(st.introduzione)+",",
+"    capitoli: [",
+st.capitoli.map(function(x){ return "      {\n        periodo: "+s(x.periodo)+",\n        titolo: "+s(x.titolo)+",\n        testo: "+s(x.testo)+"\n      }"; }).join(",\n"),
+"    ],",
+"    oggi: {",
+"      eyebrow: "+s(st.oggi.eyebrow)+",",
+"      titolo: "+s(st.oggi.titolo)+",",
+"      testo: "+s(st.oggi.testo)+",",
+"      citazione: "+s(st.oggi.citazione)+",",
+"      didascaliaPonte: "+s(st.oggi.didascaliaPonte||"")+"   // lasciare vuoto per nascondere il disegno",
+"    }",
+"  },",
+"",
+"  /* 6) IMPOSTAZIONI GENERALI */",
+"  generale: {",
+"    nomeBrand: "+s(g.nomeBrand)+",",
+"    payoff: "+s(g.payoff)+",",
+"    localita: "+s(g.localita)+",",
+"    web3formsKey: "+s(g.web3formsKey)+", // chiave da web3forms.com",
+"    emailOggettoOrdini: "+s(g.emailOggettoOrdini)+",",
+"    whatsappNumero: "+s(g.whatsappNumero)+",          // senza + e senza spazi",
+"    emailContatto: "+s(g.emailContatto)+",",
+"    attesaPrimaDelPagamentoMs: "+n(g.attesaPrimaDelPagamentoMs),
+"  },",
+"",
+"  /* 7) DATI LEGALI (FOOTER) */",
+"  legale: {",
+"    ragioneSociale: "+s(l.ragioneSociale)+",",
+"    partitaIva: "+s(l.partitaIva)+",",
+"    sedeLegale: "+s(l.sedeLegale)+",",
+"    pec: "+s(l.pec)+",",
+"    rea: "+s(l.rea)+",",
+"    linkPrivacy: "+s(l.linkPrivacy)+",",
+"    linkTermini: "+s(l.linkTermini),
+"  }",
+"};",
+""].join("\n");
+  }
+
+  function leggiTestoConfig(testo){
+    var finto = {}; new Function("window", testo)(finto);
+    if(!finto.CONFIG) throw new Error("Il file non contiene window.CONFIG");
+    return finto.CONFIG;
+  }
+
+  /* ---------- schede ---------- */
+  document.querySelectorAll("nav.schede button").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      document.querySelectorAll("nav.schede button").forEach(function(x){ x.setAttribute("aria-selected", x===btn); });
+      document.querySelectorAll(".pannello").forEach(function(p){ p.classList.toggle("attivo", p.getAttribute("data-pannello")===btn.getAttribute("data-tab")); });
+    });
+  });
+  $("f").addEventListener("input", function(e){ if(e.target.type!=="file") aggiorna(); });
+  $("f").addEventListener("change", function(e){ if(e.target.type!=="file") aggiorna(); });
+
+  /* ---------- scarica ---------- */
+  $("btn-scarica").addEventListener("click", function(){
+    var blob = new Blob([generaConfig(leggiModulo())], {type:"text/javascript"});
+    var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "config.js"; a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 1000);
+    stato("File scaricato. Caricalo su GitHub al posto del vecchio config.js (Add file → Upload files).", "verde");
+  });
+
+  /* ---------- GitHub ---------- */
+  var GH = ["owner","repo","branch","path","token"];
+  try{
+    var salvati = JSON.parse(localStorage.getItem("agrumiAdminGitHub")||"null");
+    if(salvati){ GH.forEach(function(k){ if(salvati[k]) $("gh-"+k).value = salvati[k]; }); $("gh-ricorda").checked = true; }
+  }catch(_){}
+  function gh(){ var o={}; GH.forEach(function(k){ o[k] = $("gh-"+k).value.trim(); }); return o; }
+  function ricorda(){ try{ if($("gh-ricorda").checked) localStorage.setItem("agrumiAdminGitHub", JSON.stringify(gh())); else localStorage.removeItem("agrumiAdminGitHub"); }catch(_){} }
+  $("gh-ricorda").addEventListener("change", ricorda);
+
+  function stato(msg, tipo, dove){ var el = $(dove||"stato"); el.innerHTML = msg; el.style.color = tipo==="rosso" ? "var(--rosso)" : tipo==="verde" ? "var(--verde)" : "inherit"; }
+  function urlFile(o, percorso){ return "https://api.github.com/repos/"+encodeURIComponent(o.owner)+"/"+encodeURIComponent(o.repo)+"/contents/"+percorso.split("/").map(encodeURIComponent).join("/"); }
+  function intestazioni(o){ return {"Authorization":"Bearer "+o.token, "Accept":"application/vnd.github+json", "X-GitHub-Api-Version":"2022-11-28"}; }
+  function b64daBytes(by){ var s=""; for(var i=0;i<by.length;i+=8192) s += String.fromCharCode.apply(null, by.subarray(i,i+8192)); return btoa(s); }
+  function testoDaB64(b){ var s = atob(b.replace(/\n/g,"")), by = new Uint8Array(s.length); for(var i=0;i<s.length;i++) by[i]=s.charCodeAt(i); return new TextDecoder().decode(by); }
+  function controlla(o){ if(!o.owner || !o.repo || !o.token) throw new Error("Compila utente, repository e token nella scheda \"Collegamento GitHub\"."); }
+  function errGH(r){
+    if(r.status===401) return new Error("Token non valido o scaduto.");
+    if(r.status===403) return new Error("Il token non ha il permesso Contents: Read and write su questo repository.");
+    if(r.status===404) return new Error("Repository, ramo o file non trovato.");
+    if(r.status===409) return new Error("Il file è stato modificato nel frattempo: riprova.");
+    return new Error("Errore GitHub "+r.status);
+  }
+  function leggiFile(o, percorso){
+    return fetch(urlFile(o, percorso)+"?ref="+encodeURIComponent(o.branch||"main"), {headers:intestazioni(o), cache:"no-store"})
+      .then(function(r){ if(r.status===404) return null; if(!r.ok) throw errGH(r); return r.json(); });
+  }
+  function salvaFile(o, percorso, base64, messaggio){
+    return leggiFile(o, percorso).then(function(esistente){
+      var corpo = {message:messaggio, content:base64, branch:o.branch||"main"};
+      if(esistente && esistente.sha) corpo.sha = esistente.sha;
+      return fetch(urlFile(o, percorso), {method:"PUT", headers:Object.assign({"Content-Type":"application/json"}, intestazioni(o)), body:JSON.stringify(corpo)});
+    }).then(function(r){ if(!r.ok) throw errGH(r); return r.json(); });
+  }
+
+  $("btn-carica").addEventListener("click", function(){
+    var o = gh();
+    try{ controlla(o); }catch(e){ stato(e.message,"rosso","gh-stato"); return; }
+    ricorda(); stato("Caricamento…", "", "gh-stato");
+    leggiFile(o, o.path).then(function(j){
+      if(!j) throw new Error("config.js non trovato nel repository.");
+      originale = unisci(DEFAULT, leggiTestoConfig(testoDaB64(j.content)));
+      scriviModulo(originale);
+      stato("Caricata la versione pubblicata su GitHub ("+esc(o.repo)+"/"+esc(o.path)+").", "verde", "gh-stato");
+    }).catch(function(e){ stato(esc(e.message), "rosso", "gh-stato"); });
+  });
+
+  $("btn-pubblica").addEventListener("click", function(){
+    var o = gh();
+    try{ controlla(o); }catch(e){ stato(e.message, "rosso"); document.querySelector('[data-tab="github"]').click(); return; }
+    if(!valida()){ stato("Correggi i campi in rosso prima di pubblicare.", "rosso"); return; }
+    var c = leggiModulo(), P = prodotti(c);
+    var riepilogo = CHIAVI.map(function(k){ return "• "+P[k].nome+": "+eur(P[k].totale)+(P[k].attivo?"":" (non disponibile)"); }).join("\n");
+    if(!confirm("Pubblicare queste modifiche sul sito?\n\n"+riepilogo+"\n\nRicorda: gli importi dei link SumUp devono corrispondere.")) return;
+    ricorda();
+    var btn = $("btn-pubblica"); btn.disabled = true; btn.textContent = "Pubblicazione…";
+    stato("Invio a GitHub…");
+    salvaFile(o, o.path, b64daBytes(new TextEncoder().encode(generaConfig(c))), "Aggiornamento prezzi e impostazioni dal pannello di gestione")
+      .then(function(){ originale = copia(c); stato("✓ Pubblicato su GitHub. Il sito si aggiornerà da solo in 1–2 minuti.", "verde"); })
+      .catch(function(e){ stato(esc(e.message)+" — In alternativa usa \"Scarica config.js\".", "rosso"); })
+      .then(function(){ btn.textContent = "Pubblica sul sito"; aggiorna(); });
+  });
+
+  /* ---------- caricamento foto su GitHub ---------- */
+  document.querySelectorAll(".foto-riga input[type=file]").forEach(function(inp){
+    inp.addEventListener("change", function(){
+      var file = inp.files[0]; if(!file) return;
+      var riga = inp.closest(".foto-riga"), campo = riga.querySelector("[data-foto-campo]"), o = gh();
+      try{ controlla(o); }catch(e){ stato(e.message+" Oppure carica la foto a mano nella cartella foto del repository e scrivi qui il percorso.", "rosso", "foto-stato"); inp.value=""; return; }
+      if(file.size > 1.5*1024*1024){ stato("La foto pesa "+(file.size/1048576).toFixed(1)+" MB: riducila sotto 1,5 MB (meglio 400 KB) prima di caricarla.", "rosso", "foto-stato"); inp.value=""; return; }
+      var nome = "foto/" + file.name.toLowerCase().replace(/[^a-z0-9.\-]+/g,"-").replace(/-+/g,"-");
+      stato("Carico "+esc(nome)+"…", "", "foto-stato");
+      file.arrayBuffer().then(function(buf){
+        return salvaFile(o, nome, b64daBytes(new Uint8Array(buf)), "Foto "+nome+" dal pannello di gestione");
+      }).then(function(){
+        campo.value = nome; aggiorna();
+        riga.querySelector(".anteprima-foto").style.backgroundImage = 'url("'+URL.createObjectURL(file)+'")';
+        stato("✓ "+esc(nome)+" caricata. Premi \"Pubblica sul sito\" per mostrarla.", "verde", "foto-stato");
+      }).catch(function(e){ stato(esc(e.message), "rosso", "foto-stato"); })
+      .then(function(){ inp.value=""; });
+    });
+  });
+
+  scriviModulo(originale);
+  if(!window.CONFIG) stato("config.js non trovato accanto a questa pagina: mostrati i valori predefiniti. Usa \"Carica la versione pubblicata da GitHub\".", "rosso");
+  else if(!window.CONFIG.cassette) stato("Il config.js accanto a questa pagina è in un formato vecchio: usa \"Carica la versione pubblicata da GitHub\" o controlla i valori prima di pubblicare.", "rosso");
+})();
+</script>
+</body>
+</html>
