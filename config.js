@@ -43,7 +43,7 @@ window.CONFIG = {
       mista: {
         attivo: true,
         nome: "Cassetta mista",
-        varieta: "Metà Navelina, metà Bionda Siciliana",
+        varieta: "Metà Washington Navel, metà Bionda Siciliana",
         descrizione: "Il meglio dei due mondi: arance da gustare a spicchi e arance da spremuta.",
         prezzoTotale: 54.90,
         sumupUrl: "https://pay.sumup.com/r/s/Q22ZKLZQ"
@@ -51,7 +51,7 @@ window.CONFIG = {
       tavola: {
         attivo: true,
         nome: "Cassetta da tavola",
-        varieta: "Navelina",
+        varieta: "Washington Navel",
         descrizione: "Arance dolci, croccanti e senza semi, da mangiare a spicchi.",
         prezzoTotale: 59.90,
         sumupUrl: "https://pay.sumup.com/r/s/Q22ZKLZQ"
@@ -65,7 +65,7 @@ window.CONFIG = {
      ------------------------------------------------------------------------ */
   adozioneArance: {
     attivo: true,
-    nome: "Adotta un Albero di Arance Navelina",
+    nome: "Adotta un Albero di Arance Washington Navel",
     prezzoTotale: 94.90,          // prezzo dell'adozione IVA e spedizioni incluse
     kgTotali: 50,                 // kg complessivi nella stagione
     numeroSpedizioni: 2,          // in quante spedizioni dividere i kg
@@ -80,7 +80,7 @@ window.CONFIG = {
      ------------------------------------------------------------------------ */
   adozioneMandarini: {
     attivo: true,
-    nome: "Adotta un Albero di Mandarino Tardivo di Ciaculli",
+    nome: "Adotta un Albero di Mandarino Tardivo dei Ciaculli",
     prezzoTotale: 89.90,
     kgPerSpedizione: 15,
     numeroSpedizioni: 2,
