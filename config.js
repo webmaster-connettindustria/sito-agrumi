@@ -32,7 +32,7 @@ window.CONFIG = {
         varieta: "Bionda Siciliana",
         descrizione: "Arance ricchissime di succo, perfette per spremute e centrifughe.",
         prezzoTotale: 49.90,      // prezzo IVA e spedizione inclusi → 1,85 €/kg
-        sumupUrl: "https://pay.sumup.com/r/s/Q22ZKLZQ"   // link SumUp da 49,90 €
+        sumupUrl: "https://pay.sumup.com/r/s/QHSSQ61L"   // link SumUp da 49,90 €
       },
       mista: {
         attivo: true,
@@ -40,7 +40,7 @@ window.CONFIG = {
         varieta: "Metà Washington Navel, metà Bionda Siciliana",
         descrizione: "Il meglio dei due mondi: arance da gustare a spicchi e arance da spremuta.",
         prezzoTotale: 54.90,      // prezzo IVA e spedizione inclusi → 2,03 €/kg
-        sumupUrl: "https://pay.sumup.com/r/s/Q22ZKLZQ"   // link SumUp da 54,90 €
+        sumupUrl: "https://pay.sumup.com/r/s/QDN9HB2X"   // link SumUp da 54,90 €
       },
       tavola: {
         attivo: true,
@@ -48,7 +48,7 @@ window.CONFIG = {
         varieta: "Washington Navel",
         descrizione: "Arance dolci, croccanti e senza semi, da mangiare a spicchi.",
         prezzoTotale: 59.90,      // prezzo IVA e spedizione inclusi → 2,22 €/kg
-        sumupUrl: "https://pay.sumup.com/r/s/Q22ZKLZQ"   // link SumUp da 59,90 €
+        sumupUrl: "https://pay.sumup.com/r/s/Q1GQYO5I"   // link SumUp da 59,90 €
       }
     }
   },
@@ -62,7 +62,7 @@ window.CONFIG = {
     numeroSpedizioni: 2,
     meseApertura: "Ottobre",
     periodoSpedizioni: "a maturazione raggiunta, tra dicembre e gennaio",
-    sumupUrl: "https://pay.sumup.com/r/s/Q22ZKLZQ"   // link SumUp da 108,00 €
+    sumupUrl: "https://pay.sumup.com/r/s/QIL75W91"   // link SumUp da 108,00 €
   },
 
   /* 3) ADOZIONE ALBERO — MANDARINO TARDIVO DI CIACULLI */
@@ -73,7 +73,7 @@ window.CONFIG = {
     kgPerSpedizione: 17,
     numeroSpedizioni: 2,
     periodoSpedizioni: "Febbraio e Marzo",
-    sumupUrl: "https://pay.sumup.com/r/s/Q22ZKLZQ"   // link SumUp da 94,00 €
+    sumupUrl: "https://pay.sumup.com/r/s/Q6M1X73R"   // link SumUp da 94,00 €
   },
 
   /* 3b) CASSETTA REGALO — confezione curata, con biglietto */
@@ -84,7 +84,7 @@ window.CONFIG = {
     descrizione: "I frutti più belli del raccolto, avvolti uno a uno nella carta velina e confezionati a mano, con un biglietto per la tua dedica.",
     pesoKg: 8,
     prezzoTotale: 32.00,          // IVA e spedizione incluse → 4,00 €/kg
-    sumupUrl: "https://pay.sumup.com/r/s/Q22ZKLZQ"   // link SumUp da 32,00 €
+    sumupUrl: "https://pay.sumup.com/r/s/Q0AMMIXN"   // link SumUp da 32,00 €
   },
 
   /* 4) FOTO — percorso nella cartella "foto" del sito; vuoto = non compare */
