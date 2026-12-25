@@ -20,6 +20,8 @@ window.CONFIG = {
     pesoKg: 27,                   // peso di ogni cassetta in kg
     giorniPreavviso: 5,           // giorni minimi tra ordine e partenza
     giorniMassimiPartenza: 14,    // il cliente può scegliere la partenza fino a questi giorni dall'ordine
+    giorniPartenza: "lun,mar",    // giorni della settimana in cui si spedisce (lun, mar, mer, gio, ven)
+    margineGiorniLavorativi: 5,   // la cassetta parte al più tardi entro questi giorni lavorativi dalla data preferita
     speseSpedizione: "Spedizione inclusa",
     tipoPredefinito: "mista",     // "spremuta", "mista" o "tavola"
 

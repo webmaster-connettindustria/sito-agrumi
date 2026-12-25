@@ -17,7 +17,7 @@
 
 <!-- Tutti i prezzi e i link si modificano SOLO in config.js
      (cambia il numero dopo ?v= quando aggiorni config.js, per evitare cache del browser) -->
-<script src="config.js?v=10"></script>
+<script src="config.js?v=11"></script>
 
 <style>
   :root{
@@ -509,7 +509,7 @@
         <!-- Solo cassetta: data di partenza preferita -->
         <div class="blocco-condizionale" id="blocco-cassetta" style="margin-bottom:34px">
           <h4>Quando preferisci la partenza?</h4>
-          <p class="aiuto" style="margin-bottom:14px">La cassetta viene raccolta solo su ordine: serve un preavviso minimo di <b data-calc="giorniPreavviso">7</b> giorni. Puoi scegliere un giorno lavorativo entro <b data-calc="giorniMassimi">14</b> giorni dall'ordine.</p>
+          <p class="aiuto" style="margin-bottom:14px">La cassetta viene raccolta solo su ordine e parte solo di <b data-calc="giorniPartenza">lunedì e martedì</b>, così non resta ferma dal corriere nel fine settimana. Scegli il giorno che preferisci: partirà al più tardi entro <b data-calc="margine">5</b> giorni lavorativi da quella data.</p>
           <div class="campo">
             <label class="etichetta" for="dataPartenza">Data di partenza preferita <span class="opz">(facoltativa)</span></label>
             <select id="dataPartenza" name="dataPartenza"><option value="">Prima possibile</option></select>
@@ -544,7 +544,7 @@
 
         <fieldset>
           <legend>2. Dati di spedizione</legend>
-          <p class="legend-nota">Il corriere ti contatterà al cellulare il giorno della consegna.</p>
+          <p class="legend-nota">Spediamo <b>solo in Italia</b>. Il corriere ti contatterà al cellulare il giorno della consegna.</p>
           <div class="campi">
             <div class="campo c3"><label class="etichetta" for="nome">Nome *</label><input type="text" id="nome" name="nome" required autocomplete="given-name"></div>
             <div class="campo c3"><label class="etichetta" for="cognome">Cognome *</label><input type="text" id="cognome" name="cognome" required autocomplete="family-name"></div>
@@ -607,6 +607,7 @@
       <details><summary>Come conservo una cassetta di agrumi?</summary><p>In un luogo fresco, asciutto e areato (cantina, balcone riparato, ripostiglio), lontano da fonti di calore, meglio se non ammassati. Non avendo cere né conservanti, gli agrumi “respirano”: controllali ogni tanto e consuma prima quelli più maturi. Si mantengono ottimi per due o tre settimane.</p></details>
       <details><summary>Com'è fatta la Cassetta Regalo?</summary><p>Contiene i frutti più belli del raccolto, scelti uno a uno e avvolti nella carta velina, in una confezione curata a mano. Aggiungiamo un biglietto con la tua dedica e nel pacco non c'è alcun prezzo: basta indicare come indirizzo di spedizione quello di chi la riceve.</p></details>
       <details><summary>Posso regalare un'adozione?</summary><p>Certo: indica nel modulo il nome da riportare sul certificato e, se vuoi, una dedica. Puoi inserire come indirizzo di spedizione quello della persona a cui vuoi fare il regalo.</p></details>
+      <details><summary>Dove e quando spedite?</summary><p>Spediamo solo in Italia. Le cassette partono solo di <span data-calc="giorniPartenza">lunedì e martedì</span>, così non restano ferme dal corriere nel fine settimana, e arrivano in genere in 24–72 ore. Nel modulo puoi scegliere il giorno di partenza che preferisci: la cassetta parte al più tardi entro <span data-calc="margine">5</span> giorni lavorativi da quella data.</p></details>
       <details><summary>E se la cassetta arriva danneggiata?</summary><p>Scrivici con una foto entro 24 ore dalla consegna, via email o WhatsApp: sostituiamo o rimborsiamo la parte danneggiata.</p></details>
     </div>
   </div>
@@ -667,7 +668,30 @@
   /* ---------- MOTORE DI CALCOLO (da config.js) ---------- */
   var CS = C.cassette, aa = C.adozioneArance, am = C.adozioneMandarini, G = C.generale, L = C.legale, F = C.foto || {};
   var oggi = new Date(); oggi.setHours(0,0,0,0);
+  /* giorni di partenza (es. "lun,mar"), festivi nazionali e Pasquetta */
+  var NOMI_GG = {dom:0,lun:1,mar:2,mer:3,gio:4,ven:5,sab:6};
+  var GG_PARTENZA = String(CS.giorniPartenza||"lun,mar").toLowerCase().split(",").map(function(x){ return NOMI_GG[x.trim()]; }).filter(function(x){ return x>=1 && x<=5; });
+  if(!GG_PARTENZA.length) GG_PARTENZA = [1,2];
+  var NOMI_ESTESI = ["domenica","lunedì","martedì","mercoledì","giovedì","venerdì","sabato"];
+  var testoGiorniPartenza = GG_PARTENZA.map(function(g){ return NOMI_ESTESI[g]; }).join(" e ").replace(/ e (?=.* e )/g, ", ");
+  var MARGINE = Number(CS.margineGiorniLavorativi==null ? 5 : CS.margineGiorniLavorativi);
+  function pasquetta(y){
+    var a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),
+        h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),
+        mese=Math.floor((h+l-7*m+114)/31),giorno=((h+l-7*m+114)%31)+1;
+    var pq = new Date(y, mese-1, giorno+1); return isoLocale(pq);
+  }
+  function festivo(d){
+    var festivi = ["01-01","01-06","04-25","05-01","06-02","08-15","11-01","12-08","12-25","12-26"];
+    return festivi.indexOf(isoLocale(d).slice(5))>=0 || isoLocale(d)===pasquetta(d.getFullYear());
+  }
+  function lavorativo(d){ return d.getDay()!==0 && d.getDay()!==6 && !festivo(d); }
+  function giornoDiPartenza(d){ return GG_PARTENZA.indexOf(d.getDay())>=0 && !festivo(d); }
+  function piuLavorativi(d, n){ var x = new Date(d); while(n>0){ x.setDate(x.getDate()+1); if(lavorativo(x)) n--; } return x; }
+  /* ultimo giorno di partenza entro il margine di giorni lavorativi dalla data preferita */
+  function ultimaPartenza(d){ var x = piuLavorativi(d, MARGINE); while(x > d && !giornoDiPartenza(x)) x.setDate(x.getDate()-1); return x; }
   var primaPartenza = new Date(oggi); primaPartenza.setDate(primaPartenza.getDate() + Number(CS.giorniPreavviso||0));
+  while(!giornoDiPartenza(primaPartenza)) primaPartenza.setDate(primaPartenza.getDate()+1);
   var TIPI = ["spremuta","mista","tavola"];
   var ETICHETTE = {spremuta:"Spremuta", mista:"Mista", tavola:"Tavola"};
 
@@ -745,6 +769,8 @@
   }
   document.querySelectorAll("[data-cfg]").forEach(function(el){ var v=G[el.getAttribute("data-cfg")]; if(v) el.textContent=v; });
   document.querySelectorAll("[data-calc=giorniPreavviso]").forEach(function(el){ el.textContent = CS.giorniPreavviso; });
+  document.querySelectorAll("[data-calc=giorniPartenza]").forEach(function(el){ el.textContent = testoGiorniPartenza; });
+  document.querySelectorAll("[data-calc=margine]").forEach(function(el){ el.textContent = MARGINE; });
   document.querySelectorAll("[data-calc=giorniMassimi]").forEach(function(el){ el.textContent = CS.giorniMassimiPartenza||14; });
   document.querySelectorAll("[data-calc=primaPartenza]").forEach(function(el){ el.textContent = dataLunga(primaPartenza); });
   var waBase = "https://wa.me/"+String(G.whatsappNumero).replace(/\D/g,"");
@@ -836,7 +862,7 @@
     $("cc-punti").innerHTML = [
       "<b>"+kg(CS.pesoKg)+"</b> di "+esc(p.varieta)+", in un'unica spedizione",
       "Raccolte dall'albero <b>solo su ordine</b>: prenota almeno <b>"+CS.giorniPreavviso+" giorni</b> prima",
-      "Prima partenza utile: <b>"+esc(dataLunga(primaPartenza))+"</b>",
+      "Partenze di <b>"+testoGiorniPartenza+"</b>, prima utile <b>"+esc(dataLunga(primaPartenza))+"</b>",
       "Zero celle frigorifere, buccia non trattata"
     ].map(function(x){ return "<li><span>"+x+"</span></li>"; }).join("");
     $("cc-btn").textContent = cassettaAttiva ? "Prenota la "+p.nome.toLowerCase() : "Non disponibile";
@@ -881,14 +907,14 @@
   /* ---------- selezione prodotto e riepilogo ---------- */
   var form = $("form-ordine"), selezionato = null;
   var bAdoz = $("blocco-adozione"), bCass = $("blocco-cassetta"), bReg = $("blocco-regalo");
-  /* date di partenza: solo giorni lavorativi tra la prima utile e il massimo */
+  /* date di partenza: solo i giorni di partenza (es. lunedì e martedì) tra la prima utile e il massimo */
   (function(){
     var sel = $("dataPartenza"), fine = new Date(oggi);
     fine.setDate(fine.getDate() + Number(CS.giorniMassimiPartenza||14));
-    sel.options[0].textContent = "Prima possibile (" + dataLunga(primaPartenza) + " o poco dopo)";
+    if(fine < primaPartenza) fine = new Date(primaPartenza);
+    sel.options[0].textContent = "Prima possibile (" + dataLunga(primaPartenza) + ")";
     for(var d = new Date(primaPartenza); d <= fine; d.setDate(d.getDate()+1)){
-      var festivi = ["01-01","01-06","04-25","05-01","06-02","08-15","11-01","12-08","12-25","12-26"];
-      if(d.getDay()===0 || d.getDay()===6 || festivi.indexOf(isoLocale(d).slice(5))>=0) continue;
+      if(!giornoDiPartenza(d)) continue;
       var o = document.createElement("option"); o.value = isoLocale(d); o.textContent = dataLunga(d); sel.appendChild(o);
     }
   })();
@@ -913,11 +939,13 @@
       h += riga("Confezione", "Regalo, frutti in carta velina");
       h += riga("Biglietto", "Con la tua dedica");
       h += riga("Spedizione", esc(CS.speseSpedizione));
+      h += riga("Partenze", testoGiorniPartenza.charAt(0).toUpperCase()+testoGiorniPartenza.slice(1));
       h += riga("Prima partenza utile", dataLunga(primaPartenza));
     } else if(p.cassetta){
       h += riga("Peso cassetta", kg(p.kgTotali));
       h += riga("Prezzo equivalente", eur(p.prezzoKg)+"/kg");
       h += riga("Spedizione", esc(CS.speseSpedizione));
+      h += riga("Partenze", testoGiorniPartenza.charAt(0).toUpperCase()+testoGiorniPartenza.slice(1));
       h += riga("Prima partenza utile", dataLunga(primaPartenza));
     } else {
       h += riga("Chili totali", kg(p.kgTotali));
@@ -972,6 +1000,11 @@
     if(!selezionato){ mostraErrore("Seleziona il prodotto che desideri ricevere."); return; }
     $("provincia").value = $("provincia").value.toUpperCase();
     if(!form.checkValidity()){ form.reportValidity(); return; }
+    var PROVINCE = "AG AL AN AO AP AQ AR AT AV BA BG BI BL BN BO BR BS BT BZ CA CB CE CH CI CL CN CO CR CS CT CZ EN FC FE FG FI FM FR GE GO GR IM IS KR LC LE LI LO LT LU MB MC ME MI MN MO MS MT NA NO NU OG OR OT PA PC PD PE PG PI PN PO PR PT PU PV PZ RA RC RE RG RI RM RN RO SA SI SO SP SR SS SU SV TA TE TN TO TP TR TS TV UD VA VB VC VE VI VR VS VT VV".split(" ");
+    if(PROVINCE.indexOf($("provincia").value) < 0){
+      mostraErrore("Spediamo <b>solo in Italia</b>: indica la sigla di una provincia italiana (es. MI).");
+      $("provincia").focus(); return;
+    }
     if(chkF.checked && !$("sdi").value.trim() && !$("pecFattura").value.trim()){
       mostraErrore("Per la fattura elettronica indica il <b>Codice Univoco SDI</b> oppure una <b>PEC</b> (i privati possono indicare 0000000).");
       $("sdi").focus(); return;
@@ -997,7 +1030,7 @@
       "Link SumUp usato": p.sumup,
       "Nome": v("nome"), "Cognome": v("cognome"),
       "Indirizzo": v("indirizzo"), "Scala/Piano/Presso": v("presso") || "-",
-      "CAP": v("cap"), "Città": v("citta"), "Provincia": v("provincia"),
+      "CAP": v("cap"), "Città": v("citta"), "Provincia": v("provincia"), "Paese": "Italia",
       "Cellulare": v("cellulare"), "Email cliente": v("email"),
       "Note consegna": v("note") || "-",
       "Fattura elettronica": chkF.checked ? "SÌ" : "No",
@@ -1006,7 +1039,9 @@
     };
     if(p.cassetta || p.regalo){
       dati["Prima partenza utile"] = dataLunga(primaPartenza);
-      dati["Data partenza preferita"] = dp ? dataLunga(new Date(dp+"T00:00:00")) : "Prima utile";
+      var dPref = dp ? new Date(dp+"T00:00:00") : new Date(primaPartenza);
+      dati["Data partenza preferita"] = dp ? dataLunga(dPref) : "Prima utile ("+dataLunga(primaPartenza)+")";
+      dati["Partenza al più tardi"] = dataLunga(ultimaPartenza(dPref)) + " (entro " + MARGINE + " giorni lavorativi dalla data preferita; partenze solo " + testoGiorniPartenza + ")";
       if(p.regalo) dati["Biglietto regalo"] = v("biglietto") || "-";
     } else {
       dati["Periodo spedizioni"] = p.periodo;

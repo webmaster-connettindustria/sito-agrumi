@@ -110,6 +110,8 @@
           <label>Peso cassetta (kg)<input type="number" step="0.5" min="1" data-k="cassette.pesoKg" data-num></label>
           <label>Giorni di preavviso<small>Tra ordine e partenza</small><input type="number" step="1" min="0" data-k="cassette.giorniPreavviso" data-num></label>
           <label>Partenza al massimo entro (giorni)<small>Date che il cliente può scegliere</small><input type="number" step="1" min="1" data-k="cassette.giorniMassimiPartenza" data-num></label>
+          <label>Giorni di partenza<small>Es. lun,mar (anche mer, gio, ven)</small><input type="text" data-k="cassette.giorniPartenza" data-giorni></label>
+          <label>Partenza entro (giorni lavorativi)<small>Dalla data preferita dal cliente</small><input type="number" step="1" min="0" data-k="cassette.margineGiorniLavorativi" data-num></label>
           <label>Tipo mostrato per primo<select data-k="cassette.tipoPredefinito"><option value="spremuta">Spremuta</option><option value="mista">Mista</option><option value="tavola">Tavola</option></select></label>
           <label class="pieno">Testo spedizione<small>Mostrato su ogni cassetta</small><input type="text" data-k="cassette.speseSpedizione"></label>
         </div>
@@ -288,7 +290,7 @@
 
   /* Valori di partenza (usati se config.js non c'è o manca qualche voce) */
   var DEFAULT = {
-    cassette:{pesoKg:27,giorniPreavviso:5,giorniMassimiPartenza:14,speseSpedizione:"Spedizione inclusa",tipoPredefinito:"mista",tipi:{
+    cassette:{pesoKg:27,giorniPreavviso:5,giorniMassimiPartenza:14,giorniPartenza:"lun,mar",margineGiorniLavorativi:5,speseSpedizione:"Spedizione inclusa",tipoPredefinito:"mista",tipi:{
       spremuta:{attivo:true,nome:"Cassetta da spremuta",varieta:"Bionda Siciliana",descrizione:"Arance ricchissime di succo, perfette per spremute e centrifughe.",prezzoTotale:49.9,sumupUrl:TEST},
       mista:{attivo:true,nome:"Cassetta mista",varieta:"Metà Washington Navel, metà Bionda Siciliana",descrizione:"Il meglio dei due mondi: arance da gustare a spicchi e arance da spremuta.",prezzoTotale:54.9,sumupUrl:TEST},
       tavola:{attivo:true,nome:"Cassetta da tavola",varieta:"Washington Navel",descrizione:"Arance dolci, croccanti e senza semi, da mangiare a spicchi.",prezzoTotale:59.9,sumupUrl:TEST}}},
@@ -385,6 +387,7 @@
       var bad = false, v = el.value.trim();
       if(el.hasAttribute("data-num")) bad = v==="" || !isFinite(Number(v)) || Number(v) < Number(el.min||0) || (Number(el.min)>0 && Number(v)<=0);
       if(el.hasAttribute("data-url")) bad = v!=="" && v.indexOf("INSERISCI")!==0 && !/^https:\/\/\S+$/i.test(v);
+      if(el.hasAttribute("data-giorni")) bad = !/^\s*(lun|mar|mer|gio|ven)(\s*,\s*(lun|mar|mer|gio|ven))*\s*$/i.test(v);
       if(el.hasAttribute("data-wa")) bad = !/^\d{10,15}$/.test(v);
       if(el.hasAttribute("data-obbl")) bad = !v;
       if(el.hasAttribute("data-foto-campo")) bad = v!=="" && !/^(https:\/\/\S+|[\w\-\/.]+\.(jpe?g|png|webp))$/i.test(v);
@@ -475,6 +478,8 @@
 "    pesoKg: "+n(cs.pesoKg)+",                   // peso di ogni cassetta in kg",
 "    giorniPreavviso: "+n(cs.giorniPreavviso)+",           // giorni minimi tra ordine e partenza",
 "    giorniMassimiPartenza: "+n(cs.giorniMassimiPartenza)+",    // il cliente può scegliere la partenza fino a questi giorni dall'ordine",
+"    giorniPartenza: "+s(cs.giorniPartenza)+",    // giorni della settimana in cui si spedisce (lun, mar, mer, gio, ven)",
+"    margineGiorniLavorativi: "+n(cs.margineGiorniLavorativi)+",   // la cassetta parte al più tardi entro questi giorni lavorativi dalla data preferita",
 "    speseSpedizione: "+s(cs.speseSpedizione)+",",
 "    tipoPredefinito: "+s(cs.tipoPredefinito)+",     // \"spremuta\", \"mista\" o \"tavola\"",
 "",
