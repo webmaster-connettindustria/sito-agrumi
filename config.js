@@ -144,10 +144,10 @@ window.CONFIG = {
 
   /* 7) DATI LEGALI (FOOTER) */
   legale: {
-    ragioneSociale: "INSERISCI RAGIONE SOCIALE",
-    partitaIva: "IT00000000000",
-    sedeLegale: "Via Esempio 1, 90100 Palermo (PA)",
-    pec: "azienda@pec.it",
+    ragioneSociale: "Santa Ippolito",
+    partitaIva: "06842000827",
+    sedeLegale: "Via San Giovanni Battista 31, 90036 Misilmeri (PA)",
+    pec: "agriramondo@pec.it",
     rea: "",
     linkPrivacy: "#privacy",
     linkTermini: "#termini"
