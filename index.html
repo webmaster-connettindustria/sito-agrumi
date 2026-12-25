@@ -17,7 +17,7 @@
 
 <!-- Tutti i prezzi e i link si modificano SOLO in config.js
      (cambia il numero dopo ?v= quando aggiorni config.js, per evitare cache del browser) -->
-<script src="config.js?v=12"></script>
+<script src="config.js?v=13"></script>
 
 <style>
   :root{
@@ -509,7 +509,7 @@
         <!-- Solo cassetta: data di partenza preferita -->
         <div class="blocco-condizionale" id="blocco-cassetta" style="margin-bottom:34px">
           <h4>Quando preferisci la partenza?</h4>
-          <p class="aiuto" style="margin-bottom:14px">La cassetta viene raccolta solo su ordine e parte solo di <b data-calc="giorniPartenza">lunedì e martedì</b>, così non resta ferma dal corriere nel fine settimana. Scegli il giorno che preferisci: partirà al più tardi entro <b data-calc="margine">5</b> giorni lavorativi da quella data.</p>
+          <p class="aiuto" style="margin-bottom:14px">La cassetta viene raccolta solo su ordine e parte solo di <b data-calc="giorniPartenza">lunedì e martedì</b>, nei mesi di <b data-calc="mesi">gennaio, febbraio e marzo</b>, così non resta ferma dal corriere nel fine settimana. Scegli il giorno che preferisci: partirà al più tardi entro <b data-calc="margine">5</b> giorni lavorativi da quella data.</p>
           <div class="campo">
             <label class="etichetta" for="dataPartenza">Data di partenza preferita <span class="opz">(facoltativa)</span></label>
             <select id="dataPartenza" name="dataPartenza"><option value="">Prima possibile</option></select>
@@ -607,7 +607,7 @@
       <details><summary>Come conservo una cassetta di agrumi?</summary><p>In un luogo fresco, asciutto e areato (cantina, balcone riparato, ripostiglio), lontano da fonti di calore, meglio se non ammassati. Non avendo cere né conservanti, gli agrumi “respirano”: controllali ogni tanto e consuma prima quelli più maturi. Si mantengono ottimi per due o tre settimane.</p></details>
       <details><summary>Com'è fatta la Cassetta Regalo?</summary><p>Contiene i frutti più belli del raccolto, scelti uno a uno e avvolti nella carta velina, in una confezione curata a mano. Aggiungiamo un biglietto con la tua dedica e nel pacco non c'è alcun prezzo: basta indicare come indirizzo di spedizione quello di chi la riceve.</p></details>
       <details><summary>Posso regalare un'adozione?</summary><p>Certo: indica nel modulo il nome da riportare sul certificato e, se vuoi, una dedica. Puoi inserire come indirizzo di spedizione quello della persona a cui vuoi fare il regalo.</p></details>
-      <details><summary>Dove e quando spedite?</summary><p>Spediamo solo in Italia. Le cassette partono solo di <span data-calc="giorniPartenza">lunedì e martedì</span>, così non restano ferme dal corriere nel fine settimana, e arrivano in genere in 24–72 ore. Nel modulo puoi scegliere il giorno di partenza che preferisci: la cassetta parte al più tardi entro <span data-calc="margine">5</span> giorni lavorativi da quella data.</p></details>
+      <details><summary>Dove e quando spedite?</summary><p>Spediamo solo in Italia. Le cassette partono solo di <span data-calc="giorniPartenza">lunedì e martedì</span>, nei mesi di <span data-calc="mesi">gennaio, febbraio e marzo</span>, così non restano ferme dal corriere nel fine settimana, e arrivano in genere in 24–72 ore. Nel modulo puoi scegliere il giorno di partenza che preferisci: la cassetta parte al più tardi entro <span data-calc="margine">5</span> giorni lavorativi da quella data.</p></details>
       <details><summary>E se la cassetta arriva danneggiata?</summary><p>Scrivici con una foto entro 24 ore dalla consegna, via email o WhatsApp: sostituiamo o rimborsiamo la parte danneggiata.</p></details>
     </div>
   </div>
@@ -686,12 +686,15 @@
     return festivi.indexOf(isoLocale(d).slice(5))>=0 || isoLocale(d)===pasquetta(d.getFullYear());
   }
   function lavorativo(d){ return d.getDay()!==0 && d.getDay()!==6 && !festivo(d); }
-  function giornoDiPartenza(d){ return GG_PARTENZA.indexOf(d.getDay())>=0 && !festivo(d); }
+  var NOMI_MESI = ["gen","feb","mar","apr","mag","giu","lug","ago","set","ott","nov","dic"];
+  var MESI_PARTENZA = String(CS.mesiPartenza||"").toLowerCase().split(",").map(function(x){ return NOMI_MESI.indexOf(x.trim()); }).filter(function(x){ return x>=0; });
+  if(!MESI_PARTENZA.length) MESI_PARTENZA = [0,1,2,3,4,5,6,7,8,9,10,11];
+  function giornoDiPartenza(d){ return GG_PARTENZA.indexOf(d.getDay())>=0 && MESI_PARTENZA.indexOf(d.getMonth())>=0 && !festivo(d); }
   function piuLavorativi(d, n){ var x = new Date(d); while(n>0){ x.setDate(x.getDate()+1); if(lavorativo(x)) n--; } return x; }
   /* ultimo giorno di partenza entro il margine di giorni lavorativi dalla data preferita */
-  function ultimaPartenza(d){ var x = piuLavorativi(d, MARGINE); while(x > d && !giornoDiPartenza(x)) x.setDate(x.getDate()-1); return x; }
+  function ultimaPartenza(d){ var x = piuLavorativi(d, MARGINE); while(x > d && GG_PARTENZA.indexOf(x.getDay())<0 || festivo(x) && x > d) x.setDate(x.getDate()-1); return x; }
   var primaPartenza = new Date(oggi); primaPartenza.setDate(primaPartenza.getDate() + Number(CS.giorniPreavviso||0));
-  while(!giornoDiPartenza(primaPartenza)) primaPartenza.setDate(primaPartenza.getDate()+1);
+  for(var tent = 0; tent < 400 && !giornoDiPartenza(primaPartenza); tent++) primaPartenza.setDate(primaPartenza.getDate()+1);
   var TIPI = ["spremuta","mista","tavola"];
   var ETICHETTE = {spremuta:"Spremuta", mista:"Mista", tavola:"Tavola"};
 
@@ -770,8 +773,13 @@
   document.querySelectorAll("[data-cfg]").forEach(function(el){ var v=G[el.getAttribute("data-cfg")]; if(v) el.textContent=v; });
   document.querySelectorAll("[data-calc=giorniPreavviso]").forEach(function(el){ el.textContent = CS.giorniPreavviso; });
   document.querySelectorAll("[data-calc=giorniPartenza]").forEach(function(el){ el.textContent = testoGiorniPartenza; });
+  (function(){
+    var NOMI_MESI_ESTESI = ["gennaio","febbraio","marzo","aprile","maggio","giugno","luglio","agosto","settembre","ottobre","novembre","dicembre"];
+    var t = MESI_PARTENZA.slice().sort(function(a,b){return a-b;}).map(function(m){ return NOMI_MESI_ESTESI[m]; });
+    var testo = t.length > 1 ? t.slice(0,-1).join(", ") + " e " + t[t.length-1] : t.join("");
+    document.querySelectorAll("[data-calc=mesi]").forEach(function(el){ el.textContent = testo; });
+  })();
   document.querySelectorAll("[data-calc=margine]").forEach(function(el){ el.textContent = MARGINE; });
-  document.querySelectorAll("[data-calc=giorniMassimi]").forEach(function(el){ el.textContent = CS.giorniMassimiPartenza||14; });
   document.querySelectorAll("[data-calc=primaPartenza]").forEach(function(el){ el.textContent = dataLunga(primaPartenza); });
   var waBase = "https://wa.me/"+String(G.whatsappNumero).replace(/\D/g,"");
   $("wa-float").href = waBase + "?text=" + encodeURIComponent("Ciao! Vorrei informazioni sugli agrumi.");
@@ -907,15 +915,20 @@
   /* ---------- selezione prodotto e riepilogo ---------- */
   var form = $("form-ordine"), selezionato = null;
   var bAdoz = $("blocco-adozione"), bCass = $("blocco-cassetta"), bReg = $("blocco-regalo");
-  /* date di partenza: solo i giorni di partenza (es. lunedì e martedì) tra la prima utile e il massimo */
+  /* date di partenza: tutti i giorni di partenza (es. lunedì e martedì) dei mesi di partenza, raggruppati per mese */
   (function(){
-    var sel = $("dataPartenza"), fine = new Date(oggi);
-    fine.setDate(fine.getDate() + Number(CS.giorniMassimiPartenza||14));
-    if(fine < primaPartenza) fine = new Date(primaPartenza);
+    var sel = $("dataPartenza"), fine = new Date(primaPartenza), gruppo = null, mese = -1;
+    fine.setDate(fine.getDate() + 365);
     sel.options[0].textContent = "Prima possibile (" + dataLunga(primaPartenza) + ")";
     for(var d = new Date(primaPartenza); d <= fine; d.setDate(d.getDate()+1)){
+      if(gruppo && MESI_PARTENZA.indexOf(d.getMonth()) < 0) break;   // solo la stagione in corso o la prossima
       if(!giornoDiPartenza(d)) continue;
-      var o = document.createElement("option"); o.value = isoLocale(d); o.textContent = dataLunga(d); sel.appendChild(o);
+      if(d.getMonth() !== mese){
+        mese = d.getMonth();
+        var nomeMese = d.toLocaleDateString("it-IT",{month:"long", year:"numeric"});
+        gruppo = document.createElement("optgroup"); gruppo.label = nomeMese.charAt(0).toUpperCase()+nomeMese.slice(1); sel.appendChild(gruppo);
+      }
+      var o = document.createElement("option"); o.value = isoLocale(d); o.textContent = dataLunga(d); gruppo.appendChild(o);
     }
   })();
   function riga(a,b){ return "<tr><td>"+a+"</td><td>"+b+"</td></tr>"; }
