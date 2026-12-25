@@ -138,7 +138,7 @@ window.CONFIG = {
     web3formsKey: "bf4fac6c-8d08-4b95-9eff-c0687ee177f9", // chiave da web3forms.com
     emailOggettoOrdini: "Nuova prenotazione agrumi",
     whatsappNumero: "393519553833",          // senza + e senza spazi
-    emailContatto: "info@tuodominio.it",
+    emailContatto: "agrumi@connettindustria.it",
     attesaPrimaDelPagamentoMs: 2500
   },
 
