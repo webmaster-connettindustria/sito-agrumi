@@ -17,7 +17,7 @@
 
 <!-- Tutti i prezzi e i link si modificano SOLO in config.js
      (cambia il numero dopo ?v= quando aggiorni config.js, per evitare cache del browser) -->
-<script src="config.js?v=14"></script>
+<script src="config.js?v=15"></script>
 
 <style>
   :root{
@@ -491,7 +491,7 @@
     <div class="intesta">
       <span class="eyebrow">Prenotazione</span>
       <h2>Prenota il tuo raccolto</h2>
-      <p>Compila i dati di spedizione: al termine verrai indirizzato alla pagina di pagamento sicuro SumUp.</p>
+      <p>Compila i dati di spedizione: al termine riceverai il codice dell'ordine via email e verrai indirizzato al pagamento sicuro SumUp, intestato all'azienda agricola che coltiva e spedisce i tuoi agrumi.</p>
     </div>
 
     <div class="ordine-grid">
@@ -969,7 +969,7 @@
     }
     $("r-righe").innerHTML = h;
     $("r-totale").textContent = eur(p.totale);
-    $("r-nota").textContent = "Prezzo IVA e spedizione inclusi. Dopo la conferma verrai indirizzato al pagamento sicuro SumUp di "+eur(p.totale)+".";
+    $("r-nota").textContent = "Prezzo IVA e spedizione inclusi. Dopo la conferma verrai indirizzato al pagamento sicuro SumUp di "+eur(p.totale)+", intestato all'azienda agricola "+L.ragioneSociale+" di Misilmeri.";
   }
 
   griglia.addEventListener("click", function(e){
@@ -1098,12 +1098,14 @@
           '<button class="btn btn-secondario" data-chiudi>Chiudi</button>');
         btn.disabled = false; btn.textContent = testoBtn; return;
       }
+      var azienda = "l'azienda agricola <b>"+esc(L.ragioneSociale)+"</b> di Misilmeri";
       apriOverlay('<span class="eyebrow">Prenotazione registrata</span><h3 id="ov-titolo">Grazie, '+esc(v("nome"))+'!</h3>'+
         '<p>Il tuo codice prenotazione è</p><span class="codice">'+codice+'</span>'+
-        '<p>Ti stiamo portando al <b>pagamento sicuro SumUp</b> di <b>'+eur(p.totale)+'</b>…</p>'+
-        '<div class="spinner" style="margin-top:14px"></div>'+
-        '<p style="font-size:13px;margin-top:16px">Se non vieni reindirizzato, <a href="'+esc(p.sumup)+'">clicca qui per pagare</a>.</p>');
-      setTimeout(function(){ window.location.href = p.sumup; }, Number(G.attesaPrimaDelPagamentoMs)||2000);
+        '<p>Ti abbiamo inviato una copia dell\'ordine a <b>'+esc(v("email"))+'</b> (controlla anche la posta indesiderata).</p>'+
+        '<p style="text-align:left;background:var(--crema);padding:14px 16px;border-left:3px solid var(--oro);font-size:15px">Ora si apre il <b>pagamento sicuro SumUp</b> di <b>'+eur(p.totale)+'</b>. Il pagamento è intestato a '+azienda+', che coltiva, raccoglie e spedisce i tuoi agrumi: è il nome che vedrai su SumUp e sull\'estratto conto.</p>'+
+        '<p><a class="btn btn-primario" href="'+esc(p.sumup)+'">Procedi al pagamento</a></p>'+
+        '<p style="font-size:13px;margin-top:10px">Tra qualche secondo ti portiamo noi alla pagina di pagamento.</p>');
+      setTimeout(function(){ window.location.href = p.sumup; }, Math.max(Number(G.attesaPrimaDelPagamentoMs)||0, 12000));
     })
     .catch(function(err){
       console.error(err);
