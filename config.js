@@ -137,7 +137,7 @@ window.CONFIG = {
     nomeBrand: "Agrumi di Costanza",
     payoff: "Dalla terra dell'emiro alla tua tavola",
     localita: "Misilmeri · Sicilia",
-    web3formsKey: "bf4fac6c-8d08-4b95-9eff-c0687ee177f9", // chiave da web3forms.com
+    web3formsKey: "0fe33264-f899-451e-8174-de0af93dcebe", // chiave da web3forms.com
     emailOggettoOrdini: "Nuova prenotazione agrumi",
     whatsappNumero: "393519553833",          // senza + e senza spazi
     emailContatto: "agrumi@connettindustria.it",
