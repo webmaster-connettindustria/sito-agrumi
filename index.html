@@ -1082,12 +1082,20 @@
       btn.disabled = false; btn.textContent = testoBtn; return;
     }
 
-    fetch("https://api.web3forms.com/submit", {
+    var URL_W3F = "https://api.web3forms.com/submit";
+    var leggi = function(r){ return r.json().catch(function(){ return {success:false, message:"Risposta non valida (HTTP "+r.status+")"}; }); };
+    // 1° tentativo: JSON. Se la rete o un blocco del browser lo ferma, 2° tentativo come modulo semplice (senza preflight).
+    fetch(URL_W3F, {
       method:"POST",
       headers:{"Content-Type":"application/json","Accept":"application/json"},
       body: JSON.stringify(dati)
     })
-    .then(function(r){ return r.json().catch(function(){ return {success:false, message:"Risposta non valida"}; }); })
+    .then(leggi, function(e1){
+      console.warn("Invio JSON non riuscito, riprovo come modulo:", e1);
+      var fd = new FormData();
+      Object.keys(dati).forEach(function(k){ fd.append(k, dati[k]); });
+      return fetch(URL_W3F, { method:"POST", body: fd }).then(leggi);
+    })
     .then(function(res){
       if(!res.success) throw new Error(res.message || "Invio non riuscito");
       try{ localStorage.setItem("ultimoOrdine", JSON.stringify({codice:codice, prodotto:p.nome, totale:p.totale, data:new Date().toISOString()})); }catch(_){}
@@ -1113,7 +1121,8 @@
       btn.disabled = false; btn.textContent = testoBtn;
       var msg = "Prenotazione "+codice+": "+p.nome+" ("+eur(p.totale)+"). Nome: "+v("nome")+" "+v("cognome");
       mostraErrore("Non siamo riusciti a registrare la prenotazione (problema di connessione). Riprova tra un istante oppure "+
-        '<a href="'+waBase+"?text="+encodeURIComponent(msg)+'" target="_blank" rel="noopener">scrivici su WhatsApp</a>: completiamo l\'ordine insieme.');
+        '<a href="'+waBase+"?text="+encodeURIComponent(msg)+'" target="_blank" rel="noopener">scrivici su WhatsApp</a>: completiamo l\'ordine insieme.'+
+        '<br><small style="opacity:.7">Dettaglio tecnico: '+esc(String(err && err.message || err))+'</small>');
     });
   });
 })();
