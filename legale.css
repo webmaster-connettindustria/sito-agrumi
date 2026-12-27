@@ -1,0 +1,34 @@
+/* Stile delle pagine legali (privacy.html, termini.html): stessi colori del sito, nessun font esterno */
+:root{
+  --avorio:#F5EFE3; --crema:#ECE3CF; --carta:#FBF8F2; --notte:#1E2820; --notte-2:#2C3A2E;
+  --oro:#A8843F; --oro-testo:#7E6129; --inchiostro:#1E2219; --testo:#48453A; --muto:#6A665A; --linea:#DDD1B8;
+  --serif:"Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --sans:system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--avorio);color:var(--testo);font-family:var(--sans);font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:var(--notte-2)}
+a:hover{color:var(--oro-testo)}
+:focus-visible{outline:2px solid var(--oro);outline-offset:3px}
+.wrap{width:min(820px,100% - 40px);margin-inline:auto}
+header.top{position:sticky;top:0;background:rgba(245,239,227,.95);border-bottom:1px solid var(--linea);z-index:10}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.logo{font-family:var(--serif);font-size:23px;color:var(--inchiostro);text-decoration:none;line-height:1.1}
+.logo span{display:block;font-family:var(--sans);font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--oro-testo);font-weight:600}
+.torna{font-size:13px;letter-spacing:.08em;text-decoration:none;color:var(--notte);white-space:nowrap}
+.doc{padding:48px 0 72px}
+.eyebrow{font-size:11.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--oro-testo);font-weight:600;margin:0}
+h1,h2{font-family:var(--serif);color:var(--inchiostro);font-weight:500;line-height:1.15}
+h1{font-size:clamp(36px,6vw,52px);margin:10px 0 4px}
+h2{font-size:26px;margin:40px 0 10px;padding-top:16px;border-top:1px solid var(--linea)}
+.agg{color:var(--muto);font-size:14px;margin:0 0 28px}
+ul{padding-left:22px}
+li{margin:6px 0}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px;background:var(--carta)}
+th,td{border:1px solid var(--linea);padding:10px 12px;text-align:left;vertical-align:top}
+th{background:var(--crema);color:var(--inchiostro);font-weight:600}
+.box{background:var(--carta);border-left:3px solid var(--oro);padding:14px 18px;margin:16px 0}
+footer{background:#161D17;color:#AFAD9C;padding:32px 0;font-size:13.5px}
+footer a{color:#E4DFCF}
+footer p{margin:6px 0}
+@media (max-width:560px){.torna{font-size:12px}.logo{font-size:20px}table{font-size:14px}th,td{padding:8px}}

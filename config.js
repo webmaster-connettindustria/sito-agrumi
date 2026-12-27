@@ -151,7 +151,7 @@ window.CONFIG = {
     sedeLegale: "Via San Giovanni Battista 31, 90036 Misilmeri (PA)",
     pec: "agriramondo@pec.it",
     rea: "",
-    linkPrivacy: "#privacy",
-    linkTermini: "#termini"
+    linkPrivacy: "privacy.html",
+    linkTermini: "termini.html"
   }
 };
