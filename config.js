@@ -17,7 +17,7 @@ window.CONFIG = {
 
   /* 1) CASSETTE RACCOLTO FRESCO — prezzo finale; il prezzo al kg lo calcola il sito */
   cassette: {
-    pesoKg: 27,                   // peso di ogni cassetta in kg
+    pesoKg: 18,                   // peso di ogni cassetta in kg
     giorniPreavviso: 5,           // giorni minimi tra ordine e partenza
     mesiPartenza: "gen,feb,mar",  // mesi in cui il cliente può scegliere la partenza (gen, feb, mar, apr, ... dic)
     giorniPartenza: "lun,mar",    // giorni della settimana in cui si spedisce (lun, mar, mer, gio, ven)
@@ -31,7 +31,7 @@ window.CONFIG = {
         nome: "Cassetta da spremuta",
         varieta: "Bionda Siciliana",
         descrizione: "Arance ricchissime di succo, perfette per spremute e centrifughe.",
-        prezzoTotale: 49.90,      // prezzo IVA e spedizione inclusi → 1,85 €/kg
+        prezzoTotale: 49.90,      // prezzo IVA e spedizione inclusi → 2,77 €/kg
         sumupUrl: "https://pay.sumup.com/r/s/QHSSQ61L"   // link SumUp da 49,90 €
       },
       mista: {
@@ -39,7 +39,7 @@ window.CONFIG = {
         nome: "Cassetta mista",
         varieta: "Metà Washington Navel, metà Bionda Siciliana",
         descrizione: "Il meglio dei due mondi: arance da gustare a spicchi e arance da spremuta.",
-        prezzoTotale: 54.90,      // prezzo IVA e spedizione inclusi → 2,03 €/kg
+        prezzoTotale: 54.90,      // prezzo IVA e spedizione inclusi → 3,05 €/kg
         sumupUrl: "https://pay.sumup.com/r/s/QDN9HB2X"   // link SumUp da 54,90 €
       },
       tavola: {
@@ -47,7 +47,7 @@ window.CONFIG = {
         nome: "Cassetta da tavola",
         varieta: "Washington Navel",
         descrizione: "Arance dolci, croccanti e senza semi, da mangiare a spicchi.",
-        prezzoTotale: 59.90,      // prezzo IVA e spedizione inclusi → 2,22 €/kg
+        prezzoTotale: 59.90,      // prezzo IVA e spedizione inclusi → 3,33 €/kg
         sumupUrl: "https://pay.sumup.com/r/s/Q1GQYO5I"   // link SumUp da 59,90 €
       }
     }
@@ -70,7 +70,7 @@ window.CONFIG = {
     attivo: true,
     nome: "Adotta un Albero di Mandarino Tardivo dei Ciaculli",
     prezzoTotale: 94.00,
-    kgPerSpedizione: 17,
+    kgPerSpedizione: 10,
     numeroSpedizioni: 2,
     periodoSpedizioni: "Febbraio e Marzo",
     sumupUrl: "https://pay.sumup.com/r/s/Q6M1X73R"   // link SumUp da 94,00 €
